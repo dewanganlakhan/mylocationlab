@@ -1,0 +1,333 @@
+---
+/**
+ * SettingsDrawer — Right-Side Slide-Out Tool Settings Drawer
+ * Inspired by modern utility web apps like aflipclock.com.
+ * Houses display preferences, coordinate notation, measurement units,
+ * positioning accuracy toggles, theme, and quick actions.
+ */
+import ThemeToggle from './ThemeToggle.astro';
+import LanguageSelector from './LanguageSelector.astro';
+
+interface Props {
+  lang?: string;
+  currentPath?: string;
+}
+
+const { lang = 'en', currentPath = '/' } = Astro.props;
+---
+
+<!-- Right-Side Settings Drawer Backdrop Overlay -->
+<div
+  class="settings-drawer-backdrop"
+  id="settings-backdrop"
+  data-close-settings
+  aria-hidden="true"
+></div>
+
+<!-- Right-Side Settings Drawer Panel -->
+<aside
+  class="settings-drawer-panel"
+  id="settings-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="settings-drawer-title"
+  aria-hidden="true"
+>
+  <!-- Drawer Header -->
+  <div class="settings-drawer-head">
+    <div class="settings-drawer-title-row">
+      <span class="settings-drawer-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </span>
+      <h2 id="settings-drawer-title" class="settings-drawer-heading">Tool Settings</h2>
+    </div>
+    <button
+      type="button"
+      class="settings-close-btn"
+      id="close-settings-btn"
+      data-close-settings
+      aria-label="Close Settings Drawer"
+      title="Close (ESC)"
+    >
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Drawer Body -->
+  <div class="settings-drawer-body">
+    <!-- Section 1: Coordinate Format -->
+    <div class="drawer-group">
+      <div class="drawer-group-label">Coordinate Display Format</div>
+      <div class="drawer-options-grid">
+        <label class="drawer-option-card">
+          <input type="radio" name="setting-coord-format" value="dd" id="fmt-opt-dd" checked />
+          <div class="drawer-option-content">
+            <span class="drawer-opt-title">Decimal Degrees (DD)</span>
+            <span class="drawer-opt-desc">Standard digital format (e.g. 40.7128, -74.0060)</span>
+          </div>
+        </label>
+        <label class="drawer-option-card">
+          <input type="radio" name="setting-coord-format" value="dms" id="fmt-opt-dms" />
+          <div class="drawer-option-content">
+            <span class="drawer-opt-title">Degrees Minutes Seconds (DMS)</span>
+            <span class="drawer-opt-desc">Navigation format (e.g. 40° 42' 46" N)</span>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- Section 2: Measurement Units -->
+    <div class="drawer-group">
+      <div class="drawer-group-label">Measurement Units</div>
+      <div class="drawer-toggle-row">
+        <span>Altitude & Speed Units</span>
+        <div class="unit-toggle-pills" role="radiogroup" aria-label="Units">
+          <button type="button" class="unit-pill active" id="unit-metric-btn" data-unit="metric">Metric (m, km/h)</button>
+          <button type="button" class="unit-pill" id="unit-imperial-btn" data-unit="imperial">Imperial (ft, mph)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3: Live GPS Tracking -->
+    <div class="drawer-group">
+      <div class="drawer-group-label">Telemetry & Live Sensors</div>
+      <label class="drawer-switch-row" id="drawer-live-row">
+        <div class="drawer-switch-text">
+          <span class="drawer-switch-title">Continuous GPS Watch</span>
+          <span class="drawer-switch-desc">Keep sensor active to update coordinates while in motion</span>
+        </div>
+        <div class="toggle-switch">
+          <input type="checkbox" id="drawer-live-tracking" />
+          <span class="switch-slider"></span>
+        </div>
+      </label>
+
+      <label class="drawer-switch-row" style="margin-top: var(--space-3);">
+        <div class="drawer-switch-text">
+          <span class="drawer-switch-title">Automatic Address Lookup</span>
+          <span class="drawer-switch-desc">Reverse-geocode latitude/longitude into human street address</span>
+        </div>
+        <div class="toggle-switch">
+          <input type="checkbox" id="drawer-address-lookup" checked />
+          <span class="switch-slider"></span>
+        </div>
+      </label>
+    </div>
+
+    <!-- Section 4: Appearance & Theme -->
+    <div class="drawer-group">
+      <div class="drawer-group-label">Appearance & Display</div>
+      <div class="drawer-theme-row">
+        <span>Color Theme</span>
+        <ThemeToggle id="drawer-theme-toggle" showLabel />
+      </div>
+    </div>
+
+    <!-- Section 5: Quick Utilities -->
+    <div class="drawer-group">
+      <div class="drawer-group-label">Quick Actions</div>
+      <div class="drawer-actions-stack">
+        <button type="button" class="drawer-btn" id="drawer-copy-coords">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+          </svg>
+          <span id="drawer-copy-text">Copy Current Coordinates</span>
+        </button>
+
+        <button type="button" class="drawer-btn" id="drawer-emergency-mode">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <span>Emergency Readout Mode</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<script>
+  function initSettingsDrawer() {
+    const drawer = document.getElementById('settings-drawer');
+    const backdrop = document.getElementById('settings-backdrop');
+    if (!drawer || !backdrop || drawer.getAttribute('data-drawer-bound') === 'true') return;
+    drawer.setAttribute('data-drawer-bound', 'true');
+
+    function openDrawer() {
+      drawer?.classList.add('open');
+      backdrop?.classList.add('open');
+      drawer?.setAttribute('aria-hidden', 'false');
+      backdrop?.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('close-settings-btn')?.focus();
+    }
+
+    function closeDrawer() {
+      drawer?.classList.remove('open');
+      backdrop?.classList.remove('open');
+      drawer?.setAttribute('aria-hidden', 'true');
+      backdrop?.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    // Wire open buttons
+    document.querySelectorAll('[data-open-settings]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        openDrawer();
+      });
+    });
+
+    // Wire close triggers
+    document.querySelectorAll('[data-close-settings]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        closeDrawer();
+      });
+    });
+
+    // ESC key close
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer.classList.contains('open')) {
+        closeDrawer();
+      }
+    });
+
+    // Coordinate Format radios (restore saved + listen for updates)
+    const fmtRadios = document.querySelectorAll('input[name="setting-coord-format"]') as NodeListOf<HTMLInputElement>;
+    const savedFormat = localStorage.getItem('myloc_coord_format') === 'dms' ? 'dms' : 'dd';
+    fmtRadios.forEach(radio => {
+      radio.checked = radio.value === savedFormat;
+      radio.addEventListener('change', (e) => {
+        const val = (e.target as HTMLInputElement).value;
+        localStorage.setItem('myloc_coord_format', val);
+        window.dispatchEvent(new CustomEvent('setting:coord-format', { detail: { format: val } }));
+      });
+    });
+
+    // Unit toggle pills (restore saved + listen for updates)
+    const metricBtn = document.getElementById('unit-metric-btn');
+    const imperialBtn = document.getElementById('unit-imperial-btn');
+    function applyUnitUI(unit: 'metric' | 'imperial', emitEvent = true) {
+      if (unit === 'metric') {
+        metricBtn?.classList.add('active');
+        metricBtn?.setAttribute('aria-pressed', 'true');
+        imperialBtn?.classList.remove('active');
+        imperialBtn?.setAttribute('aria-pressed', 'false');
+      } else {
+        imperialBtn?.classList.add('active');
+        imperialBtn?.setAttribute('aria-pressed', 'true');
+        metricBtn?.classList.remove('active');
+        metricBtn?.setAttribute('aria-pressed', 'false');
+      }
+      localStorage.setItem('myloc_unit_system', unit);
+      if (emitEvent) {
+        window.dispatchEvent(new CustomEvent('setting:unit-system', { detail: { unit } }));
+      }
+    }
+    const savedUnit = localStorage.getItem('myloc_unit_system') === 'imperial' ? 'imperial' : 'metric';
+    applyUnitUI(savedUnit, false);
+    metricBtn?.addEventListener('click', () => applyUnitUI('metric'));
+    imperialBtn?.addEventListener('click', () => applyUnitUI('imperial'));
+
+    // Live tracking checkbox bidirectional sync (only relevant when tool has live tracking)
+    const liveRow = document.getElementById('drawer-live-row');
+    const liveTracking = document.getElementById('drawer-live-tracking') as HTMLInputElement | null;
+    const pageLiveCheckbox = document.getElementById('live-track-checkbox') as HTMLInputElement | null;
+    if (liveTracking && pageLiveCheckbox) {
+      liveTracking.checked = pageLiveCheckbox.checked;
+      liveTracking.addEventListener('change', () => {
+        pageLiveCheckbox.checked = liveTracking.checked;
+        pageLiveCheckbox.dispatchEvent(new Event('change'));
+      });
+      pageLiveCheckbox.addEventListener('change', () => {
+        liveTracking.checked = pageLiveCheckbox.checked;
+      });
+    } else if (liveRow) {
+      liveRow.style.display = 'none';
+    }
+
+    // Automatic Address Lookup toggle (persisted globally via localStorage + synced with page toggle)
+    const drawerAddrToggle = document.getElementById('drawer-address-lookup') as HTMLInputElement | null;
+    const pageNomToggle = document.getElementById('nominatim-toggle') as HTMLInputElement | null;
+    if (drawerAddrToggle) {
+      const isEnabled = localStorage.getItem('privacy_disable_address_lookup') !== 'true';
+      drawerAddrToggle.checked = isEnabled;
+
+      drawerAddrToggle.addEventListener('change', () => {
+        const enabled = drawerAddrToggle.checked;
+        localStorage.setItem('privacy_disable_address_lookup', enabled ? 'false' : 'true');
+        if (pageNomToggle) {
+          pageNomToggle.checked = enabled;
+          pageNomToggle.dispatchEvent(new Event('change'));
+        }
+        window.dispatchEvent(new CustomEvent('setting:address-lookup', { detail: { enabled } }));
+      });
+
+      pageNomToggle?.addEventListener('change', () => {
+        drawerAddrToggle.checked = pageNomToggle.checked;
+      });
+    }
+
+    // Quick Action: Copy Coordinates (works on Homepage or any tool displaying coordinates)
+    const copyDrawerBtn = document.getElementById('drawer-copy-coords');
+    copyDrawerBtn?.addEventListener('click', () => {
+      const copyBtn = document.getElementById('copy-coords-btn');
+      const copyText = document.getElementById('drawer-copy-text');
+      const showCopied = (label: string) => {
+        if (!copyText) return;
+        const original = copyText.textContent;
+        copyText.textContent = label;
+        setTimeout(() => { copyText.textContent = original; }, 2000);
+      };
+
+      if (copyBtn) {
+        const ddVal = document.getElementById('val-dd')?.textContent?.trim();
+        copyBtn.click();
+        showCopied(ddVal && ddVal !== '--' && ddVal !== '—' ? '✓ Copied to clipboard!' : 'No coordinates yet');
+        return;
+      }
+
+      const fallbackEl =
+        document.getElementById('val-dd') ||
+        document.getElementById('map-coords-display') ||
+        document.getElementById('gps-lat') ||
+        document.getElementById('af-coords');
+      const val = fallbackEl?.textContent?.trim();
+      if (val && val !== '--' && val !== '—') {
+        navigator.clipboard?.writeText(val).then(() => showCopied('✓ Copied to clipboard!'));
+      } else {
+        showCopied('No coordinates yet');
+      }
+    });
+
+    // Quick Action: Emergency Mode (show only if emergency readout is available on current page)
+    const drawerEmergencyBtn = document.getElementById('drawer-emergency-mode');
+    const pageEmergencyBtn = document.getElementById('emergency-btn');
+    if (drawerEmergencyBtn) {
+      if (!pageEmergencyBtn) {
+        drawerEmergencyBtn.style.display = 'none';
+      } else {
+        drawerEmergencyBtn.addEventListener('click', () => {
+          pageEmergencyBtn.click();
+          closeDrawer();
+        });
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSettingsDrawer);
+  } else {
+    initSettingsDrawer();
+  }
+</script>
+

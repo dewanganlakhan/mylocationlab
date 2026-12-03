@@ -50,22 +50,15 @@ const mapSchema = {
   <div class="container">
     <Breadcrumbs items={breadcrumbs} lang={lang} />
 
-    <section class="page-header" style="margin-bottom: var(--space-6);">
+    <section class="page-header page-header-tight" style="margin-bottom: var(--space-3);">
       <h1>{c.titlePrefix} <span class="text-gradient">{c.titleHighlight}</span></h1>
       <p class="page-header-desc">
         {c.subtitle}
       </p>
     </section>
 
-    <AuthorEAT 
-      lang={lang}
-      reviewedBy="MyLocationLab Editorial Team" 
-      reviewerTitle={c.eatRole} 
-      lastUpdated="September 2026" 
-    />
-
     <!-- Interactive Map Controller Card -->
-    <div class="tool-interface" style="margin-bottom: var(--space-6);">
+    <div class="tool-interface" style="margin-bottom: var(--space-4);">
       <div class="flex gap-3 flex-wrap items-center justify-between" style="margin-bottom: var(--space-4);">
         <div class="flex gap-2 flex-wrap items-center" style="flex: 1; min-width: 280px;">
           <input
@@ -104,11 +97,18 @@ const mapSchema = {
 
     <!-- Map Canvas with Strict Min-Height (Zero CLS) -->
     <div 
-      class="map-container" 
+      class="map-container maps-primary-canvas" 
       id="main-leaflet-map" 
       data-locate-title={c.centerBtn || 'Zoom to my current location'}
-      style="width: 100%; min-height: 520px; border-radius: var(--radius-2xl); border: 1px solid var(--color-border); box-shadow: var(--shadow-glow); margin-bottom: var(--space-12);"
+      style="width: 100%; border-radius: var(--radius-2xl); border: 1px solid var(--color-border); box-shadow: var(--shadow-glow); margin-bottom: var(--space-8);"
     ></div>
+
+    <AuthorEAT 
+      lang={lang}
+      reviewedBy="MyLocationLab Editorial Team" 
+      reviewerTitle={c.eatRole} 
+      lastUpdated="September 2026" 
+    />
 
     <!-- Educational & Technical Content -->
     <article class="prose" style="max-width: var(--max-width-narrow); margin-bottom: var(--space-8);">

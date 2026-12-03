@@ -44,60 +44,14 @@ const homeFaqSchema = {
   description={content.metaDesc}
   jsonLd={[homeFaqSchema]}
 >
-  <!-- Hero Section -->
-  <section class="stitch-hero" id="find-location">
-    <div class="container">
-      <!-- Pill Badge -->
-      <div class="hero-pill-badge">
-        <span class="pulse-dot-cyan"></span>
-        <span>Instant GPS & Location Telemetry</span>
-      </div>
-
-      <!-- Main Headline -->
-      <h1 class="hero-title-stitch">
-        {content.heroTitle} <span class="hero-title-highlight">{content.heroTitleHighlight}</span>
-      </h1>
-
-      <!-- Subtitle -->
-      <p class="hero-subtitle-stitch">
-        {content.heroSubtitle}
-      </p>
-
-      <!-- Action Buttons -->
-      <div class="hero-actions-stitch">
-        <button class="btn-stitch-primary" id="get-location-btn" type="button">
-          <span class="pulse-dot-cyan" ></span>
-          <span>{content.btnGetLocation}</span>
-        </button>
-
-        <a href={getLocalizedPath('/tools/', lang)} class="btn-stitch-secondary">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
-          </svg>
-          <span>{content.btnBrowseTools}</span>
-        </a>
-      </div>
-
-      <!-- Permission Notice Banner -->
-      <div class="privacy-banner-stitch" id="privacy-banner">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; color: var(--color-accent-warning);" aria-hidden="true">
-          <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
-          <line x1="12" y1="9" x2="12" y2="13"/>
-          <line x1="12" y1="17" x2="12.01" y2="17"/>
-        </svg>
-        <span id="banner-text">{content.privacyBanner}</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Telemetry & Map Card Dashboard -->
+  <!-- Main Tool Stage (100% Above the Fold - AFlipClock Presentation) -->
   <section class="telemetry-card-wrapper" id="telemetry-section">
     <div class="telemetry-dashboard">
-      <!-- Top Bar -->
+      <!-- Top Bar: Title + Status + Primary Locate CTA + Quick Action Controls -->
       <div class="telemetry-top-bar">
         <div class="telemetry-header-info">
           <div class="telemetry-radar-box">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/>
               <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/>
               <circle cx="12" cy="12" r="2"/>
@@ -107,11 +61,21 @@ const homeFaqSchema = {
           </div>
           <div class="telemetry-title-block">
             <div class="telemetry-title-badge-row">
-              <h2 class="telemetry-heading-title">{content.telemetryTitle}</h2>
+              <h1 class="telemetry-main-title">
+                {content.heroTitle} <span class="accent">{content.heroTitleHighlight}</span>
+              </h1>
               <span class="telemetry-status-pill" id="telemetry-status-pill">{content.s.ready}</span>
             </div>
             <p class="telemetry-subtext" id="telemetry-subtext">{content.telemetrySubtext}</p>
           </div>
+        </div>
+
+        <!-- Center Primary Action: Get Location Button -->
+        <div class="telemetry-primary-cta">
+          <button class="btn-tool-locate" id="get-location-btn" type="button">
+            <span class="pulse-dot-cyan"></span>
+            <span>{content.btnGetLocation}</span>
+          </button>
         </div>
 
         <!-- Action Controls -->
@@ -131,7 +95,7 @@ const homeFaqSchema = {
 
           <button class="telemetry-ctrl-btn emergency-toggle-btn" id="emergency-btn" type="button" title="Emergency Readout Mode">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            <span>Emergency Mode</span>
+            <span>Emergency</span>
           </button>
 
           <button class="telemetry-ctrl-btn" id="share-btn" type="button" title={content.btnShare}>
@@ -154,6 +118,13 @@ const homeFaqSchema = {
             <span>{content.btnOpenMaps}</span>
           </a>
 
+          <button class="telemetry-ctrl-btn focus-mode-btn" id="fullscreen-btn" type="button" title="Toggle Fullscreen Focus Mode" aria-label="Toggle Fullscreen Focus Mode">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+            </svg>
+            <span id="fullscreen-btn-label">Focus HUD</span>
+          </button>
+
           <button class="telemetry-ctrl-btn telemetry-ctrl-icon-btn" id="refresh-btn" type="button" title="Refresh Position">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
@@ -164,6 +135,15 @@ const homeFaqSchema = {
           </button>
         </div>
       </div>
+
+      <!-- Exit Fullscreen Floating Pill (shown only in fullscreen mode) -->
+      <button class="fullscreen-exit-pill" id="exit-fullscreen-btn" type="button" aria-label="Exit Fullscreen Mode" style="display: none;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+        <span>Exit Focus (ESC)</span>
+      </button>
 
       <!-- Emergency Mode Card (Triggered by 🚨 button) -->
       <div id="emergency-card" class="emergency-readout-card" style="display: none;">
@@ -265,7 +245,7 @@ const homeFaqSchema = {
           </div>
         </div>
 
-        <!-- Right Column: Telemetry Cells -->
+        <!-- Right Column: Telemetry Cells (Clean High-Visibility Metric Cards) -->
         <div class="telemetry-data-cells">
           <!-- Cell 1: Latitude -->
           <div class="telemetry-cell">
@@ -313,7 +293,7 @@ const homeFaqSchema = {
               </span>
             </div>
             <div>
-              <div class="telemetry-cell-value" id="data-address" style="font-size: 16.5px;">{content.labels.resolvingAddress}</div>
+              <div class="telemetry-cell-value" id="data-address" style="font-size: 16px;">{content.labels.resolvingAddress}</div>
               <div class="telemetry-cell-sub">{content.labels.reverseGeocoded}</div>
             </div>
           </div>
@@ -390,6 +370,21 @@ const homeFaqSchema = {
         </div>
       </div>
 
+      <!-- Privacy & Permission Notice Banner -->
+      <div class="privacy-banner-stitch" id="privacy-banner">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; color: var(--color-accent-warning);" aria-hidden="true">
+          <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        <span id="banner-text">{content.privacyBanner}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Secondary Utilities & Formats (Accessible on scroll right below main stage) -->
+  <section class="telemetry-extras-wrapper">
+    <div class="telemetry-extras-card">
       <!-- Coordinate Formats Strip -->
       <div class="coordinate-formats-card" id="formats-card">
         <div class="formats-header">
@@ -672,11 +667,99 @@ const homeFaqSchema = {
     let currentLat: number | null = null;
     let currentLng: number | null = null;
     let currentAccuracy: number = 0;
+    let currentAltitude: number | null = null;
+    let currentSpeed: number | null = null;
+    let currentHeading: number | null = null;
+    let currentIsIpFallback: boolean = false;
     let currentAddress: string = '';
     let mapInstance: any = null;
     let markerInstance: any = null;
     let circleInstance: any = null;
     let watchId: number | null = null;
+
+    function getCoordFormat(): 'dd' | 'dms' {
+      try {
+        return localStorage.getItem('myloc_coord_format') === 'dms' ? 'dms' : 'dd';
+      } catch {
+        return 'dd';
+      }
+    }
+
+    function getUnitSystem(): 'metric' | 'imperial' {
+      try {
+        return localStorage.getItem('myloc_unit_system') === 'imperial' ? 'imperial' : 'metric';
+      } catch {
+        return 'metric';
+      }
+    }
+
+    function renderTelemetryValues() {
+      if (currentLat === null || currentLng === null) return;
+
+      const fmt = getCoordFormat();
+      const unit = getUnitSystem();
+
+      const latEl = document.getElementById('data-lat');
+      const latDecEl = document.getElementById('data-lat-dec');
+      const lngEl = document.getElementById('data-lng');
+      const lngDecEl = document.getElementById('data-lng-dec');
+      const accEl = document.getElementById('data-accuracy');
+      const altEl = document.getElementById('data-altitude');
+      const motionEl = document.getElementById('tech-motion');
+
+      const latDd = currentLat.toFixed(6);
+      const lngDd = currentLng.toFixed(6);
+      const latDms = CoordUtils.formatDMS(currentLat, true);
+      const lngDms = CoordUtils.formatDMS(currentLng, false);
+
+      if (fmt === 'dms') {
+        if (latEl) latEl.textContent = latDms;
+        if (latDecEl) latDecEl.textContent = `${S.decimal || 'Decimal'}: ${latDd}`;
+        if (lngEl) lngEl.textContent = lngDms;
+        if (lngDecEl) lngDecEl.textContent = `${S.decimal || 'Decimal'}: ${lngDd}`;
+        if (mapCoordChip) mapCoordChip.textContent = `${latDms}, ${lngDms}`;
+      } else {
+        if (latEl) latEl.textContent = currentIsIpFallback ? `${Math.abs(currentLat).toFixed(4)}° ${currentLat >= 0 ? 'N' : 'S'}` : latDd;
+        if (latDecEl) latDecEl.textContent = `DMS: ${latDms}`;
+        if (lngEl) lngEl.textContent = currentIsIpFallback ? `${Math.abs(currentLng).toFixed(4)}° ${currentLng >= 0 ? 'E' : 'W'}` : lngDd;
+        if (lngDecEl) lngDecEl.textContent = `DMS: ${lngDms}`;
+        if (mapCoordChip) {
+          mapCoordChip.textContent = currentIsIpFallback
+            ? `${currentLat.toFixed(4)}°, ${currentLng.toFixed(4)}°`
+            : `${latDd}, ${lngDd}`;
+        }
+      }
+
+      if (accEl) {
+        if (currentIsIpFallback) {
+          accEl.textContent = unit === 'imperial' ? '± 6.2 mi (IP)' : '± 10 km (IP)';
+        } else if (unit === 'imperial') {
+          accEl.textContent = `± ${Math.round(currentAccuracy * 3.28084)} ft`;
+        } else {
+          accEl.textContent = (S.meters || '± {m} m').replace('{m}', String(Math.round(currentAccuracy)));
+        }
+      }
+
+      if (altEl) {
+        if (currentIsIpFallback) {
+          altEl.textContent = S.altitudeIpNone || 'Not available via IP';
+        } else if (currentAltitude != null) {
+          const m = Math.round(currentAltitude);
+          const ft = Math.round(currentAltitude * 3.28084);
+          altEl.textContent = unit === 'imperial' ? `${ft} ft (${m} m)` : `${m} m (${ft} ft)`;
+        } else {
+          altEl.textContent = S.altitudeNone || 'Not reported';
+        }
+      }
+
+      if (motionEl) {
+        const spdVal = currentSpeed
+          ? (unit === 'imperial' ? `${(currentSpeed * 2.23694).toFixed(1)} mph` : `${(currentSpeed * 3.6).toFixed(1)} km/h`)
+          : (unit === 'imperial' ? '0 mph' : '0 km/h');
+        const hdg = currentHeading != null ? `${CoordUtils.bearingToCompass(currentHeading)} (${Math.round(currentHeading)}°)` : 'Stationary';
+        motionEl.textContent = `Speed: ${spdVal} • Compass: ${hdg}`;
+      }
+    }
 
     function setMapStatus(text: string) {
       const el = document.getElementById('map-status-chip-text');
@@ -837,38 +920,15 @@ const homeFaqSchema = {
         currentLat = data.latitude;
         currentLng = data.longitude;
         currentAccuracy = data.accuracy;
+        currentAltitude = data.altitude;
+        currentSpeed = data.speed;
+        currentHeading = data.heading;
+        currentIsIpFallback = false;
 
-        const latEl = document.getElementById('data-lat');
-        const latDecEl = document.getElementById('data-lat-dec');
-        const lngEl = document.getElementById('data-lng');
-        const lngDecEl = document.getElementById('data-lng-dec');
-        const accEl = document.getElementById('data-accuracy');
-        const altEl = document.getElementById('data-altitude');
-
-        if (latEl) latEl.textContent = data.formattedLat;
-        if (latDecEl) latDecEl.textContent = `${S.decimal || 'Decimal'}: ${currentLat.toFixed(6)}`;
-        if (lngEl) lngEl.textContent = data.formattedLng;
-        if (lngDecEl) lngDecEl.textContent = `${S.decimal || 'Decimal'}: ${currentLng.toFixed(6)}`;
-        if (accEl) accEl.textContent = (S.meters || '± {m} m').replace('{m}', String(Math.round(data.accuracy)));
         const accSubEl = document.getElementById('data-accuracy-sub');
         if (accSubEl) accSubEl.textContent = S.accuracyDevice || 'Reported by GPS sensor';
-        if (altEl) {
-          altEl.textContent = data.altitude != null
-            ? `${Math.round(data.altitude)} m (${Math.round(data.altitude * 3.28084)} ft)`
-            : (S.altitudeNone || 'Not reported');
-        }
 
-        // Live speed & heading
-        const motionEl = document.getElementById('tech-motion');
-        if (motionEl) {
-          const spd = data.speed ? `${(data.speed * 3.6).toFixed(1)} km/h` : '0 km/h';
-          const hdg = data.heading != null ? `${CoordUtils.bearingToCompass(data.heading)} (${Math.round(data.heading)}°)` : 'Stationary';
-          motionEl.textContent = `Speed: ${spd} • Compass: ${hdg}`;
-        }
-
-        if (mapCoordChip) {
-          mapCoordChip.textContent = `${data.formattedLat}, ${data.formattedLng}`;
-        }
+        renderTelemetryValues();
 
         setMapStatus(S.gpsStatus || 'GPS Fixed');
 
@@ -980,37 +1040,27 @@ const homeFaqSchema = {
         currentLat = ipData.lat;
         currentLng = ipData.lng;
         currentAccuracy = 10000;
+        currentAltitude = null;
+        currentSpeed = null;
+        currentHeading = null;
+        currentIsIpFallback = true;
         currentAddress = `${ipData.city || 'Metro area'}, ${ipData.region || ''}, ${ipData.country || ''}`;
 
-        const latEl = document.getElementById('data-lat');
-        const latDecEl = document.getElementById('data-lat-dec');
-        const lngEl = document.getElementById('data-lng');
-        const lngDecEl = document.getElementById('data-lng-dec');
         const addrEl = document.getElementById('data-address');
         const cityEl = document.getElementById('data-city');
         const citySubEl = document.getElementById('data-city-sub');
         const stateEl = document.getElementById('data-state-country');
         const stateSubEl = document.getElementById('data-state-sub');
-        const accEl = document.getElementById('data-accuracy');
-        const altEl = document.getElementById('data-altitude');
 
-        if (latEl) latEl.textContent = `${Math.abs(currentLat).toFixed(4)}° ${currentLat >= 0 ? 'N' : 'S'}`;
-        if (latDecEl) latDecEl.textContent = `${S.decimal || 'Decimal'}: ${currentLat.toFixed(6)}`;
-        if (lngEl) lngEl.textContent = `${Math.abs(currentLng).toFixed(4)}° ${currentLng >= 0 ? 'E' : 'W'}`;
-        if (lngDecEl) lngDecEl.textContent = `${S.decimal || 'Decimal'}: ${currentLng.toFixed(6)}`;
         if (addrEl) addrEl.textContent = currentAddress;
         if (cityEl) cityEl.textContent = ipData.city || S.cityFallback || 'Detected city';
         if (citySubEl) citySubEl.textContent = S.ipPrecision || 'Approximate (IP-level)';
         if (stateEl) stateEl.textContent = `${ipData.region || ''}, ${ipData.country || ''}`;
         if (stateSubEl) stateSubEl.textContent = ipData.countryCode ? `ISO 3166-1: ${ipData.countryCode}${ipData.regionCode ? '-' + ipData.regionCode : ''}` : '';
-        if (accEl) accEl.textContent = '± 10 km (IP)';
         const accSubEl = document.getElementById('data-accuracy-sub');
         if (accSubEl) accSubEl.textContent = S.accuracyIp || 'Estimated from your IP';
-        if (altEl) altEl.textContent = S.altitudeIpNone || 'Not available via IP';
 
-        if (mapCoordChip) {
-          mapCoordChip.textContent = `${currentLat.toFixed(4)}°, ${currentLng.toFixed(4)}°`;
-        }
+        renderTelemetryValues();
 
         setMapStatus(S.ipStatus || 'Approximate (IP)');
         initMap(currentLat, currentLng, 10000);
@@ -1099,7 +1149,9 @@ const homeFaqSchema = {
         }
         return;
       }
-      const coordStr = `${currentLat.toFixed(6)}, ${currentLng.toFixed(6)}`;
+      const coordStr = getCoordFormat() === 'dms'
+        ? `${CoordUtils.formatDMS(currentLat, true)}, ${CoordUtils.formatDMS(currentLng, false)}`
+        : `${currentLat.toFixed(6)}, ${currentLng.toFixed(6)}`;
       navigator.clipboard.writeText(coordStr).then(() => {
         const span = this.querySelector('span');
         if (span) {
@@ -1131,6 +1183,11 @@ const homeFaqSchema = {
           currentLat = p.latitude;
           currentLng = p.longitude;
           currentAccuracy = p.accuracy;
+          currentAltitude = p.altitude;
+          currentSpeed = p.speed;
+          currentHeading = p.heading;
+          currentIsIpFallback = false;
+          renderTelemetryValues();
           initMap(p.latitude, p.longitude, p.accuracy);
           updateFormatDisplays(p.latitude, p.longitude);
         }, (err) => {
@@ -1141,6 +1198,10 @@ const homeFaqSchema = {
         watchId = null;
       }
     });
+
+    // Listen to live preference updates from SettingsDrawer
+    window.addEventListener('setting:coord-format', renderTelemetryValues);
+    window.addEventListener('setting:unit-system', renderTelemetryValues);
 
     // Nominatim / Address lookup toggle
     const nomToggle = document.getElementById('nominatim-toggle') as HTMLInputElement;
@@ -1222,31 +1283,62 @@ const homeFaqSchema = {
         msg.style.color = '#d97706';
       }
     });
+
+    // Fullscreen HUD Focus Mode (AFlipClock-inspired immersive mode)
+    const telemetryWrapper = document.getElementById('telemetry-section');
+    const fullscreenBtn = document.getElementById('fullscreen-btn');
+    const exitFullscreenBtn = document.getElementById('exit-fullscreen-btn');
+
+    function toggleFullscreenHUD(forceState?: boolean) {
+      if (!telemetryWrapper) return;
+      const willBeFullscreen = typeof forceState === 'boolean'
+        ? forceState
+        : !telemetryWrapper.classList.contains('is-fullscreen-hud');
+
+      if (willBeFullscreen) {
+        telemetryWrapper.classList.add('is-fullscreen-hud');
+        document.body.style.overflow = 'hidden';
+        if (exitFullscreenBtn) exitFullscreenBtn.style.display = 'inline-flex';
+        const label = document.getElementById('fullscreen-btn-label');
+        if (label) label.textContent = 'Exit HUD';
+      } else {
+        telemetryWrapper.classList.remove('is-fullscreen-hud');
+        document.body.style.overflow = '';
+        if (exitFullscreenBtn) exitFullscreenBtn.style.display = 'none';
+        const label = document.getElementById('fullscreen-btn-label');
+        if (label) label.textContent = 'Focus HUD';
+      }
+
+      // Invalidate map size so Leaflet resizes to the full viewport smoothly
+      setTimeout(() => {
+        window.dispatchEvent(new Event('resize'));
+        if (mapInstance && typeof (mapInstance as any).invalidateSize === 'function') {
+          (mapInstance as any).invalidateSize();
+        }
+      }, 120);
+    }
+
+    fullscreenBtn?.addEventListener('click', () => toggleFullscreenHUD());
+    exitFullscreenBtn?.addEventListener('click', () => toggleFullscreenHUD(false));
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && telemetryWrapper?.classList.contains('is-fullscreen-hud')) {
+        toggleFullscreenHUD(false);
+      }
+    });
   </script>
 
   <style>
   :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
   button:active, a:active { transform: translateY(1px); }
   button:disabled, a[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
-  h1, h2, h3, .hero-title-stitch, .telemetry-heading-title, .section-title-stitch {
+  h1, h2, h3, .telemetry-heading-title, .section-title-stitch {
     overflow-wrap: break-word;
     min-width: 0;
     text-wrap: balance;
   }
-  .stitch-hero {
-    padding-top: calc(var(--header-height) + var(--space-8)) !important;
-  }
-  .stitch-hero,
-  .stitch-hero .container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-  .hero-title-stitch {
-    text-align: center;
-    margin-inline: auto;
-    max-width: 800px;
+  .privacy-banner-stitch {
+    margin-bottom: 0;
   }
 
     /* Emergency Readout Card */

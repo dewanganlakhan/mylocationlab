@@ -6,6 +6,8 @@
 import SEOHead from "../components/SEOHead.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import SettingsDrawer from "../components/SettingsDrawer.astro";
+import BottomTabs from "../components/BottomTabs.astro";
 import "../styles/global.css";
 import "../styles/components.css";
 import { getLangFromUrl, languages, type SupportedLang } from "../i18n/config";
@@ -134,6 +136,10 @@ const allJsonLd = jsonLd
     </main>
 
     <Footer lang={docLang} />
+
+    <!-- AFlipClock-Inspired App Experience: Right-Side Settings Drawer & Docked Bottom Navigation Tabs -->
+    <SettingsDrawer lang={docLang} currentPath={Astro.url.pathname} />
+    <BottomTabs lang={docLang} activeSection={activeSection} />
 
     <!-- Leaflet JS (self-hosted, only on pages that render maps) -->
     {leaflet && <script is:inline defer src="/vendor/leaflet/leaflet.js" />}

@@ -1,0 +1,158 @@
+---
+/**
+ * BottomTabs — Docked Bottom Navigation Tabs
+ * Inspired by aflipclock.com bottom tool switcher.
+ * Provides instant thumb-accessible tool switching on mobile & desktop dock.
+ */
+import { getLocalizedPath, type SupportedLang, defaultLang } from '../i18n/config';
+
+interface Props {
+  lang?: string;
+  activeSection?: string;
+}
+
+const { lang = defaultLang, activeSection = '' } = Astro.props;
+const currentPath = Astro.url.pathname;
+
+const homePath = getLocalizedPath('/', lang);
+const mapsPath = getLocalizedPath('/maps/', lang);
+const coordsPath = getLocalizedPath('/tools/gps-coordinates/', lang);
+const addressPath = getLocalizedPath('/tools/address-finder/', lang);
+const toolsPath = getLocalizedPath('/tools/', lang);
+
+const isHome = currentPath === homePath || currentPath === '/' || currentPath === `/${lang}/` || currentPath === `/${lang}`;
+const isMaps = currentPath.includes('/maps');
+const isCoords = currentPath.includes('gps-coordinates') || currentPath.includes('latitude-longitude');
+const isAddress = currentPath.includes('address-finder') || currentPath.includes('/address');
+const isTools = !isCoords && !isAddress && currentPath.includes('/tools');
+
+// Multilingual labels for bottom tabs
+const labels: Record<string, { location: string; map: string; coords: string; address: string; tools: string; settings: string }> = {
+  en: { location: "Location", map: "Map", coords: "Coordinates", address: "Address", tools: "Tools", settings: "Settings" },
+  es: { location: "Ubicación", map: "Mapa", coords: "Coordenadas", address: "Dirección", tools: "Herramientas", settings: "Ajustes" },
+  fr: { location: "Position", map: "Carte", coords: "Coordonnées", address: "Adresse", tools: "Outils", settings: "Options" },
+  de: { location: "Standort", map: "Karte", coords: "Koordinaten", address: "Adresse", tools: "Werkzeuge", settings: "Optionen" },
+  pt: { location: "Localização", map: "Mapa", coords: "Coordenadas", address: "Endereço", tools: "Ferramentas", settings: "Ajustes" },
+  hi: { location: "स्थान", map: "मानचित्र", coords: "निर्देशांक", address: "पता", tools: "उपकरण", settings: "सेटिंग्स" },
+  id: { location: "Lokasi", map: "Peta", coords: "Koordinat", address: "Alamat", tools: "Alat", settings: "Pengaturan" },
+  ja: { location: "現在地", map: "地図", coords: "座標", address: "住所", tools: "ツール", settings: "設定" },
+  it: { location: "Posizione", map: "Mappa", coords: "Coordinate", address: "Indirizzo", tools: "Strumenti", settings: "Impostazioni" },
+  ru: { location: "Локация", map: "Карта", coords: "Координаты", address: "Адрес", tools: "Инструменты", settings: "Настройки" },
+};
+
+const tabLabels = labels[lang] || labels.en;
+---
+
+<nav class="bottom-tabs-nav" aria-label="Quick tools bottom navigation">
+  <div class="bottom-tabs-inner">
+    <!-- Tab 1: My Location -->
+    <a
+      href={homePath}
+      class={`bottom-tab-link ${isHome ? 'active' : ''}`}
+      aria-label={tabLabels.location}
+      title={tabLabels.location}
+    >
+      <span class="bottom-tab-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="8"></circle>
+          <line x1="12" y1="2" x2="12" y2="6"></line>
+          <line x1="12" y1="18" x2="12" y2="22"></line>
+          <line x1="2" y1="12" x2="6" y2="12"></line>
+          <line x1="18" y1="12" x2="22" y2="12"></line>
+        </svg>
+      </span>
+      <span class="bottom-tab-label">{tabLabels.location}</span>
+      {isHome && <span class="bottom-tab-indicator" aria-hidden="true"></span>}
+    </a>
+
+    <!-- Tab 2: Map -->
+    <a
+      href={mapsPath}
+      class={`bottom-tab-link ${isMaps ? 'active' : ''}`}
+      aria-label={tabLabels.map}
+      title={tabLabels.map}
+    >
+      <span class="bottom-tab-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon>
+          <line x1="9" y1="3" x2="9" y2="18"></line>
+          <line x1="15" y1="6" x2="15" y2="21"></line>
+        </svg>
+      </span>
+      <span class="bottom-tab-label">{tabLabels.map}</span>
+      {isMaps && <span class="bottom-tab-indicator" aria-hidden="true"></span>}
+    </a>
+
+    <!-- Tab 3: Coordinates -->
+    <a
+      href={coordsPath}
+      class={`bottom-tab-link ${isCoords ? 'active' : ''}`}
+      aria-label={tabLabels.coords}
+      title={tabLabels.coords}
+    >
+      <span class="bottom-tab-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="2" y1="12" x2="22" y2="12"></line>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+        </svg>
+      </span>
+      <span class="bottom-tab-label">{tabLabels.coords}</span>
+      {isCoords && <span class="bottom-tab-indicator" aria-hidden="true"></span>}
+    </a>
+
+    <!-- Tab 4: Address Finder -->
+    <a
+      href={addressPath}
+      class={`bottom-tab-link ${isAddress ? 'active' : ''}`}
+      aria-label={tabLabels.address}
+      title={tabLabels.address}
+    >
+      <span class="bottom-tab-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+      </span>
+      <span class="bottom-tab-label">{tabLabels.address}</span>
+      {isAddress && <span class="bottom-tab-indicator" aria-hidden="true"></span>}
+    </a>
+
+    <!-- Tab 5: All Tools -->
+    <a
+      href={toolsPath}
+      class={`bottom-tab-link ${isTools ? 'active' : ''}`}
+      aria-label={tabLabels.tools}
+      title={tabLabels.tools}
+    >
+      <span class="bottom-tab-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="14" y="14" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+        </svg>
+      </span>
+      <span class="bottom-tab-label">{tabLabels.tools}</span>
+      {isTools && <span class="bottom-tab-indicator" aria-hidden="true"></span>}
+    </a>
+
+    <!-- Tab 6: Settings Gear Trigger -->
+    <button
+      type="button"
+      class="bottom-tab-link bottom-tab-settings-btn"
+      data-open-settings
+      aria-label={tabLabels.settings}
+      title={tabLabels.settings}
+    >
+      <span class="bottom-tab-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </span>
+      <span class="bottom-tab-label">{tabLabels.settings}</span>
+    </button>
+  </div>
+</nav>
+
