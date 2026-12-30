@@ -1,7 +1,7 @@
 ---
 /**
  * MockLocationView — Multilingual Guide: How Mock Locations Work
- * Fully localized across en, es, fr, de, pt, hi, id with contextual links
+ * Fully localized across en, es, fr, de, pt, hi, id, it, ja, ru with contextual links
  */
 import ContentLayout from '../../layouts/ContentLayout.astro';
 import FAQAccordion from '../FAQAccordion.astro';
@@ -664,6 +664,285 @@ const translations: Record<string, any> = {
     tool3Desc: "Fisika satelit",
     tool4Title: "Perbaiki Lokasi",
     tool4Desc: "Langkah perbaikan"
+  },
+  it: {
+    title: "Come Funzionano le Posizioni Fittizie: Test e Spoofing GPS | MyLocationLab",
+    description: "In breve: Scopri come gli sviluppatori emulano le coordinate GPS con Chrome DevTools Sensors, le posizioni fittizie di Android e la simulazione GPX in Xcode su iOS.",
+    h1: "Come Funzionano le Posizioni Fittizie: Test e Spoofing GPS per Sviluppatori",
+    subtitle: "Una guida pratica per sviluppatori e QA su provider di posizione fittizia su Android, simulazione di percorsi GPX in Xcode e override dei sensori in Chrome DevTools.",
+
+    inShort: "In breve: Le posizioni fittizie (mock location) consentono a sviluppatori e tester di simulare coordinate geografiche arbitrarie su un dispositivo senza spostarsi fisicamente. I sistemi operativi e i browser moderni offrono API di test native—come Chrome DevTools Sensors, le Opzioni sviluppatore di Android e i file GPX di Xcode—che forniscono valori sintetici di latitudine e longitudine direttamente alle applicazioni.",
+
+    takeawaysTitle: "Punti Chiave",
+    takeaways: [
+      "Chrome DevTools ed Edge DevTools permettono la simulazione istantanea delle coordinate tramite la scheda Sensors, senza alcuna installazione.",
+      "Android supporta provider fittizi a livello di sistema tramite le Opzioni sviluppatore per testare app mobili native.",
+      "iOS richiede la simulazione tramite Xcode su un Mac collegato o la riproduzione di percorsi GPX nelle build di sviluppo.",
+      "Le app bancarie e di ride-hailing rilevano le posizioni fittizie tramite flag del sistema operativo come Location.isMock().",
+      "Puoi ispezionare le posizioni sintetiche e verificare i raggi di errore simulati con i nostri strumenti di diagnostica in tempo reale."
+    ],
+
+    p1: "Quando si progettano software basati sulla posizione—come sistemi di smistamento, allarmi geofencing o motori di contenuti locali—sviluppatori e tester QA devono verificare il comportamento delle coordinate in continenti diversi. Se durante la normale navigazione compaiono coordinate inaspettate, consulta la nostra guida alla risoluzione dei problemi per <a href='/guides/wrong-location/'>correggere gli errori di posizione errata</a>.",
+    p2: "Per testare il modo in cui le applicazioni web gestiscono gli eventi di posizionamento, gli sviluppatori possono invocare navigator.geolocation insieme agli override dei sensori del browser; approfondisci i dettagli di implementazione nella nostra <a href='/guides/browser-geolocation-api-guide/'>guida all'API HTML5 Geolocation</a>. Per la verifica QA, monitora il raggio orizzontale simulato e la direzione con il nostro <a href='/tools/gps-accuracy/'>controllo di precisione GPS</a>, oppure confronta le coordinate attive con la telemetria satellitare reale nel nostro <a href='/gps/'>hub Le mie coordinate GPS</a>. Per capire come la simulazione della posizione influisce sulla privacy dell'utente e sulla sicurezza dei dispositivi mobili, leggi la nostra guida completa su <a href='/guides/gps-privacy-and-security/'>privacy e sicurezza GPS</a>.",
+
+    calloutBadge: "🧪 Verifica Coordinate in Tempo Reale",
+    calloutTitle: "Verifica le Tue Coordinate GPS Emulate",
+    calloutDesc: "Apri il nostro ispettore GPS in tempo reale per confermare che il browser o l'emulatore rifletta esattamente la latitudine, la longitudine e il raggio di precisione configurati.",
+    calloutBtn: "Testa Coordinate Live →",
+
+    h2Browser: "1. Simulare la Posizione in Google Chrome ed Edge (DevTools Sensors)",
+    pBrowser: "I browser desktop basati su Chromium offrono il modo più rapido per emulare coordinate personalizzate senza installare estensioni o software di terze parti:",
+    step1Title: "Apri gli Strumenti per Sviluppatori",
+    step1Desc: "Premi F12 (oppure Cmd + Option + I su macOS / Ctrl + Shift + I su Windows) per aprire DevTools nel browser.",
+    step2Title: "Apri il Pannello Sensors",
+    step2Desc: "Premi Cmd + Shift + P (macOS) o Ctrl + Shift + P (Windows) > digita 'Sensors' > seleziona 'Show Sensors'.",
+    step3Title: "Seleziona Coordinate Predefinite o Personalizzate",
+    step3Desc: "Alla voce 'Location', scegli una preimpostazione (es. Londra, Tokyo, San Francisco) oppure seleziona 'Other...' e inserisci Latitudine, Longitudine e Timezone ID personalizzati.",
+
+    h2Android: "2. Posizioni Fittizie su Android (Opzioni Sviluppatore)",
+    pAndroid: "Android include un sottosistema di test nativo in LocationManager pensato per l'automazione QA:",
+    and1: "Attiva le Opzioni sviluppatore: apri Impostazioni > Informazioni sul telefono > tocca 'Numero build' 7 volte fino a visualizzare 'Ora sei uno sviluppatore!'.",
+    and2: "Installa un'app affidabile di provider GPS fittizio dal Google Play Store (ad es. GPS Emulator o Mock Locations).",
+    and3: "Vai su Impostazioni > Sistema > Opzioni sviluppatore > tocca 'Seleziona app di posizione fittizia' > seleziona lo strumento di test installato.",
+    and4: "Apri l'app del provider fittizio, cerca le coordinate di test desiderate e avvia la trasmissione sintetica.",
+
+    h2Ios: "3. Simulazione di Percorsi GPX su iOS con Xcode",
+    pIos: "Apple iOS non espone un interruttore utente per il GPS fittizio, ma gli sviluppatori possono simulare le posizioni usando gli strumenti ufficiali Apple:",
+    ios1: "Collega il tuo iPhone o iPad a un Mac con Xcode in esecuzione.",
+    ios2: "Crea un file XML .gpx (GPS Exchange Format) contenente coordinate dei waypoint, altitudini e timestamp.",
+    ios3: "Nel menu Debug di Xcode, seleziona 'Simulate Location' e scegli il file waypoint o di riproduzione percorso GPX.",
+
+    h2Detection: "4. Come le App Rilevano le Posizioni Fittizie Dietro le Quinte",
+    pDetection: "Per contrastare frodi nel settore bancario, cheat nei giochi ed equità nelle app di consegna, i sistemi operativi mobili espongono flag programmatici per avvisare le app quando sono attive posizioni sintetiche:",
+    det1: "Flag di Mock su Android: Location.isFromMockProvider() (API 18+) e Location.isMock() (API 31+) restituiscono true se le coordinate provengono da un provider fittizio.",
+    det2: "Discrepanze tra Rete e Sensori: le applicazioni confrontano i timestamp GPS con il timing advance delle celle telefoniche e i segnali BSSID Wi-Fi per individuare anomalie sintetiche.",
+
+    workedExampleTitle: "Esempio Pratico: Sovrascrivere la Posizione in Chrome DevTools",
+    workedExampleIntro: "Esempio passo dopo passo per impostare la posizione del browser su Parigi, Francia (48.8584° N, 2.2945° E):",
+    workedExampleStep1: "1. Apri Chrome DevTools > premi Cmd + Shift + P (Ctrl + Shift + P) > digita 'Sensors' > premi Invio.",
+    workedExampleStep2: "2. Nella scheda Sensors, apri il menu a discesa 'Location' e scegli 'Other...'.",
+    workedExampleStep3: "3. Inserisci Latitude: 48.8584 e Longitude: 2.2945 (coordinate della Torre Eiffel).",
+    workedExampleStep4: "4. Apri il nostro strumento La mia posizione: il browser segnalerà immediatamente Parigi come posizione attiva.",
+
+    commonMistakesTitle: "Errori Comuni Durante la Simulazione della Posizione",
+    commonMistakes: [
+      { mistake: "Dimenticare di disattivare l'override dei sensori in DevTools", explanation: "Una volta attivato, Chrome mantiene l'override in quella scheda finché non viene chiusa o reimpostata, causando la visualizzazione imprevista della città sbagliata." },
+      { mistake: "Aspettarsi che la posizione fittizia del browser cambi l'indirizzo IP", explanation: "La simulazione modifica solo navigator.geolocation. Il tuo indirizzo IP pubblico resta collegato al tuo vero ISP fisico, a meno che non utilizzi una VPN." },
+      { mistake: "Testare su app in produzione con i flag di mock attivi", explanation: "Le app bancarie e di sicurezza segnalano automaticamente gli account o bloccano le transazioni se Location.isMock() restituisce true." }
+    ],
+
+    faqs: [
+      { question: "Simulare la posizione GPS cambia il mio indirizzo IP?", answer: "No. La simulazione GPS altera solo le coordinate hardware segnalate dalle API di localizzazione del dispositivo. I siti web che determinano la tua posizione tramite indirizzo IP vedranno comunque il gateway reale del tuo ISP, a meno che tu non usi una VPN o un proxy." },
+      { question: "Come faccio a riportare il browser al GPS reale?", answer: "In Chrome DevTools > pannello Sensors, apri il menu a discesa 'Location' e seleziona 'No override'. Sui dispositivi mobili, disattiva l'app di posizione fittizia nelle Opzioni sviluppatore." },
+      { question: "I siti web possono rilevare se sto usando Chrome DevTools Sensors?", answer: "Le normali applicazioni web non possono verificare direttamente se Chrome DevTools Sensors è attivo, ma incongruenze tra la posizione IP e le coordinate GPS segnalate possono indicare una simulazione." }
+    ],
+
+    nextStepsTitle: "Prossimi Passi e Diagnostica per Sviluppatori",
+    nextSteps: [
+      { title: "Guida alla Geolocation HTML5", href: "/guides/browser-geolocation-api-guide/", desc: "Padroneggia i metodi, i parametri e la gestione degli errori di navigator.geolocation." },
+      { title: "Controllo Precisione GPS", href: "/tools/gps-accuracy/", desc: "Verifica in tempo reale i raggi di precisione e il flusso di coordinate nel browser." },
+      { title: "Correggi Errori di Posizione Errata", href: "/guides/wrong-location/", desc: "Diagnostica scostamenti indesiderati causati da override dei sensori rimasti attivi." }
+    ],
+
+    callout2Badge: "🧭 Conversione di Formato",
+    callout2Title: "Converti le Coordinate di Test",
+    callout2Desc: "Converti i waypoint di test GPS tra Gradi Decimali (DD), Gradi-Minuti-Secondi (DMS) e Universal Transverse Mercator (UTM).",
+    callout2Btn: "Apri il Convertitore di Coordinate →",
+    connectedTitle: "🔗 Guide e Strumenti di Test Collegati",
+    tool1Title: "API Geolocation HTML5",
+    tool1Desc: "Guida all'implementazione",
+    tool2Title: "Monitor Precisione GPS",
+    tool2Desc: "Testa i raggi di errore simulati",
+    tool3Title: "Come Funziona il GPS",
+    tool3Desc: "Fisica della trilaterazione satellitare",
+    tool4Title: "Correggi Posizione Errata",
+    tool4Desc: "Passaggi per la risoluzione"
+  },
+  ja: {
+    title: "モックロケーションの仕組み：GPSテストとスプーフィング | MyLocationLab",
+    description: "要するに：Chrome DevTools Sensors、Androidの仮の位置情報、iOS XcodeのGPXシミュレーションを使ってGPS座標をエミュレートする方法を解説します。",
+    h1: "モックロケーションの仕組み：開発者向けGPSテスト＆スプーフィング",
+    subtitle: "Androidの仮の位置情報プロバイダー、XcodeのGPXルートシミュレーション、Chrome DevToolsのセンサー上書きを解説する開発者・QA向けガイド。",
+
+    inShort: "要するに：モックロケーション（仮の位置情報）を使うと、開発者やテスターは実際に現地へ移動することなく、デバイス上で任意の地理座標をシミュレートできます。最新のOSやブラウザには、Chrome DevTools Sensors、Android開発者向けオプション、Xcode GPXファイルなどのネイティブテストAPIが用意されており、合成された緯度・経度値をアプリに直接供給できます。",
+
+    takeawaysTitle: "重要なポイント",
+    takeaways: [
+      "ChromeおよびEdgeのDevToolsでは、Sensorsタブからインストール不要ですぐに座標をモックできます。",
+      "Androidでは開発者向けオプションを通じて、ネイティブアプリテスト用のシステム全体向けモックプロバイダーを利用できます。",
+      "iOSでは開発ビルドにおいて、Macに接続したXcodeのシミュレーションやGPXルート再生が必要です。",
+      "銀行アプリや配車アプリは、Location.isMock()などのOSフラグを使ってモックロケーションを検出します。",
+      "ライブ診断ツールを使って、合成された測位結果とシミュレートされた誤差半径を検証できます。"
+    ],
+
+    p1: "配車システム、ジオフェンシングアラーム、地域限定コンテンツエンジンなどの位置情報対応ソフトウェアを開発する際、開発者やQAテスターは離れた大陸間での座標挙動を確認する必要があります。通常のブラウジング中に意図しない座標が表示される場合は、<a href='/guides/wrong-location/'>誤った位置情報エラーの修正ガイド</a>をご覧ください。",
+    p2: "Webアプリが測位イベントをどう処理するかをテストするには、navigator.geolocationとブラウザのセンサー上書き機能を組み合わせます。実装の詳細は<a href='/guides/browser-geolocation-api-guide/'>HTML5 Geolocation APIガイド</a>で学べます。QA検証では<a href='/tools/gps-accuracy/'>GPS精度チェッカー</a>でシミュレートされた水平誤差半径と方位を監視するか、<a href='/gps/'>GPS座標ハブ</a>で現在の座標と実際の衛星テレメトリを比較してください。位置情報シミュレーションがユーザーのプライバシーやモバイルセキュリティに与える影響については、<a href='/guides/gps-privacy-and-security/'>GPSプライバシーとセキュリティ</a>の完全ガイドをお読みください。",
+
+    calloutBadge: "🧪 ライブ座標検証",
+    calloutTitle: "エミュレートしたGPS座標を確認",
+    calloutDesc: "ライブGPSインスペクターを開いて、ブラウザやエミュレーターが設定した正確な緯度・経度・精度半径を反映しているか確認しましょう。",
+    calloutBtn: "ライブ座標をテスト →",
+
+    h2Browser: "1. Google Chrome・Edgeで位置情報をモックする（DevTools Sensors）",
+    pBrowser: "デスクトップ版Chromiumブラウザは、拡張機能やサードパーティ製ソフトをインストールせずにカスタム座標をエミュレートできる最速の方法です：",
+    step1Title: "デベロッパーツールを開く",
+    step1Desc: "F12（macOSでは Cmd + Option + I / Windowsでは Ctrl + Shift + I）を押してブラウザのDevToolsを開きます。",
+    step2Title: "Sensorsドロワーを開く",
+    step2Desc: "Cmd + Shift + P（macOS）または Ctrl + Shift + P（Windows）を押し、「Sensors」と入力して「Show Sensors」を選択します。",
+    step3Title: "プリセットまたはカスタム座標を選択",
+    step3Desc: "「Location」からプリセット（ロンドン、東京、サンフランシスコなど）を選ぶか、「Other...」を選択して任意の緯度（Latitude）、経度（Longitude）、タイムゾーンIDを入力します。",
+
+    h2Android: "2. Androidでのモックロケーション（開発者向けオプション）",
+    pAndroid: "AndroidにはQA自動化向けに設計されたネイティブのLocationManagerテストサブシステムが組み込まれています：",
+    and1: "開発者向けオプションを有効化：「設定」>「デバイス情報」>「ビルド番号」を7回タップし、「デベロッパーになりました！」と表示されるまで繰り返します。",
+    and2: "Google Playストアから信頼できるモックGPSプロバイダーアプリ（例：GPS EmulatorやMock Locations）をインストールします。",
+    and3: "「設定」>「システム」>「開発者向けオプション」>「仮の現在地情報アプリを選択」をタップし、インストールしたテストツールを選びます。",
+    and4: "モックプロバイダーアプリを開き、テスト対象の座標を検索して合成位置情報の配信を開始します。",
+
+    h2Ios: "3. Xcodeを使ってiOSでGPXルートをシミュレートする",
+    pIos: "AppleのiOSにはユーザー向けの仮GPS切り替えスイッチはありませんが、開発者はApple公式の開発ツールを使って位置情報をシミュレートできます：",
+    ios1: "Xcodeが起動しているMacにiPhoneまたはiPadを接続します。",
+    ios2: "ターゲットのウェイポイント座標、標高、タイムスタンプを含む.gpx（GPS Exchange Format）XMLファイルを作成します。",
+    ios3: "XcodeのDebugメニューで「Simulate Location」を選択し、作成したGPXウェイポイントまたはルート再生ファイルを選びます。",
+
+    h2Detection: "4. アプリがモックロケーションを内部で検出する仕組み",
+    pDetection: "金融アプリの不正防止、ゲームのチート対策、配送アプリの公平な割り当てを実現するため、モバイルOSは合成された位置情報が有効な場合にアプリへ通知するプログラム上のフラグを提供しています：",
+    det1: "Androidモックフラグ：Location.isFromMockProvider()（API 18+）とLocation.isMock()（API 31+）は、座標がモックプロバイダー由来の場合にtrueを返します。",
+    det2: "ネットワークとセンサーの不一致：アプリはGPSのタイムスタンプを基地局のタイミングアドバンスやWi-FiのBSSID信号と比較して、合成による異常を特定します。",
+
+    workedExampleTitle: "実践例：Chrome DevToolsで位置情報を上書きする",
+    workedExampleIntro: "ブラウザの現在地をフランス・パリ（48.8584° N, 2.2945° E）に設定する手順：",
+    workedExampleStep1: "1. Chrome DevToolsを開く > Cmd + Shift + P（Ctrl + Shift + P）を押す > 「Sensors」と入力 > Enterを押す。",
+    workedExampleStep2: "2. Sensorsタブで「Location」ドロップダウンをクリックし、「Other...」を選択。",
+    workedExampleStep3: "3. Latitude: 48.8584、Longitude: 2.2945（エッフェル塔の座標）を入力。",
+    workedExampleStep4: "4. 当サイトの「現在地」ツールを開く：ブラウザは即座にパリを有効な位置情報として報告します。",
+
+    commonMistakesTitle: "位置情報のモックでよくある失敗",
+    commonMistakes: [
+      { mistake: "DevToolsのセンサー上書きをオフにし忘れる", explanation: "一度有効にすると、タブを閉じるかリセットするまで上書き設定が維持されるため、他のサイトで意図しない都市が突然表示される原因になります。" },
+      { mistake: "ブラウザのモックロケーションでIPアドレスも変わると思い込む", explanation: "位置情報のモックはnavigator.geolocationのみを上書きします。VPNを経由しない限り、パブリックIPアドレスは実際のISPに紐づいたままです。" },
+      { mistake: "モックフラグを有効にしたまま本番アプリでテストする", explanation: "Location.isMock()がtrueになると、銀行アプリやセキュリティアプリは自動的にアカウントにフラグを立てたり取引をブロックしたりします。" }
+    ],
+
+    faqs: [
+      { question: "GPS位置情報をモックするとIPアドレスも変わりますか？", answer: "いいえ。GPSのモックはデバイスの位置情報APIが報告するハードウェア座標のみを変更します。VPNやプロキシを使わない限り、IPアドレスから位置を判定するWebサイトには実際のISPゲートウェイが見えたままです。" },
+      { question: "ブラウザを実際のGPS位置情報に戻すにはどうすればいいですか？", answer: "Chrome DevToolsのSensorsドロワーで「Location」ドロップダウンをクリックし、「No override」を選択してください。モバイル端末では、開発者向けオプションから仮の現在地情報アプリを無効にします。" },
+      { question: "WebサイトはChrome DevTools Sensorsの使用を検出できますか？", answer: "通常のWebアプリはChrome DevTools Sensorsが有効かどうかを直接確認することはできませんが、IPの位置と報告されたGPS座標の不一致からシミュレーションが推測される可能性があります。" }
+    ],
+
+    nextStepsTitle: "次のステップと開発者向け診断ツール",
+    nextSteps: [
+      { title: "HTML5 Geolocationガイド", href: "/guides/browser-geolocation-api-guide/", desc: "navigator.geolocationのメソッド、パラメータ、エラーハンドリングを習得しましょう。" },
+      { title: "GPS精度チェッカー", href: "/tools/gps-accuracy/", desc: "ブラウザ上で精度半径と座標のストリーミングをリアルタイムに検証できます。" },
+      { title: "誤った位置情報エラーを修正", href: "/guides/wrong-location/", desc: "古いセンサー上書き設定が原因で起きる位置ずれを診断・解消しましょう。" }
+    ],
+
+    callout2Badge: "🧭 形式変換",
+    callout2Title: "テスト用座標を変換する",
+    callout2Desc: "GPSテストのウェイポイントを10進法度（DD）、度分秒（DMS）、UTM座標の間で変換できます。",
+    callout2Btn: "座標変換ツールを開く →",
+    connectedTitle: "🔗 関連ガイド＆テストツール",
+    tool1Title: "HTML5 Geolocation API",
+    tool1Desc: "コード実装ガイド",
+    tool2Title: "GPS精度モニター",
+    tool2Desc: "誤差半径のシミュレーション確認",
+    tool3Title: "GPSの仕組み",
+    tool3Desc: "衛星三辺測量の物理",
+    tool4Title: "誤った位置情報を修正",
+    tool4Desc: "トラブルシューティング手順"
+  },
+  ru: {
+    title: "Как работают фиктивные местоположения: тест и подмена GPS | MyLocationLab",
+    description: "Коротко: узнайте, как разработчики эмулируют координаты GPS с помощью Chrome DevTools Sensors, фиктивных местоположений Android и GPX-симуляции в Xcode на iOS.",
+    h1: "Как работают фиктивные местоположения: тестирование и подмена GPS для разработчиков",
+    subtitle: "Руководство для разработчиков и QA-инженеров о провайдерах фиктивного местоположения на Android, симуляции GPX-маршрутов в Xcode и переопределении датчиков в Chrome DevTools.",
+
+    inShort: "Коротко: фиктивные местоположения (mock location) позволяют разработчикам и тестировщикам имитировать произвольные географические координаты на устройстве без физического перемещения. Современные ОС и браузеры предоставляют встроенные API для тестирования — например, Chrome DevTools Sensors, параметры разработчика Android и GPX-файлы в Xcode, — передающие искусственные значения широты и долготы напрямую в приложения.",
+
+    takeawaysTitle: "Ключевые выводы",
+    takeaways: [
+      "Chrome и Edge DevTools позволяют мгновенно подменять координаты через вкладку Sensors без установки расширений.",
+      "Android поддерживает системные провайдеры фиктивного местоположения через «Для разработчиков» для тестирования мобильных приложений.",
+      "iOS требует подключения к Mac с Xcode для симуляции или воспроизведения GPX-маршрутов в сборках для разработки.",
+      "Банковские приложения и сервисы такси определяют подмену координат с помощью системных флагов, таких как Location.isMock().",
+      "Проверить искусственные координаты и радиус погрешности можно с помощью наших онлайн-инструментов диагностики."
+    ],
+
+    p1: "При разработке ПО с геолокацией — систем диспетчеризации, геозон или сервисов локального контента — разработчикам и QA-специалистам нужно проверять работу координат на разных континентах. Если неожиданные координаты появляются при обычном просмотре сайтов, обратитесь к нашему руководству по <a href='/guides/wrong-location/'>исправлению ошибок неверного местоположения</a>.",
+    p2: "Чтобы проверить, как веб-приложения обрабатывают события позиционирования, разработчики используют navigator.geolocation вместе с переопределением датчиков браузера; подробности реализации описаны в нашем <a href='/guides/browser-geolocation-api-guide/'>руководстве по HTML5 Geolocation API</a>. Для QA-проверки отслеживайте смоделированный горизонтальный радиус и курс в <a href='/tools/gps-accuracy/'>инструменте проверки точности GPS</a> или сравните активные координаты с реальной спутниковой телеметрией в разделе <a href='/gps/'>Мои GPS-координаты</a>. Чтобы узнать, как симуляция местоположения влияет на приватность и безопасность мобильных устройств, прочитайте наше полное руководство по <a href='/guides/gps-privacy-and-security/'>конфиденциальности и безопасности GPS</a>.",
+
+    calloutBadge: "🧪 Проверка координат в реальном времени",
+    calloutTitle: "Проверьте эмулируемые GPS-координаты",
+    calloutDesc: "Откройте наш живой GPS-инспектор, чтобы убедиться, что браузер или эмулятор точно отражает заданную широту, долготу и радиус точности.",
+    calloutBtn: "Проверить координаты →",
+
+    h2Browser: "1. Подмена местоположения в Google Chrome и Edge (DevTools Sensors)",
+    pBrowser: "Десктопные браузеры на базе Chromium — самый быстрый способ эмулировать произвольные координаты без установки расширений или стороннего ПО:",
+    step1Title: "Откройте инструменты разработчика",
+    step1Desc: "Нажмите F12 (или Cmd + Option + I на macOS / Ctrl + Shift + I на Windows), чтобы открыть DevTools.",
+    step2Title: "Откройте панель Sensors",
+    step2Desc: "Нажмите Cmd + Shift + P (macOS) или Ctrl + Shift + P (Windows) > введите 'Sensors' > выберите 'Show Sensors'.",
+    step3Title: "Выберите пресет или задайте координаты вручную",
+    step3Desc: "В разделе 'Location' выберите готовый город (Лондон, Токио, Сан-Франциско) или пункт 'Other...' и введите собственные значения широты (Latitude), долготы (Longitude) и Timezone ID.",
+
+    h2Android: "2. Фиктивные местоположения на Android (Для разработчиков)",
+    pAndroid: "В Android встроена нативная подсистема тестирования LocationManager, созданная для автоматизации QA:",
+    and1: "Включите меню «Для разработчиков»: откройте «Настройки» > «О телефоне» > нажмите на «Номер сборки» 7 раз, пока не появится сообщение «Вы стали разработчиком!».",
+    and2: "Установите надёжное приложение-провайдер фиктивного GPS из Google Play Store (например, GPS Emulator или Mock Locations).",
+    and3: "Перейдите в «Настройки» > «Система» > «Для разработчиков» > «Выбрать приложение для фиктивных местоположений» > укажите установленный инструмент.",
+    and4: "Откройте приложение-провайдер, найдите нужные тестовые координаты и запустите трансляцию искусственной позиции.",
+
+    h2Ios: "3. Симуляция GPX-маршрутов на iOS через Xcode",
+    pIos: "В Apple iOS нет пользовательского переключателя для подмены GPS, однако разработчики могут симулировать местоположение с помощью официальных инструментов Apple:",
+    ios1: "Подключите iPhone или iPad к Mac с запущенным Xcode.",
+    ios2: "Создайте XML-файл в формате .gpx (GPS Exchange Format) с координатами путевых точек, высотой и временными метками.",
+    ios3: "В меню Debug в Xcode выберите 'Simulate Location' и укажите свой GPX-файл с точкой или маршрутом.",
+
+    h2Detection: "4. Как приложения распознают фиктивные местоположения",
+    pDetection: "Для борьбы с мошенничеством в банках, читерством в играх и злоупотреблениями в сервисах доставки мобильные ОС предоставляют программные флаги, предупреждающие об искусственных координатах:",
+    det1: "Флаги Android: Location.isFromMockProvider() (API 18+) и Location.isMock() (API 31+) возвращают true, если координаты получены от фиктивного провайдера.",
+    det2: "Несоответствия сети и датчиков: приложения сопоставляют метки времени GPS с параметром timing advance вышек сотовой связи и сигналами Wi-Fi BSSID, выявляя аномалии.",
+
+    workedExampleTitle: "Практический пример: переопределение локации в Chrome DevTools",
+    workedExampleIntro: "Пошаговый пример установки позиции браузера в Париж, Франция (48.8584° N, 2.2945° E):",
+    workedExampleStep1: "1. Откройте Chrome DevTools > нажмите Cmd + Shift + P (Ctrl + Shift + P) > введите 'Sensors' > нажмите Enter.",
+    workedExampleStep2: "2. На вкладке Sensors откройте выпадающий список 'Location' и выберите 'Other...'.",
+    workedExampleStep3: "3. Введите Latitude: 48.8584 и Longitude: 2.2945 (координаты Эйфелевой башни).",
+    workedExampleStep4: "4. Откройте наш инструмент «Моё местоположение»: браузер сразу отобразит Париж как текущую позицию.",
+
+    commonMistakesTitle: "Частые ошибки при подмене местоположения",
+    commonMistakes: [
+      { mistake: "Забыть отключить переопределение датчиков в DevTools", explanation: "После включения Chrome сохраняет подмену в этой вкладке до её закрытия или сброса, из-за чего сайты неожиданно показывают другой город." },
+      { mistake: "Ожидать, что фиктивная локация в браузере сменит IP-адрес", explanation: "Подмена изменяет только navigator.geolocation. Ваш публичный IP-адрес остаётся привязанным к реальному провайдеру, если вы не используете VPN." },
+      { mistake: "Тестировать рабочие приложения с активными mock-флагами", explanation: "Банковские и защищённые приложения автоматически помечают аккаунт или блокируют операции, если Location.isMock() возвращает true." }
+    ],
+
+    faqs: [
+      { question: "Меняет ли подмена GPS-местоположения мой IP-адрес?", answer: "Нет. Подмена GPS изменяет только координаты, передаваемые API геолокации устройства. Сайты, определяющие город по IP-адресу, по-прежнему увидят реальный шлюз вашего провайдера, если вы не используете VPN или прокси." },
+      { question: "Как вернуть браузер к реальному GPS?", answer: "В Chrome DevTools > панель Sensors откройте выпадающий список 'Location' и выберите 'No override'. На мобильных устройствах отключите приложение для фиктивных местоположений в меню «Для разработчиков»." },
+      { question: "Могут ли сайты определить, что я использую Chrome DevTools Sensors?", answer: "Обычные веб-приложения не могут напрямую проверить, активен ли Chrome DevTools Sensors, но расхождения между геолокацией по IP и переданными GPS-координатами могут указывать на симуляцию." }
+    ],
+
+    nextStepsTitle: "Следующие шаги и диагностика для разработчиков",
+    nextSteps: [
+      { title: "Руководство по HTML5 Geolocation", href: "/guides/browser-geolocation-api-guide/", desc: "Освойте методы, параметры и обработку ошибок navigator.geolocation." },
+      { title: "Проверка точности GPS", href: "/tools/gps-accuracy/", desc: "Проверяйте радиус погрешности и поток координат прямо в браузере." },
+      { title: "Исправление неверного местоположения", href: "/guides/wrong-location/", desc: "Устраните нежелательные сдвиги координат из-за забытого переопределения датчиков." }
+    ],
+
+    callout2Badge: "🧭 Конвертация форматов",
+    callout2Title: "Конвертируйте тестовые координаты",
+    callout2Desc: "Преобразуйте тестовые GPS-точки между десятичными градусами (DD), градусами-минутами-секундами (DMS) и проекцией UTM.",
+    callout2Btn: "Открыть конвертер координат →",
+    connectedTitle: "🔗 Связанные руководства и инструменты",
+    tool1Title: "HTML5 Geolocation API",
+    tool1Desc: "Руководство по реализации",
+    tool2Title: "Монитор точности GPS",
+    tool2Desc: "Проверка радиуса погрешности",
+    tool3Title: "Как работает GPS",
+    tool3Desc: "Физика спутниковой трилатерации",
+    tool4Title: "Исправить местоположение",
+    tool4Desc: "Пошаговая диагностика"
   }
 };
 
@@ -677,7 +956,7 @@ const c = translations[lang] || translations.en;
   h1={c.h1}
   subtitle={c.subtitle}
   section="guides"
-  sectionLabel={lang === 'es' ? 'Guías Prácticas' : lang === 'fr' ? 'Guides Pratiques' : lang === 'de' ? 'Praxis-Leitfäden' : lang === 'pt' ? 'Guias Práticos' : lang === 'hi' ? 'मार्गदर्शिका' : lang === 'id' ? 'Panduan Praktis' : 'Practical Guides'}
+  sectionLabel={lang === 'es' ? 'Guías Prácticas' : lang === 'fr' ? 'Guides Pratiques' : lang === 'de' ? 'Praxis-Leitfäden' : lang === 'pt' ? 'Guias Práticos' : lang === 'hi' ? 'मार्गदर्शिका' : lang === 'id' ? 'Panduan Praktis' : lang === 'it' ? 'Guide Pratiche' : lang === 'ja' ? '実践ガイド' : lang === 'ru' ? 'Практические руководства' : 'Practical Guides'}
   readTime="8 min"
   publishDate="2026-09-15"
   modifiedDate="2026-09-22"

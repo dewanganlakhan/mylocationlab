@@ -45,12 +45,10 @@ export default defineConfig({
         },
       },
       serialize(item) {
-        // Return clean item with dynamic build-time lastmod
-        return {
-          url: item.url,
-          lastmod: item.lastmod || new Date(),
-          links: item.links,
-        };
+        // Avoid stamping every URL with the build date on every deploy
+        return item.lastmod
+          ? { url: item.url, lastmod: item.lastmod, links: item.links }
+          : { url: item.url, links: item.links };
       },
     }),
   ],

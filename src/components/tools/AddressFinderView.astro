@@ -430,12 +430,34 @@ const t = translations[lang] || translations.en;
     let currentAddress = '';
 
     async function findAddress(lat, lng) {
+      if (localStorage.getItem('privacy_disable_address_lookup') === 'true') {
+        currentAddress = '';
+        document.getElementById('af-full').textContent = 'Address lookup disabled (Local Privacy Mode)';
+        document.getElementById('af-street').textContent = '—';
+        document.getElementById('af-city').textContent = '—';
+        document.getElementById('af-state').textContent = '—';
+        document.getElementById('af-zip').textContent = '—';
+        document.getElementById('af-country').textContent = '—';
+        document.getElementById('af-coords').textContent = `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+        document.getElementById('af-result').style.display = 'block';
+        return;
+      }
       try {
-        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`, {
-          headers: { 'User-Agent': 'MyLocationLab/1.0' }
-        });
-        if (!res.ok) throw new Error('Geocoding service unavailable');
-        const data = await res.json();
+        const docLang = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+        const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+        let data;
+        try {
+          const edgeRes = await fetch(`/api/geocode?lat=${encodeURIComponent(lat)}&lng=${encodeURIComponent(lng)}&lang=${encodeURIComponent(docLang)}`);
+          if (edgeRes.ok) data = await edgeRes.json();
+        } catch {}
+        if (!data && isLocal) {
+          const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}&zoom=18&addressdetails=1`, {
+            headers: { 'Accept-Language': docLang }
+          });
+          if (!res.ok) throw new Error('Geocoding service unavailable');
+          data = await res.json();
+        }
+        if (!data) throw new Error('Geocoding service unavailable');
         const addr = data.address || {};
 
         currentAddress = data.display_name || '';
@@ -461,7 +483,9 @@ const t = translations[lang] || translations.en;
             // @ts-ignore
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap', maxZoom: 19 }).addTo(window._afMap);
             // @ts-ignore
-            L.marker([lat, lng]).addTo(window._afMap).bindPopup(data.display_name).openPopup();
+            const popupEl = document.createElement('span');
+            popupEl.textContent = data.display_name || `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+            L.marker([lat, lng]).addTo(window._afMap).bindPopup(popupEl).openPopup();
 
             // @ts-ignore
             if (typeof window.addMapLocateControl === 'function') {

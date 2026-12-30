@@ -22,6 +22,7 @@ export interface PrivacyPageContent {
   tp1Desc: string;
   tp2Title: string;
   tp2Desc: string;
+  tpExtra?: Array<{ title: string; desc: string }>;
   pThirdParty2: string;
   h2Ip: string;
   pIp: string;
@@ -40,7 +41,7 @@ export const privacyPageTranslations: Record<string, PrivacyPageContent> = {
     breadcrumb: "Privacy Policy",
     titlePrefix: "Privacy",
     titleHighlight: "Policy",
-    effectiveDate: "Effective Date: October 2026. Your location data is private, personal, and belongs exclusively to you.",
+    effectiveDate: "Effective Date: December 2026. Your location data is private, personal, and belongs exclusively to you.",
     h2Principle: "1. The Core Principle: We Do Not Store Your Location",
     pPrinciple1: "At MyLocationLab, our architecture is designed with privacy first: we do not store, record, log, or sell your coordinates, address, or location history on any server.",
     pPrinciple2: "Location calculations (coordinate math, distance, bearing, and format conversions) run entirely in your web browser. Coordinates are sent to OpenStreetMap only to look up your street address, and you can disable this at any time using our Local Privacy Mode.",
@@ -52,15 +53,29 @@ export const privacyPageTranslations: Record<string, PrivacyPageContent> = {
     perm2Desc: "We only read your position when you actively request it. Once you leave the page or close the tab, all location access immediately ceases.",
     perm3Title: "Revocation & Control:",
     perm3Desc: "You can revoke location permissions at any time through your browser's site settings, or turn off address lookups via our on-page privacy toggle.",
-    h2ThirdParty: "3. Third-Party Services: OpenStreetMap & Reverse Geocoding",
-    pThirdParty: "To show your position on a map and translate numbers into a readable street name, your browser communicates with trusted open-source services:",
+    h2ThirdParty: "3. Third-Party Services & External Requests",
+    pThirdParty: "To display maps, look up street addresses, estimate elevation, or fall back to IP-based location, your browser may contact the following external services:",
     tp1Title: "OpenStreetMap Nominatim (Address Lookup):",
-    tp1Desc: "Your latitude and longitude are transmitted to OpenStreetMap Nominatim solely to look up the nearest street name, city, and postal code. We do not correlate this with any user account. You can disable this transmission at any time using Local Privacy Mode.",
-    tp2Title: "OpenStreetMap Map Tiles & Leaflet:",
-    tp2Desc: "Open-source map tiles are loaded directly from OpenStreetMap servers into Leaflet.js to render your map visually.",
-    pThirdParty2: "Neither MyLocationLab nor OpenStreetMap links your coordinates to personal identifiers or tracking cookies.",
+    tp1Desc: "When you look up an address, coordinates are sent through our Cloudflare edge proxy (/api/geocode, rounded to 4 decimal places for reverse lookups) to OpenStreetMap Nominatim solely to retrieve the nearest street name, city, and postal code. When Local Privacy Mode is enabled, reverse address lookups are disabled.",
+    tp2Title: "Map Tile Providers (Leaflet.js):",
+    tp2Desc: "Interactive maps load tiles directly from OpenStreetMap (street view), Esri ArcGIS World Imagery (satellite view), and OpenTopoMap (terrain view) when those layers are selected.",
+    tpExtra: [
+      {
+        title: "IP Geolocation Providers (ipwho.is & ipapi.co):",
+        desc: "When you use the IP location tool or choose the IP fallback, your browser requests an approximate city-level estimate directly from ipwho.is, with ipapi.co as a backup provider."
+      },
+      {
+        title: "Elevation API (api.open-elevation.com):",
+        desc: "When you run the Elevation Finder tool, the coordinates you submit or detect are sent to api.open-elevation.com to retrieve approximate altitude above sea level."
+      },
+      {
+        title: "Google Fonts (fonts.googleapis.com / fonts.gstatic.com):",
+        desc: "Pages load the Geist and Geist Mono web fonts from Google Fonts, which receives standard HTTP request metadata (such as your IP address and browser user agent) to serve the font files."
+      }
+    ],
+    pThirdParty2: "MyLocationLab does not link any of these requests to user accounts, advertising identifiers, or cross-site tracking cookies.",
     h2Ip: "4. Approximate IP Location Fallback",
-    pIp: "If your browser denies GPS permission or satellite hardware is unavailable, our site can provide an approximate, city-level estimate using your IP address. IP lookups are general (typically within 5 to 50 km accuracy depending on regional ISP network routing) and are never used to build tracking profiles.",
+    pIp: "If your browser denies GPS permission or satellite hardware is unavailable, our site can provide an approximate, city-level estimate using your IP address via ipwho.is (with ipapi.co as a backup). IP lookups are general (typically within 5 to 50 km accuracy depending on regional ISP network routing) and are never used by MyLocationLab to build tracking profiles.",
     h2Cookies: "5. Cookies and Local Storage",
     pCookies: "MyLocationLab does not use cross-site tracking cookies, fingerprinting scripts, or ad profiling beacons. We only use browser localStorage to remember your preferences (such as Metric/Imperial units or Local Privacy Mode) and to optionally let you save favorite places privately on your own device.",
     h2Compliance: "6. GDPR, CCPA & Global Compliance",
@@ -92,6 +107,24 @@ export const privacyPageTranslations: Record<string, PrivacyPageContent> = {
     tp1Desc: "Utilizados para renderizar teselas cartográficas y geocodificación inversa bajo licencia ODbL.",
     tp2Title: "Leaflet.js:",
     tp2Desc: "Biblioteca JavaScript de código abierto ejecutada en su equipo para manipular mapas interactivos.",
+    tpExtra: [
+      {
+        title: "Capas satelitales y de relieve (Esri y OpenTopoMap):",
+        desc: "Al seleccionar la vista satelital o de terreno, las teselas se cargan desde Esri ArcGIS World Imagery u OpenTopoMap."
+      },
+      {
+        title: "Proveedores de geolocalización por IP (ipwho.is e ipapi.co):",
+        desc: "Al usar la herramienta de IP o el respaldo por IP, su navegador solicita una ubicación aproximada por ciudad a ipwho.is, con ipapi.co como respaldo."
+      },
+      {
+        title: "API de elevación (api.open-elevation.com):",
+        desc: "Al usar el buscador de elevación, las coordenadas se envían a api.open-elevation.com para obtener la altitud aproximada sobre el nivel del mar."
+      },
+      {
+        title: "Google Fonts (fonts.googleapis.com / fonts.gstatic.com):",
+        desc: "Las páginas cargan las fuentes Geist y Geist Mono desde Google Fonts, que recibe metadatos HTTP estándar (como su dirección IP) para entregar los archivos."
+      }
+    ],
     pThirdParty2: "Ni MyLocationLab ni los proyectos cartográficos abiertos vinculan sus consultas con identidades de usuario.",
     h2Ip: "4. Direcciones IP y Registros de Servidor",
     pIp: "Al conectarse a la web, su IP pública se transmite como requisito técnico de comunicación TCP/IP. Nuestros servidores de borde están configurados para anonimizar las direcciones IP y no conservar perfiles persistentes.",
@@ -126,6 +159,24 @@ export const privacyPageTranslations: Record<string, PrivacyPageContent> = {
     tp1Desc: "Fournisseurs de tuiles cartographiques et de géocodage inverse sous licence Open Database License.",
     tp2Title: "Leaflet.js :",
     tp2Desc: "Bibliothèque logicielle libre exécutée localement sur votre poste.",
+    tpExtra: [
+      {
+        title: "Fonds satellite et relief (Esri & OpenTopoMap) :",
+        desc: "Lorsque vous sélectionnez la vue satellite ou relief, les tuiles sont chargées depuis Esri ArcGIS World Imagery ou OpenTopoMap."
+      },
+      {
+        title: "Géolocalisation IP (ipwho.is & ipapi.co) :",
+        desc: "Lors de l’utilisation de l’outil IP ou du repli IP, votre navigateur demande une estimation par ville à ipwho.is, avec ipapi.co en secours."
+      },
+      {
+        title: "API d’altitude (api.open-elevation.com) :",
+        desc: "Lorsque vous utilisez l’outil d’altitude, les coordonnées sont transmises à api.open-elevation.com pour estimer l’altitude."
+      },
+      {
+        title: "Google Fonts (fonts.googleapis.com / fonts.gstatic.com) :",
+        desc: "Les pages chargent les polices Geist et Geist Mono depuis Google Fonts, qui reçoit les métadonnées HTTP standard (telles que votre adresse IP)."
+      }
+    ],
     pThirdParty2: "Aucune requête cartographique n'est recoupée avec votre identité personnelle.",
     h2Ip: "4. Adresses IP & Journaux de Connexion",
     pIp: "Toute connexion réseau implique la transmission de votre IP publique selon les protocoles fondamentaux TCP/IP. Nos serveurs d'hébergement sont configurés pour anonymiser les IP et ne constituer aucun registre de profilage.",
@@ -160,6 +211,24 @@ export const privacyPageTranslations: Record<string, PrivacyPageContent> = {
     tp1Desc: "Dienste für Kartendarstellung und Reverse Geocoding unter der Open Database License (ODbL).",
     tp2Title: "Leaflet.js:",
     tp2Desc: "Eine quelloffene JavaScript-Bibliothek, die lokal in Ihrem Browser arbeitet.",
+    tpExtra: [
+      {
+        title: "Satelliten- & Geländekarten (Esri & OpenTopoMap):",
+        desc: "Bei Auswahl der Satelliten- oder Geländeansicht werden Kartenkacheln von Esri ArcGIS World Imagery oder OpenTopoMap geladen."
+      },
+      {
+        title: "IP-Standortdienste (ipwho.is & ipapi.co):",
+        desc: "Bei Nutzung des IP-Tools oder IP-Fallbacks fragt Ihr Browser eine ungefähre Stadtschätzung bei ipwho.is (Fallback: ipapi.co) an."
+      },
+      {
+        title: "Höhen-API (api.open-elevation.com):",
+        desc: "Bei Nutzung des Höhenmessers werden die gewählten Koordinaten an api.open-elevation.com zur Höhenabfrage gesendet."
+      },
+      {
+        title: "Google Fonts (fonts.googleapis.com / fonts.gstatic.com):",
+        desc: "Zur Darstellung der Schriften Geist und Geist Mono werden Dateien von Google Fonts geladen; dabei werden übliche HTTP-Metadaten (u. a. Ihre IP-Adresse) übertragen."
+      }
+    ],
     pThirdParty2: "Weder MyLocationLab noch unsere Kartographiepartner verknüpfen Abfragen mit persönlichen Identitäten.",
     h2Ip: "4. IP-Adressen & Server-Logs",
     pIp: "Bei jedem Webzugriff wird Ihre öffentliche IP-Adresse technisch zwingend über TCP/IP übertragen. Unsere Edge-Server sind so konfiguriert, dass IP-Adressen unverzüglich anonymisiert werden.",
@@ -194,6 +263,24 @@ export const privacyPageTranslations: Record<string, PrivacyPageContent> = {
     tp1Desc: "Bases utilizadas para carregamento de mapas e geocodificação sob licença Open Database License.",
     tp2Title: "Leaflet.js:",
     tp2Desc: "Biblioteca de código aberto executada no dispositivo para manuseio do mapa.",
+    tpExtra: [
+      {
+        title: "Camadas de satélite e terreno (Esri e OpenTopoMap):",
+        desc: "Ao escolher a visualização de satélite ou terreno, os blocos do mapa são carregados de Esri ArcGIS World Imagery ou OpenTopoMap."
+      },
+      {
+        title: "Provedores de geolocalização por IP (ipwho.is e ipapi.co):",
+        desc: "Ao usar a ferramenta de IP ou o fallback por IP, seu navegador solicita uma estimativa por cidade a ipwho.is, com ipapi.co como alternativa."
+      },
+      {
+        title: "API de elevação (api.open-elevation.com):",
+        desc: "Ao usar a ferramenta de altitude, as coordenadas são enviadas para api.open-elevation.com para consultar a elevação aproximada."
+      },
+      {
+        title: "Google Fonts (fonts.googleapis.com / fonts.gstatic.com):",
+        desc: "As páginas carregam as fontes Geist e Geist Mono do Google Fonts, que recebe metadados HTTP padrão (como seu endereço IP)."
+      }
+    ],
     pThirdParty2: "Nenhuma consulta cartográfica é correlacionada a identificadores pessoais.",
     h2Ip: "4. Endereços IP e Registros em Servidor",
     pIp: "A transmissão do IP público é indispensável ao protocolo TCP/IP de navegação. Nossos servidores de borda são ajustados para anonimizar endereços IP e dispensar logs contínuos.",
@@ -228,6 +315,24 @@ export const privacyPageTranslations: Record<string, PrivacyPageContent> = {
     tp1Desc: "Open Database License के अंतर्गत नक्शा टाइल रेंडरिंग और रिवर्स जियोकोडिंग के लिए उपयोग किया जाता है।",
     tp2Title: "Leaflet.js:",
     tp2Desc: "एक ओपन-सोर्स क्लाइंट-साइड JavaScript लाइब्रेरी जो नक्शा टाइल रेंडर करने के लिए आपके ब्राउज़र में स्थानीय रूप से चलती है।",
+    tpExtra: [
+      {
+        title: "सैटेलाइट और टेरेन मैप लेयर (Esri और OpenTopoMap):",
+        desc: "सैटेलाइट या टेरेन व्यू चुनने पर मैप टाइलें Esri ArcGIS World Imagery या OpenTopoMap से लोड होती हैं।"
+      },
+      {
+        title: "IP जियोलोकेशन सेवाएँ (ipwho.is और ipapi.co):",
+        desc: "IP लोकेशन टूल या IP फ़ॉलबैक उपयोग करने पर आपका ब्राउज़र अनुमानित शहर-स्तरीय स्थान के लिए ipwho.is (बैकअप: ipapi.co) से अनुरोध करता है।"
+      },
+      {
+        title: "एलिवेशन API (api.open-elevation.com):",
+        desc: "ऊँचाई खोजक टूल का उपयोग करते समय आपके निर्देशांक अनुमानित ऊँचाई प्राप्त करने के लिए api.open-elevation.com पर भेजे जाते हैं।"
+      },
+      {
+        title: "Google Fonts (fonts.googleapis.com / fonts.gstatic.com):",
+        desc: "पेज Geist और Geist Mono फ़ॉन्ट्स Google Fonts से लोड करते हैं, जिसे फ़ाइल देने हेतु मानक HTTP मेटाडेटा (जैसे IP पता) प्राप्त होता है।"
+      }
+    ],
     pThirdParty2: "MyLocationLab और हमारे ओपन-सोर्स कार्टोग्राफिक पार्टनर कोई भी अनुरोध आपकी पहचान से नहीं जोड़ते।",
     h2Ip: "4. IP पते और सर्वर लॉग",
     pIp: "जब आप किसी वेब सर्वर से जुड़ते हैं, तो आपका सार्वजनिक IP पता बुनियादी TCP/IP इंटरनेट प्रोटोकॉल संचार के हिस्से के रूप में ट्रांसमिट होता है। हम अपने होस्टिंग एज सर्वर को IP पते गुमनाम करने और स्थायी उपयोगकर्ता पहचानकर्ता लॉग करने से बचने के लिए कॉन्फ़िगर करते हैं।",
@@ -262,6 +367,24 @@ export const privacyPageTranslations: Record<string, PrivacyPageContent> = {
     tp1Desc: "Digunakan untuk merender ubin peta dan reverse geocoding di bawah Open Database License.",
     tp2Title: "Leaflet.js:",
     tp2Desc: "Pustaka JavaScript sisi klien sumber terbuka yang berjalan secara lokal di peramban Anda untuk merender ubin peta.",
+    tpExtra: [
+      {
+        title: "Lapisan satelit & medan (Esri & OpenTopoMap):",
+        desc: "Saat memilih tampilan satelit atau medan, ubin peta dimuat dari Esri ArcGIS World Imagery atau OpenTopoMap."
+      },
+      {
+        title: "Penyedia geolokasi IP (ipwho.is & ipapi.co):",
+        desc: "Saat memakai alat lokasi IP atau cadangan IP, peramban Anda meminta perkiraan tingkat kota dari ipwho.is dengan ipapi.co sebagai cadangan."
+      },
+      {
+        title: "API elevasi (api.open-elevation.com):",
+        desc: "Saat memakai pencari ketinggian, koordinat dikirim ke api.open-elevation.com untuk mengambil perkiraan ketinggian."
+      },
+      {
+        title: "Google Fonts (fonts.googleapis.com / fonts.gstatic.com):",
+        desc: "Halaman memuat font Geist dan Geist Mono dari Google Fonts yang menerima metadata HTTP standar (seperti alamat IP Anda)."
+      }
+    ],
     pThirdParty2: "Baik MyLocationLab maupun mitra kartografi sumber terbuka kami tidak mengaitkan permintaan Anda dengan identitas Anda.",
     h2Ip: "4. Alamat IP & Log Server",
     pIp: "Saat Anda terhubung ke server web mana pun, alamat IP publik Anda dikirimkan sebagai bagian dari komunikasi protokol dasar TCP/IP. Kami mengonfigurasi server edge hosting kami untuk menganonimkan alamat IP dan tidak mencatat pengidentifikasi pengguna yang persisten.",
@@ -296,6 +419,24 @@ export const privacyPageTranslations: Record<string, PrivacyPageContent> = {
     tp1Desc: "地図タイルの描画および住所の逆引き検索に使用されます（ODbLライセンス準拠）。",
     tp2Title: "Leaflet.js:",
     tp2Desc: "地図のレンダリングをブラウザ側で軽量かつ安全に行うオープンソースJavaScriptライブラリです。",
+    tpExtra: [
+      {
+        title: "衛星・地形マップタイル (Esri / OpenTopoMap):",
+        desc: "衛星写真や地形図を選択した際、Esri ArcGIS World ImageryまたはOpenTopoMapからタイルが直接読み込まれます。"
+      },
+      {
+        title: "IP位置情報プロバイダー (ipwho.is / ipapi.co):",
+        desc: "IP位置情報ツールやIPフォールバックを使用すると、ブラウザがipwho.is（予備: ipapi.co）から都市レベルのおおよその位置を取得します。"
+      },
+      {
+        title: "標高API (api.open-elevation.com):",
+        desc: "標高ファインダーを使用する際、指定または検出した座標がapi.open-elevation.comへ送信され、海抜高度を取得します。"
+      },
+      {
+        title: "Google Fonts (fonts.googleapis.com / fonts.gstatic.com):",
+        desc: "GeistおよびGeist MonoフォントをGoogle Fontsから読み込みます。配信時に標準的なHTTPメタデータ（IPアドレス等）が送信されます。"
+      }
+    ],
     pThirdParty2: "MyLocationLabおよび提携するオープンソース機関が、検索リクエストをお客様の個人識別情報と紐付けることはありません。",
     h2Ip: "4. IPアドレスとサーバーログ",
     pIp: "Web通信の確立に必要なTCP/IPプロトコルに基づきIPアドレスは一時的にパケット伝送されますが、当サイトのエッジサーバーはIPアドレスを匿名化し、永続ログを残さないよう設定されています。",
@@ -330,6 +471,24 @@ export const privacyPageTranslations: Record<string, PrivacyPageContent> = {
     tp1Desc: "Utilizzati per il rendering dei riquadri della mappa e la geocodifica inversa con licenza Open Database License (ODbL).",
     tp2Title: "Leaflet.js:",
     tp2Desc: "Libreria JavaScript open-source lato client eseguita localmente nel browser per mostrare la mappa.",
+    tpExtra: [
+      {
+        title: "Layer satellitari e terreno (Esri e OpenTopoMap):",
+        desc: "Selezionando la vista satellitare o rilievo, le mappe vengono caricate da Esri ArcGIS World Imagery o OpenTopoMap."
+      },
+      {
+        title: "Fornitori di geolocalizzazione IP (ipwho.is e ipapi.co):",
+        desc: "Usando lo strumento IP o il fallback IP, il browser richiede una stima a livello di città a ipwho.is, con ipapi.co come riserva."
+      },
+      {
+        title: "API altitudine (api.open-elevation.com):",
+        desc: "Usando lo strumento altitudine, le coordinate vengono inviate a api.open-elevation.com per ottenere la quota approssimativa."
+      },
+      {
+        title: "Google Fonts (fonts.googleapis.com / fonts.gstatic.com):",
+        desc: "Le pagine caricano i font Geist e Geist Mono da Google Fonts, che riceve i normali metadati HTTP (come l'indirizzo IP)."
+      }
+    ],
     pThirdParty2: "Né MyLocationLab né i partner cartografici associano le coordinate alla tua identità o al tuo profilo.",
     h2Ip: "4. Indirizzi IP e Registri del Server",
     pIp: "Durante la connessione a un server web, l'indirizzo IP pubblico viene trasmesso come parte dei protocolli internet TCP/IP. I nostri server edge sono configurati per anonimizzare gli indirizzi IP e non registrare identificatori persistenti.",
@@ -364,6 +523,24 @@ export const privacyPageTranslations: Record<string, PrivacyPageContent> = {
     tp1Desc: "Применяются для отрисовки картографических тайлов и преобразования координат в адреса по лицензии ODbL.",
     tp2Title: "Leaflet.js:",
     tp2Desc: "Открытая библиотека JavaScript, работающая локально в браузере для безопасного интерактивного показа карты.",
+    tpExtra: [
+      {
+        title: "Спутниковые и рельефные слои (Esri и OpenTopoMap):",
+        desc: "При выборе спутникового вида или рельефа тайлы загружаются с серверов Esri ArcGIS World Imagery или OpenTopoMap."
+      },
+      {
+        title: "Сервисы IP-геолокации (ipwho.is и ipapi.co):",
+        desc: "При использовании инструмента IP или резервного определения по IP браузер запрашивает приблизительный город у ipwho.is (резерв: ipapi.co)."
+      },
+      {
+        title: "API высоты (api.open-elevation.com):",
+        desc: "При использовании поиска высоты координаты отправляются в api.open-elevation.com для расчёта высоты над уровнем моря."
+      },
+      {
+        title: "Google Fonts (fonts.googleapis.com / fonts.gstatic.com):",
+        desc: "Страницы загружают шрифты Geist и Geist Mono с Google Fonts, который получает стандартные HTTP-данные (например, IP-адрес)."
+      }
+    ],
     pThirdParty2: "Ни сервис MyLocationLab, ни сообщество OpenStreetMap не связывают картографические запросы с вашей личностью.",
     h2Ip: "4. IP-Адреса и Серверные Логи",
     pIp: "При подключении к веб-серверу публичный IP-адрес передается в рамках базовых протоколов TCP/IP. Наши пограничные серверы настроены на автоматическую анонимизацию IP и не ведут долгосрочные журналы идентификаторов.",

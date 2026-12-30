@@ -551,6 +551,237 @@ const translations: Record<string, any> = {
     tool3Desc: "Proyeksi kisi metrik",
     tool4Title: "Kalkulator Jarak",
     tool4Desc: "Penyelesai geodesik Haversine"
+  },
+  it: {
+    title: "Gradi Decimali vs DMS: Formati di Coordinate | MyLocationLab",
+    description: "In breve: i Gradi Decimali (DD) usano numeri in virgola mobile in base 10 per software e mappe web, mentre Gradi, Minuti e Secondi (DMS) usano la notazione sessagesimale in base 60 per carte nautiche e aeronautiche.",
+    h1: "Gradi Decimali (DD) vs. DMS: Sistemi di Coordinate a Confronto",
+    subtitle: "Un confronto matematico e ingegneristico tra la navigazione sessagesimale e gli standard decimali GIS.",
+
+    inShort: "In breve: i Gradi Decimali (DD) rappresentano le coordinate come semplici numeri decimali positivi o negativi (come 37.7749, -122.4194) progettati per database e API web. Gradi, Minuti e Secondi (DMS) esprimono esattamente lo stesso punto usando angoli sessagesimali in base 60 (come 37° 46' 30″ N, 122° 25' 10″ W), storicamente preferiti dai navigatori marittimi e dai piloti.",
+
+    p1: "Quando si registrano coordinate geografiche, si incontrano due sistemi principali di notazione: i Gradi Decimali (DD) e i Gradi, Minuti, Secondi (DMS). Sebbene entrambi facciano riferimento alla stessa posizione fisica sull'ellissoide geodetico, il nostro <a href='/tools/coordinate-converter/'>Convertitore di Coordinate</a> consente di passare agevolmente dall'uno all'altro.",
+    p2: "Comprendere la geodesia di base è essenziale: come spiegato nella nostra guida su <a href='/guides/latitude-and-longitude-explained/'>latitudine e longitudine</a>, le coordinate misurano le distanze angolari dall'Equatore e dal Meridiano Principale. Per esplorare le coordinate metriche proiettate invece dei sistemi angolari, consulta la nostra guida su <a href='/guides/utm-coordinates-and-datums/'>coordinate UTM e datum</a>, oppure leggi la voce sui <a href='/glossary/#decimal-degrees'>gradi decimali nel glossario</a>.",
+
+    calloutBadge: "🧭 Strumento di Conversione Istantanea",
+    calloutTitle: "Converti Gradi Decimali in DMS all'Istante",
+    calloutDesc: "Inserisci qualsiasi coordinata in Gradi Decimali, DMS o UTM per visualizzare la conversione bidirezionale in tempo reale con arrotondamento di precisione.",
+    calloutBtn: "Apri il Convertitore di Coordinate →",
+
+    matrixHeading: "Matrice Comparativa Generale",
+    thAttr: "Attributo",
+    thDd: "Gradi Decimali (DD)",
+    thDms: "Gradi, Minuti, Secondi (DMS)",
+    row1: ["Esempio di Formato", "37.774929, -122.419416", "37° 46' 29.7444″ N, 122° 25' 9.8976″ W"],
+    row2: ["Ambiente Principale", "Mappe web (Leaflet, Mapbox, Google Maps), database (PostGIS), GeoJSON", "Carte nautiche marittime, piani di volo aeronautici, carte topografiche cartacee"],
+    row3: ["Sistema di Base", "Standard decimale in base 10", "Standard sessagesimale in base 60 (origine babilonese)"],
+    row4: ["Notazione Emisfero", "Segni positivo / negativo (+ per N/E, - per S/O)", "Lettere cardinali (N, S, E, W)"],
+    row5: ["Archiviazione Database", "Virgola mobile nativa a 64 bit (DOUBLE PRECISION, 8 byte)", "Richiede il parsing di stringhe o tre colonne separate"],
+    row6: ["Operazioni Matematiche", "Utilizzabile direttamente nella formula di Haversine e nella trigonometria", "Deve essere convertito in decimali prima delle operazioni trigonometriche"],
+
+    h2Formulas: "Le Formule Matematiche di Conversione",
+    step1Title: "Convertire DMS in Gradi Decimali (DD)",
+    step1Formula: "DD = Gradi + (Minuti / 60) + (Secondi / 3600)",
+    step1Note: "Nota: se l'emisfero è Sud (S) o Ovest (W), moltiplica il valore decimale risultante per -1.",
+    step2Title: "Convertire Gradi Decimali (DD) in DMS",
+    step2_1: "1. Numero intero = Gradi (es. Math.floor(Math.abs(DD))).",
+    step2_2: "2. Moltiplica la parte frazionaria residua per 60 = Minuti.",
+    step2_3: "3. Moltiplica la parte frazionaria residua dei minuti per 60 = Secondi.",
+
+    h2Why: "Perché le API di Mappatura Web hanno Standardizzato sui Gradi Decimali",
+    pWhy1: "Nell'ingegneria del software, le stringhe sono costose da elaborare, analizzare e validare. La notazione DMS include diversi glifi Unicode non standard (simbolo di grado °, primo ', doppio primo ″) che causano frequenti bug di codifica dei caratteri. Al contrario, le coordinate decimali possono essere interrogate direttamente negli strumenti <a href='/tools/latitude-longitude/'>Trova Latitudine e Longitudine</a>.",
+    pWhy2: "I Gradi Decimali consentono ai motori geospaziali (come PostGIS o i motori JavaScript dei browser) di trattare le coordinate come puri numeri in virgola mobile. Ciò rende le query sui bounding box, il clustering spaziale e i calcoli ortodromici ordini di grandezza più veloci.",
+
+    h2Scenarios: "Verdetto per Scenario",
+    scenarios: [
+      { scenario: "Sviluppo Web e API", verdict: "Usa i Gradi Decimali", desc: "GeoJSON, Leaflet, Google Maps e OpenLayers richiedono rigorosamente array numerici in virgola mobile [lat, lng]." },
+      { scenario: "Navigazione Marittima e Aerea", verdict: "Usa DMS", desc: "Le carte nautiche e le autorizzazioni del traffico aereo usano i minuti sessagesimali, dove 1 miglio nautico equivale a 1 minuto di latitudine." },
+      { scenario: "Comunicazioni Radio Vocali", verdict: "Usa DMS", desc: "Pronunciare '37 gradi, 46 minuti, 30 secondi Nord' è molto meno soggetto a errori di ascolto rispetto alla lettura di molte cifre decimali." },
+      { scenario: "Indicizzazione di Database Spaziali", verdict: "Usa i Gradi Decimali", desc: "PostGIS e gli indici spaziali R-tree richiedono numeri in virgola mobile IEEE 754 per calcoli rapidi di bounding box." }
+    ],
+
+    h2Myths: "Miti vs. Realtà",
+    myths: [
+      { myth: "Mito: DMS è intrinsecamente più preciso dei Gradi Decimali.", fact: "Realtà: la precisione dipende dalle cifre significative, non dal formato. 5 cifre decimali in DD risolvono ~1,1 metri, mentre 6 cifre decimali risolvono ~0,11 metri, superando la risoluzione DMS standard." },
+      { myth: "Mito: le coordinate negative indicano un'altitudine sotto il livello del mare.", fact: "Realtà: il segno negativo nei Gradi Decimali indica puramente l'emisfero: una latitudine negativa indica Sud dell'Equatore e una longitudine negativa indica Ovest del Meridiano Principale." }
+    ],
+
+    faqs: [
+      { question: "Quante cifre decimali nei Gradi Decimali servono per il GPS di uno smartphone?", answer: "Il GPS di uno smartphone raggiunge tipicamente una precisione da 3 a 5 metri a cielo aperto. Nei Gradi Decimali, 5 cifre decimali offrono una risoluzione di circa 1,1 metri, che si adatta comodamente ai limiti dell'hardware GNSS consumer." },
+      { question: "Perché le carte nautiche usano ancora gradi, minuti e secondi?", answer: "Un minuto di latitudine sulla superficie terrestre corrisponde quasi esattamente a un miglio nautico internazionale (1.852 metri). I navigatori possono misurare la distanza direttamente sul margine di una carta nautica usando il compasso." },
+      { question: "Posso convertire direttamente le coordinate UTM in DMS?", answer: "Sì, ma richiede due passaggi: prima deproiettare le coordinate metriche UTM Nord ed Est in latitudine/longitudine geodetiche sull'ellissoide WGS 84, poi convertire quei decimali in gradi, minuti e secondi." }
+    ],
+
+    nextStepsTitle: "Prossimi Passi",
+    nextSteps: [
+      { title: "Converti le Tue Coordinate", href: "/tools/coordinate-converter/", desc: "Traduci istantaneamente le coordinate tra DD, DMS e UTM con arrotondamento di precisione in tempo reale." },
+      { title: "Guida a Latitudine e Longitudine", href: "/guides/latitude-and-longitude-explained/", desc: "Scopri come i datum geodetici e le coordinate angolari definiscono le posizioni sulla Terra." },
+      { title: "Guida UTM e Datum", href: "/guides/utm-coordinates-and-datums/", desc: "Esplora le proiezioni a griglia metrica e le coordinate di falsa origine Nord/Est per l'ingegneria." }
+    ],
+
+    connectedGuides: "🔗 Guide e Strumenti Collegati",
+    tool1Title: "Convertitore di Coordinate",
+    tool1Desc: "Converti DD, DMS e UTM",
+    tool2Title: "Latitudine e Longitudine",
+    tool2Desc: "Introduzione alla geodesia",
+    tool3Title: "Guida UTM e Datum",
+    tool3Desc: "Proiezioni a griglia metrica",
+    tool4Title: "Calcolatore di Distanza",
+    tool4Desc: "Risolutore geodetico Haversine"
+  },
+  ja: {
+    title: "10進度（DD）vs 度分秒（DMS）：座標形式の比較 | MyLocationLab",
+    description: "要点：10進度（DD）はソフトウェアやWeb地図向けに10進数の浮動小数点を使用し、度分秒（DMS）は海図や航空図向けに60進法表記を使用します。",
+    h1: "10進度（DD）vs. 度分秒（DMS）：座標システムの比較",
+    subtitle: "60進法の航法と10進法のGIS座標標準に関する数学的・工学的比較。",
+
+    inShort: "要点：10進度（DD）は、コンピュータのデータベースやWeb API向けに設計された正または負の10進数（例：37.7749, -122.4194）として座標を表します。度分秒（DMS）は、まったく同じ地点を60進法の角度（例：37° 46' 30″ N, 122° 25' 10″ W）で表し、歴史的に航海士やパイロットに好まれてきました。",
+
+    p1: "地理座標を記録する際、主に2つの表記体系に出会います。それが10進度（DD）と度分秒（DMS）です。どちらも測地楕円体上の同じ物理的位置を指しますが、当サイトの<a href='/tools/coordinate-converter/'>座標変換ツール</a>を使えば両者をシームレスに変換できます。",
+    p2: "その背後にある測地学の理解は不可欠です。<a href='/guides/latitude-and-longitude-explained/'>緯度と経度の解説ガイド</a>で説明しているように、座標は赤道と本初子午線からの角距離を測定します。角度体系ではなく投影されたメートル法の座標については、<a href='/guides/utm-coordinates-and-datums/'>UTM座標と測地系ガイド</a>を参照するか、<a href='/glossary/#decimal-degrees'>用語集の10進度の定義</a>を確認してください。",
+
+    calloutBadge: "🧭 即時変換ツール",
+    calloutTitle: "10進度を度分秒（DMS）に即座に変換",
+    calloutDesc: "10進度、DMS、またはUTMの座標を入力すると、高精度な丸め処理付きの双方向変換をリアルタイムで確認できます。",
+    calloutBtn: "座標変換ツールを開く →",
+
+    matrixHeading: "比較概要マトリックス",
+    thAttr: "項目",
+    thDd: "10進度（DD）",
+    thDms: "度分秒（DMS）",
+    row1: ["形式の例", "37.774929, -122.419416", "37° 46' 29.7444″ N, 122° 25' 9.8976″ W"],
+    row2: ["主な環境", "Web地図（Leaflet、Mapbox、Google Maps）、データベース（PostGIS）、GeoJSON", "海図、航空の飛行計画、紙の地形図"],
+    row3: ["基数体系", "10進数標準", "60進法標準（バビロニア起源）"],
+    row4: ["半球の表記", "正 / 負の符号（北/東は+、南/西は-）", "方位文字（N, S, E, W）"],
+    row5: ["データベース保存", "ネイティブ64ビット浮動小数点（DOUBLE PRECISION、8バイト）", "文字列解析または3つの個別カラムが必要"],
+    row6: ["数学的演算", "ハーバーサイン距離や三角関数の数式にそのまま使用可能", "三角関数の計算前に10進数へ変換する必要がある"],
+
+    h2Formulas: "数学的な変換公式",
+    step1Title: "度分秒（DMS）から10進度（DD）への変換",
+    step1Formula: "DD = 度 + (分 / 60) + (秒 / 3600)",
+    step1Note: "注：半球が南（S）または西（W）の場合は、得られた10進値に-1を掛けます。",
+    step2Title: "10進度（DD）から度分秒（DMS）への変換",
+    step2_1: "1. 整数部分 = 度（例：Math.floor(Math.abs(DD))）。",
+    step2_2: "2. 残りの小数部分に60を掛ける = 分。",
+    step2_3: "3. 残った分の小数部分に60を掛ける = 秒。",
+
+    h2Why: "Web地図APIが10進度を標準化した理由",
+    pWhy1: "ソフトウェア工学において、文字列の処理・解析・検証はコストがかかります。DMS表記には複数の非標準Unicode記号（度記号°、プライム'、ダブルプライム″）が含まれるため、文字エンコーディングの不具合が頻繁に発生します。対照的に、10進座標は<a href='/tools/latitude-longitude/'>緯度・経度検索</a>ツールなどで直接クエリできます。",
+    pWhy2: "10進度を用いることで、地理空間エンジン（PostGISやブラウザのJavaScriptエンジンなど）は座標を純粋な浮動小数点数として扱えます。これにより、バウンディングボックス検索、空間クラスタリング、大圏距離計算が桁違いに高速化されます。",
+
+    h2Scenarios: "シナリオ別の推奨",
+    scenarios: [
+      { scenario: "Web開発とAPI", verdict: "10進度を使用", desc: "GeoJSON、Leaflet、Google Maps、OpenLayersは、厳密に数値の浮動小数点配列 [lat, lng] を期待します。" },
+      { scenario: "海上・航空ナビゲーション", verdict: "DMSを使用", desc: "海図や航空交通管制の許可では、緯度1分が1海里に等しい60進法の分が使われます。" },
+      { scenario: "音声無線通信", verdict: "DMSを使用", desc: "多数の小数桁を読み上げるよりも、「北緯37度46分30秒」と伝える方が聞き間違いがはるかに少なくなります。" },
+      { scenario: "空間データベースのインデックス作成", verdict: "10進度を使用", desc: "PostGISや空間R木インデックスは、高速なバウンディングボックス計算のためにIEEE 754浮動小数点数を必要とします。" }
+    ],
+
+    h2Myths: "誤解と現実",
+    myths: [
+      { myth: "誤解：DMSは本質的に10進度よりも高精度である。", fact: "現実：精度は形式ではなく有効桁数の問題です。DDで小数第5位まで表すと約1.1メートルの分解能、小数第6位では約0.11メートルとなり、標準的なDMSの分解能を上回ります。" },
+      { myth: "誤解：負の座標は海抜以下の標高を示している。", fact: "現実：10進度のマイナス符号は純粋に半球を示します。負の緯度は赤道より南、負の経度は本初子午線より西を意味します。" }
+    ],
+
+    faqs: [
+      { question: "スマートフォンのGPSには10進度で小数第何位まで必要ですか？", answer: "スマートフォンのGPSは通常、開けた空の下で3〜5メートルの精度を実現します。10進度で小数第5位まであれば約1.1メートルの分解能が得られ、民生用GNSSハードウェアの限界を十分にカバーします。" },
+      { question: "なぜ海図では今でも度分秒が使われているのですか？", answer: "地球表面における緯度1分は、国際海里1海里（1,852メートル）にほぼ正確に相当します。航海士はディバイダを使って紙の海図の目盛りから直接距離を測ることができます。" },
+      { question: "UTM座標を直接DMSに変換できますか？", answer: "はい、ただし2段階の処理が必要です。まずメートル法のUTM北距と東距をWGS 84楕円体上の測地緯度・経度へ逆投影し、次にそれらの10進数を度分秒に変換します。" }
+    ],
+
+    nextStepsTitle: "次のステップ",
+    nextSteps: [
+      { title: "座標を変換する", href: "/tools/coordinate-converter/", desc: "高精度な丸め処理とともに、DD、DMS、UTM間で座標を即座に変換します。" },
+      { title: "緯度と経度ガイド", href: "/guides/latitude-and-longitude-explained/", desc: "測地系と角度座標が地球上の位置をどのように定義するかを学びます。" },
+      { title: "UTMと測地系ガイド", href: "/guides/utm-coordinates-and-datums/", desc: "工学向けのメートル法グリッド投影や偽北距・偽東距座標を探ります。" }
+    ],
+
+    connectedGuides: "🔗 関連ガイドと実用ツール",
+    tool1Title: "座標変換ツール",
+    tool1Desc: "DD・DMS・UTMを変換",
+    tool2Title: "緯度と経度",
+    tool2Desc: "測地座標の基礎",
+    tool3Title: "UTMと測地系ガイド",
+    tool3Desc: "メートル法グリッド投影",
+    tool4Title: "距離計算ツール",
+    tool4Desc: "ハーバーサイン測地計算"
+  },
+  ru: {
+    title: "Десятичные градусы vs DMS: форматы координат | MyLocationLab",
+    description: "Коротко: десятичные градусы (DD) используют числа с плавающей точкой в системе с основанием 10 для ПО и веб-карт, а градусы, минуты и секунды (DMS) — шестидесятеричную запись для морских и авиационных карт.",
+    h1: "Десятичные градусы (DD) и DMS: сравнение систем координат",
+    subtitle: "Математическое и инженерное сравнение шестидесятеричной навигации и десятичных стандартов ГИС.",
+
+    inShort: "Коротко: десятичные градусы (DD) представляют координаты в виде простых положительных или отрицательных десятичных чисел (например, 37.7749, -122.4194), созданных для баз данных и веб-API. Градусы, минуты и секунды (DMS) выражают ту же самую точку через шестидесятеричные углы с основанием 60 (например, 37° 46' 30″ N, 122° 25' 10″ W), которые исторически предпочитают морские штурманы и пилоты.",
+
+    p1: "При записи географических координат вы встретите две основные системы обозначений: десятичные градусы (DD) и градусы, минуты, секунды (DMS). Хотя обе указывают на одну и ту же физическую точку на геодезическом эллипсоиде, наш <a href='/tools/coordinate-converter/'>Конвертер координат</a> позволяет мгновенно переводить значения между ними.",
+    p2: "Понимание основ геодезии крайне важно: как подробно описано в нашем руководстве <a href='/guides/latitude-and-longitude-explained/'>о широте и долготе</a>, координаты измеряют угловые расстояния от экватора и нулевого меридиана. Чтобы изучить проецируемые метрические координаты вместо угловых систем, обратитесь к разбору <a href='/guides/utm-coordinates-and-datums/'>координат UTM и датумов</a> или посмотрите определение <a href='/glossary/#decimal-degrees'>десятичных градусов в глоссарии</a>.",
+
+    calloutBadge: "🧭 Инструмент мгновенного перевода",
+    calloutTitle: "Мгновенно конвертируйте десятичные градусы в DMS",
+    calloutDesc: "Введите любые координаты в формате DD, DMS или UTM, чтобы увидеть двустороннюю конвертацию в реальном времени с точным округлением.",
+    calloutBtn: "Открыть конвертер координат →",
+
+    matrixHeading: "Сводная таблица сравнения",
+    thAttr: "Параметр",
+    thDd: "Десятичные градусы (DD)",
+    thDms: "Градусы, минуты, секунды (DMS)",
+    row1: ["Пример формата", "37.774929, -122.419416", "37° 46' 29.7444″ N, 122° 25' 9.8976″ W"],
+    row2: ["Основная среда", "Веб-карты (Leaflet, Mapbox, Google Maps), базы данных (PostGIS), GeoJSON", "Морские навигационные карты, авиационные планы полётов, бумажные топографические карты"],
+    row3: ["Система счисления", "Десятичный стандарт (основание 10)", "Шестидесятеричный стандарт (основание 60, вавилонское происхождение)"],
+    row4: ["Обозначение полушария", "Знаки плюс / минус (+ для С/В, - для Ю/З)", "Буквы сторон света (N, S, E, W)"],
+    row5: ["Хранение в базе данных", "Нативное 64-битное число с плавающей точкой (DOUBLE PRECISION, 8 байт)", "Требует разбора строк или трёх отдельных столбцов"],
+    row6: ["Математические операции", "Напрямую используются в формуле гаверсинусов и тригонометрии", "Перед тригонометрическими вычислениями необходимо перевести в десятичный формат"],
+
+    h2Formulas: "Математические формулы преобразования",
+    step1Title: "Преобразование DMS в десятичные градусы (DD)",
+    step1Formula: "DD = Градусы + (Минуты / 60) + (Секунды / 3600)",
+    step1Note: "Примечание: если полушарие южное (S) или западное (W), умножьте полученное десятичное значение на -1.",
+    step2Title: "Преобразование десятичных градусов (DD) в DMS",
+    step2_1: "1. Целая часть = Градусы (например, Math.floor(Math.abs(DD))).",
+    step2_2: "2. Умножьте дробный остаток на 60 = Минуты.",
+    step2_3: "3. Умножьте оставшуюся дробную часть минуты на 60 = Секунды.",
+
+    h2Why: "Почему API веб-карт стандартизировали десятичные градусы",
+    pWhy1: "В разработке ПО строки дорого обрабатывать, разбирать и проверять. Запись DMS содержит несколько нестандартных символов Unicode (знак градуса °, штрих ', двойной штрих ″), что часто вызывает ошибки кодировки. Напротив, десятичные координаты можно запрашивать напрямую в инструментах вроде <a href='/tools/latitude-longitude/'>Поиска широты и долготы</a>.",
+    pWhy2: "Десятичные градусы позволяют геопространственным движкам (таким как PostGIS или JavaScript-движки браузеров) обрабатывать координаты как чистые числа с плавающей точкой. Это на порядки ускоряет запросы по ограничивающему прямоугольнику, пространственную кластеризацию и расчёты ортодромии.",
+
+    h2Scenarios: "Вердикт по сценариям",
+    scenarios: [
+      { scenario: "Веб-разработка и API", verdict: "Используйте DD", desc: "GeoJSON, Leaflet, Google Maps и OpenLayers строго ожидают числовые массивы с плавающей точкой [lat, lng]." },
+      { scenario: "Морская и авиационная навигация", verdict: "Используйте DMS", desc: "Морские карты и диспетчерские разрешения используют шестидесятеричные минуты, где 1 морская миля равна 1 минуте широты." },
+      { scenario: "Голосовая радиосвязь", verdict: "Используйте DMS", desc: "Произнести «37 градусов, 46 минут, 30 секунд северной широты» гораздо надёжнее, чем диктовать длинную последовательность десятичных цифр." },
+      { scenario: "Индексация пространственных БД", verdict: "Используйте DD", desc: "PostGIS и пространственные R-деревья требуют чисел с плавающей точкой IEEE 754 для быстрого расчёта ограничивающих прямоугольников." }
+    ],
+
+    h2Myths: "Мифы и реальность",
+    myths: [
+      { myth: "Миф: формат DMS по своей природе точнее десятичных градусов.", fact: "Реальность: точность определяется количеством значащих цифр, а не форматом. 5 знаков после запятой в DD дают разрешение ~1,1 метра, а 6 знаков — ~0,11 метра, превосходя стандартную точность DMS." },
+      { myth: "Миф: отрицательные координаты означают высоту ниже уровня моря.", fact: "Реальность: знак минус в десятичных градусах указывает исключительно на полушарие: отрицательная широта означает юг от экватора, а отрицательная долгота — запад от нулевого меридиана." }
+    ],
+
+    faqs: [
+      { question: "Сколько десятичных знаков в DD нужно для GPS смартфона?", answer: "GPS смартфона обычно обеспечивает точность от 3 до 5 метров под открытым небом. В десятичных градусах 5 знаков после запятой дают разрешение около 1,1 метра, что с запасом соответствует возможностям бытовых GNSS-модулей." },
+      { question: "Почему морские карты до сих пор используют градусы, минуты и секунды?", answer: "Одна минута широты на поверхности Земли почти точно соответствует одной международной морской миле (1 852 метра). Штурманы могут измерять расстояние прямо по рамке бумажной карты с помощью измерителя." },
+      { question: "Можно ли напрямую перевести координаты UTM в DMS?", answer: "Да, но это требует двух шагов: сначала пересчитать метрические координаты UTM (северное и восточное смещения) обратно в геодезические широту и долготу на эллипсоиде WGS 84, а затем преобразовать эти десятичные значения в градусы, минуты и секунды." }
+    ],
+
+    nextStepsTitle: "Следующие шаги",
+    nextSteps: [
+      { title: "Конвертируйте координаты", href: "/tools/coordinate-converter/", desc: "Мгновенно переводите координаты между DD, DMS и UTM с точным округлением в реальном времени." },
+      { title: "Руководство по широте и долготе", href: "/guides/latitude-and-longitude-explained/", desc: "Узнайте, как геодезические датумы и угловые координаты задают положение на Земле." },
+      { title: "Руководство по UTM и датумам", href: "/guides/utm-coordinates-and-datums/", desc: "Изучите метрические картографические проекции и ложные смещения для инженерных задач." }
+    ],
+
+    connectedGuides: "🔗 Связанные руководства и инструменты",
+    tool1Title: "Конвертер координат",
+    tool1Desc: "Перевод DD, DMS и UTM",
+    tool2Title: "Широта и долгота",
+    tool2Desc: "Основы геодезических координат",
+    tool3Title: "Руководство по UTM",
+    tool3Desc: "Метрические сетки проекций",
+    tool4Title: "Калькулятор расстояний",
+    tool4Desc: "Расчёт по формуле гаверсинусов"
   }
 };
 
@@ -564,7 +795,7 @@ const c = translations[lang] || translations.en;
   h1={c.h1}
   subtitle={c.subtitle}
   section="comparisons"
-  sectionLabel={lang === 'es' ? 'Comparativas Técnicas' : lang === 'fr' ? 'Comparatifs Techniques' : lang === 'de' ? 'Technische Vergleiche' : lang === 'pt' ? 'Comparações Técnicas' : lang === 'hi' ? 'तकनीकी तुलना' : lang === 'id' ? 'Perbandingan Teknis' : 'Technical Comparisons'}
+  sectionLabel={lang === 'es' ? 'Comparativas Técnicas' : lang === 'fr' ? 'Comparatifs Techniques' : lang === 'de' ? 'Technische Vergleiche' : lang === 'pt' ? 'Comparações Técnicas' : lang === 'hi' ? 'तकनीकी तुलना' : lang === 'id' ? 'Perbandingan Teknis' : lang === 'it' ? 'Confronti Tecnici' : lang === 'ja' ? '技術比較' : lang === 'ru' ? 'Технические сравнения' : 'Technical Comparisons'}
   readTime="6 min"
   publishDate="2026-09-15"
   modifiedDate="2026-09-22"

@@ -124,6 +124,24 @@ const GeoLocation = {
         timeout: 'Waktu permintaan lokasi habis. Silakan coba lagi.',
         unknown: 'Terjadi kesalahan yang tidak diketahui saat mendeteksi lokasi Anda.',
       },
+      ja: {
+        denied: '位置情報へのアクセスが拒否されました。ブラウザの設定で位置情報の許可を有効にしてください。',
+        unavailable: '現在、位置情報を取得できません。しばらくしてからもう一度お試しください。',
+        timeout: '位置情報の取得がタイムアウトしました。もう一度お試しください。',
+        unknown: '位置情報の取得中に不明なエラーが発生しました。',
+      },
+      it: {
+        denied: 'Accesso alla posizione negato. Abilita le autorizzazioni di localizzazione nelle impostazioni del browser.',
+        unavailable: 'Le informazioni sulla posizione non sono attualmente disponibili. Riprova.',
+        timeout: 'La richiesta di posizione è scaduta. Riprova.',
+        unknown: 'Si è verificato un errore sconosciuto durante il rilevamento della posizione.',
+      },
+      ru: {
+        denied: 'Доступ к геолокации запрещён. Разрешите доступ к местоположению в настройках браузера.',
+        unavailable: 'Информация о местоположении сейчас недоступна. Попробуйте ещё раз.',
+        timeout: 'Время ожидания определения местоположения истекло. Попробуйте ещё раз.',
+        unknown: 'Произошла неизвестная ошибка при определении вашего местоположения.',
+      },
     };
 
     const dict = messages[activeLang] || messages.en;
@@ -211,6 +229,27 @@ const GeoLocation = {
         safariIosStep: 'Safari (iOS): Pengaturan → Safari → Lokasi → Izinkan.',
         safariMacStep: 'Safari (Mac): Menu Safari → Pengaturan → Situs Web → Lokasi → Izinkan.',
         systemStep: 'Pengaturan perangkat: Pastikan Layanan Lokasi diaktifkan pada ponsel atau PC Anda.',
+      },
+      ja: {
+        deniedTitle: '位置情報の許可を再度有効にする方法:',
+        chromeStep: 'Chrome: アドレスバーの鍵🔒アイコン → 権限 → 位置情報 → 「許可」に設定して再読み込みします。',
+        safariIosStep: 'Safari (iOS): 設定 → Safari → 位置情報 → 「許可」を選択します。',
+        safariMacStep: 'Safari (Mac): Safariメニュー → 設定 → Webサイト → 位置情報 → 「許可」に変更します。',
+        systemStep: 'デバイス設定: スマートフォンやPCのシステム設定で位置情報サービスがオンになっていることを確認してください。',
+      },
+      it: {
+        deniedTitle: 'Come riattivare le autorizzazioni di localizzazione:',
+        chromeStep: 'Chrome: Tocca l\'icona del lucchetto 🔒 nella barra degli indirizzi → Autorizzazioni → Posizione → Consenti, poi ricarica.',
+        safariIosStep: 'Safari (iOS): Impostazioni → Safari → Posizione → Consenti.',
+        safariMacStep: 'Safari (Mac): Menu Safari → Impostazioni → Siti web → Posizione → Consenti.',
+        systemStep: 'Impostazioni dispositivo: Assicurati che i servizi di localizzazione/GPS siano attivi.',
+      },
+      ru: {
+        deniedTitle: 'Как снова включить доступ к геолокации:',
+        chromeStep: 'Chrome: Нажмите на значок замка 🔒 в адресной строке → Разрешения → Геоданные → Разрешить и обновите страницу.',
+        safariIosStep: 'Safari (iOS): Настройки → Safari → Геопозиция → Разрешить.',
+        safariMacStep: 'Safari (Mac): Меню Safari → Настройки → Веб-сайты → Геопозиция → Разрешить.',
+        systemStep: 'Настройки устройства: Убедитесь, что службы геолокации/GPS включены в настройках системы.',
       }
     };
 

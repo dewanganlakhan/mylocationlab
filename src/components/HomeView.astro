@@ -20,7 +20,12 @@ const locateTitle = ({
   es: "Centrar y ampliar en mi ubicación",
   fr: "Zoomer sur ma position actuelle",
   de: "Auf meinen aktuellen Standort zoomen",
-  pt: "Aproximar da minha localização atual"
+  pt: "Aproximar da minha localização atual",
+  hi: "मेरी वर्तमान लोकेशन पर ज़ूम करें",
+  id: "Perbesar ke lokasi saya saat ini",
+  ja: "現在地にズーム",
+  it: "Centra sulla mia posizione attuale",
+  ru: "Приблизить к моему местоположению"
 })[lang] || "Zoom to my current location";
 
 const homeFaqSchema = {
@@ -232,7 +237,7 @@ const homeFaqSchema = {
           </div>
 
           <div class="map-overlay-chip map-chip-botleft">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
               <circle cx="12" cy="10" r="3"/>
             </svg>
@@ -641,7 +646,12 @@ const homeFaqSchema = {
       es: "Centrar y ampliar en mi ubicación",
       fr: "Zoomer sur ma position actuelle",
       de: "Auf meinen aktuellen Standort zoomen",
-      pt: "Aproximar da minha localização atual"
+      pt: "Aproximar da minha localização atual",
+      hi: "मेरी वर्तमान लोकेशन पर ज़ूम करें",
+      id: "Perbesar ke lokasi saya saat ini",
+      ja: "現在地にズーム",
+      it: "Centra sulla mia posizione attuale",
+      ru: "Приблизить к моему местоположению"
     };
     const currentDocLang = document.documentElement.lang || 'en';
     const locateTitle = document.getElementById('map')?.getAttribute('data-locate-title') || locateTitles[currentDocLang] || locateTitles.en;
@@ -1227,11 +1237,39 @@ const homeFaqSchema = {
           return;
         }
         block.style.display = 'block';
-        list.innerHTML = '';
+        list.textContent = '';
         history.slice(0, 5).forEach((item: any, idx: number) => {
+          const lat = Number(item?.lat);
+          const lng = Number(item?.lng);
+          if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+
           const li = document.createElement('li');
           li.style.marginBottom = '6px';
-          li.innerHTML = `<span><strong>${item.name || 'Saved Spot'}</strong> (${item.lat.toFixed(4)}, ${item.lng.toFixed(4)}) - <a href="https://www.google.com/maps?q=${item.lat},${item.lng}" target="_blank" rel="noopener noreferrer" style="color:var(--color-accent-primary); text-decoration:underline;">Maps</a></span> <button type="button" data-del="${idx}" style="background:none; border:none; color:var(--color-error); cursor:pointer; margin-left:8px; font-size:11px;">Remove</button>`;
+
+          const wrapper = document.createElement('span');
+          const strong = document.createElement('strong');
+          strong.textContent = item.name || 'Saved Spot';
+          wrapper.appendChild(strong);
+          wrapper.appendChild(document.createTextNode(` (${lat.toFixed(4)}, ${lng.toFixed(4)}) - `));
+
+          const mapLink = document.createElement('a');
+          mapLink.href = `https://www.google.com/maps?q=${encodeURIComponent(`${lat},${lng}`)}`;
+          mapLink.target = '_blank';
+          mapLink.rel = 'noopener noreferrer';
+          mapLink.style.color = 'var(--color-accent-primary)';
+          mapLink.style.textDecoration = 'underline';
+          mapLink.textContent = 'Maps';
+          wrapper.appendChild(mapLink);
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.setAttribute('data-del', String(idx));
+          delBtn.style.cssText = 'background:none; border:none; color:var(--color-error); cursor:pointer; margin-left:8px; font-size:11px;';
+          delBtn.textContent = 'Remove';
+
+          li.appendChild(wrapper);
+          li.appendChild(document.createTextNode(' '));
+          li.appendChild(delBtn);
           list.appendChild(li);
         });
         list.querySelectorAll('button[data-del]').forEach(btn => {
@@ -1278,7 +1316,16 @@ const homeFaqSchema = {
     document.getElementById('feedback-no')?.addEventListener('click', () => {
       const msg = document.getElementById('feedback-msg');
       if (msg) {
-        msg.innerHTML = '⚠️ Tip: Step outdoors or turn on Wi-Fi for better GPS accuracy. See our <a href="/guides/wrong-location/" style="text-decoration:underline; font-weight:600;">Fixing Wrong Location Guide</a>.';
+        const docLang = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+        const guideHref = docLang === 'en' ? '/guides/wrong-location/' : `/${docLang}/guides/wrong-location/`;
+        msg.textContent = '';
+        msg.appendChild(document.createTextNode('⚠️ Tip: Step outdoors or turn on Wi-Fi for better GPS accuracy. See our '));
+        const link = document.createElement('a');
+        link.href = guideHref;
+        link.style.cssText = 'text-decoration:underline; font-weight:600;';
+        link.textContent = 'Fixing Wrong Location Guide';
+        msg.appendChild(link);
+        msg.appendChild(document.createTextNode('.'));
         msg.style.display = 'inline-block';
         msg.style.color = '#d97706';
       }

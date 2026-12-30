@@ -179,6 +179,66 @@ const dict: Record<AttributeType, Record<string, AttributeConfig>> = {
         "Negara & Kode ISO — Wilayah berdaulat dan kode negara"
       ],
       h3Related: "Alat Lokasi Terkait"
+    },
+    it: {
+      title: "Il Mio Indirizzo — Qual è il Mio Indirizzo Attuale? | MyLocationLab",
+      description: "Trova subito il tuo indirizzo stradale attuale tramite GPS. Geocodifica inversa della tua posizione in un indirizzo postale completo con numero civico, via, città e CAP.",
+      h1Prefix: "Qual è il Mio",
+      h1Accent: "Indirizzo Attuale?",
+      subtitle: "Trova subito il tuo indirizzo stradale completo usando GPS e geocodifica inversa. Visualizza numero civico, via, città, provincia/regione, CAP e paese.",
+      emphasisField: "address",
+      h2How: "Come Viene Rilevato il Tuo Indirizzo",
+      pHow1: "Il tuo indirizzo viene determinato attraverso una procedura in due fasi chiamata geocodifica inversa: il dispositivo utilizza i satelliti GPS per rilevare le tue coordinate esatte di latitudine e longitudine, che vengono poi confrontate con OpenStreetMap Nominatim per individuare l'indirizzo stradale più vicino.",
+      pHow2: "Nelle aree urbane ben mappate riceverai il numero civico e il nome della via esatti. Nelle zone rurali il servizio restituisce la strada principale o la località amministrativa più vicina.",
+      h2What: "Informazioni sull'Indirizzo Fornite",
+      bullets: [
+        "Indirizzo Stradale — Numero civico o dell'edificio, nome della via e quartiere",
+        "Città / Comune — Il comune o la località amministrativa locale",
+        "Regione / Provincia — Distretto amministrativo o provincia",
+        "CAP / Codice Postale — Codice di avviamento postale per la consegna",
+        "Paese e Codice ISO — Territorio sovrano e codice paese"
+      ],
+      h3Related: "Strumenti di Localizzazione Correlati"
+    },
+    ja: {
+      title: "現在の住所 — 私の今の住所はどこ？ | MyLocationLab",
+      description: "GPSを使って現在の住所を即座に特定。番地、通り名、市区町村、郵便番号を含む完全な住所を逆ジオコーディングで取得します。",
+      h1Prefix: "私の",
+      h1Accent: "現在の住所は？",
+      subtitle: "GPSと逆ジオコーディングで現在の正確な住所を即座に表示。番地、通り名、市区町村、都道府県、郵便番号、国名を確認できます。",
+      emphasisField: "address",
+      h2How: "住所を特定する仕組み",
+      pHow1: "住所は「逆ジオコーディング」と呼ばれる2段階のプロセスで特定されます。端末がGPS衛星から正確な緯度・経度座標を取得し、その座標をOpenStreetMap Nominatimのデータと照合して最も近い住所を見つけ出します。",
+      pHow2: "地図データが充実した市街地では正確な建物番号と通り名が表示されます。郊外や地方では、最も近い道路または行政地区が返されます。",
+      h2What: "取得できる住所情報",
+      bullets: [
+        "番地・通り名 — 建物番号、通り名、地区名",
+        "市区町村 — 所在地の自治体または市区町村名",
+        "都道府県・地域 — 行政区分または都道府県名",
+        "郵便番号 — 配送用の郵便番号",
+        "国名・ISOコード — 所属する国名とISO国コード"
+      ],
+      h3Related: "関連する位置情報ツール"
+    },
+    ru: {
+      title: "Мой Адрес — Какой Мой Текущий Адрес? | MyLocationLab",
+      description: "Мгновенно определите свой текущий почтовый адрес с помощью GPS. Обратное геокодирование преобразует ваши координаты в полный адрес с домом, улицей, городом и индексом.",
+      h1Prefix: "Какой Мой",
+      h1Accent: "Текущий Адрес?",
+      subtitle: "Мгновенно узнайте свой полный почтовый адрес с помощью GPS и обратного геокодирования. Просмотрите номер дома, улицу, город, регион, индекс и страну.",
+      emphasisField: "address",
+      h2How: "Как Определяется Ваш Адрес",
+      pHow1: "Ваш адрес определяется с помощью двухэтапного процесса, называемого обратным геокодированием: устройство использует спутники GPS для получения точных координат широты и долготы, после чего эти координаты сопоставляются с базой OpenStreetMap Nominatim для поиска ближайшего уличного адреса.",
+      pHow2: "В хорошо картографированных городских районах вы получите точный номер дома и название улицы. В сельской местности сервис возвращает ближайшую дорогу или административный населенный пункт.",
+      h2What: "Предоставляемые Данные об Адресе",
+      bullets: [
+        "Уличный Адрес — Номер дома или здания, название улицы и район",
+        "Город / Муниципалитет — Местный населенный пункт или город",
+        "Регион / Область — Административный округ, область или край",
+        "Почтовый Индекс — Почтовый код доставки",
+        "Страна и Код ISO — Суверенное государство и код страны"
+      ],
+      h3Related: "Связанные Инструменты Геолокации"
     }
   },
   city: {
@@ -314,6 +374,63 @@ const dict: Record<AttributeType, Record<string, AttributeConfig>> = {
         "Koordinasi Darurat — Beri tahu petugas pertolongan pertama munisipalitas tempat Anda berada"
       ],
       h3Related: "Halaman Lokasi Terkait"
+    },
+    it: {
+      title: "In Che Città Mi Trovo? — Trova la Mia Città Attuale | MyLocationLab",
+      description: "Scopri in quale città ti trovi attualmente. Rileva all'istante nome della città, provincia/regione e paese tramite posizione GPS.",
+      h1Prefix: "In Che Città",
+      h1Accent: "Mi Trovo?",
+      subtitle: "Scopri subito in quale città ti trovi in questo momento. Visualizza il nome del comune insieme a provincia/regione, paese e coordinate esatte.",
+      emphasisField: "city",
+      h2How: "Come Determiniamo la Tua Città",
+      pHow1: "La tua città attuale viene determinata fissando la posizione GPS e confrontando le coordinate con i confini amministrativi comunali nei registri GIS. Se il dispositivo ti colloca erroneamente in un comune adiacente a causa di antenne cellulari o instradamento ISP, consulta la nostra <a href='/guides/wrong-location/'>guida per risolvere la posizione errata</a> oppure cerca una città specifica con il nostro <a href='/tools/geocoding/'>strumento di geocodifica</a>.",
+      pHow2: "A seconda della giurisdizione locale, i confini comunali possono differire dalle zone postali. Per vedere a quale suddivisione amministrativa superiore appartiene il tuo comune, visita il nostro rilevatore di <a href='/state/'>provincia e regione</a> oppure verifica il territorio sovrano nella pagina di <a href='/country/'>rilevamento paese</a>.",
+      h2What: "Perché È Utile Identificare la Propria Città",
+      bullets: [
+        "Viaggi e Trasporti — Conferma il distretto metropolitano quando esplori zone che non conosci",
+        "Servizi Locali — Trova uffici comunali, servizi di emergenza e snodi di trasporto",
+        "Allineamento del Fuso Orario — Verifica il fuso orario locale e amministrativo",
+        "Coordinamento delle Emergenze — Comunica ai soccorritori il comune di giurisdizione esatto"
+      ],
+      h3Related: "Pagine di Posizione Correlate"
+    },
+    ja: {
+      title: "ここはどの市区町村？ — 現在の市区町村を調べる | MyLocationLab",
+      description: "今いる市区町村をGPSで即座に特定。自治体名、都道府県、国名、正確な座標をすぐに確認できます。",
+      h1Prefix: "ここはどの",
+      h1Accent: "市区町村？",
+      subtitle: "現在滞在している市区町村を瞬時に特定します。自治体名とともに都道府県、国名、正確な座標を確認できます。",
+      emphasisField: "city",
+      h2How: "市区町村を判定する仕組み",
+      pHow1: "現在地の市区町村は、GPSで取得した座標をGIS境界データベースの自治体境界と照合して判定されます。基地局やISPのルーティングの影響で隣接する自治体に誤判定される場合は、<a href='/guides/wrong-location/'>位置情報のズレを直すガイド</a>をご覧いただくか、<a href='/tools/geocoding/'>ジオコーディングツール</a>で任意の都市を検索してください。",
+      pHow2: "地域の管轄によっては、行政上の自治体境界と郵便番号の区域が異なる場合があります。所属する都道府県などの上位行政区分を確認するには<a href='/state/'>都道府県・地域チェック</a>を、国境を確認するには<a href='/country/'>国判定ページ</a>をご利用ください。",
+      h2What: "現在地の市区町村を確認するメリット",
+      bullets: [
+        "旅行・移動 — 初めての土地でも現在の都市圏や行政区を確実に把握",
+        "地域サービス — 自治体窓口、緊急対応機関、交通拠点の検索に便利",
+        "タイムゾーンの確認 — 現地の標準時および行政上の時間帯を確認",
+        "緊急時の連携 — 救急・救助隊に正確な管轄自治体を伝達"
+      ],
+      h3Related: "関連する位置情報ページ"
+    },
+    ru: {
+      title: "В Каком Я Городе? — Определить Текущий Город | MyLocationLab",
+      description: "Узнайте, в каком городе вы сейчас находитесь. Мгновенное определение названия города, региона и страны по GPS.",
+      h1Prefix: "В Каком Я",
+      h1Accent: "Городе?",
+      subtitle: "Мгновенно определите, в каком городе вы находитесь прямо сейчас. Просмотрите название города, регион, страну и точные координаты.",
+      emphasisField: "city",
+      h2How: "Как Мы Определяем Ваш Город",
+      pHow1: "Ваш текущий город определяется путем фиксации позиции по GPS и сопоставления координат с муниципальными административными границами в реестрах ГИС. Если устройство ошибочно помещает вас в соседний населенный пункт из-за вышки сотовой связи или маршрутизации провайдера, ознакомьтесь с нашим <a href='/guides/wrong-location/'>руководством по исправлению неверного местоположения</a> или найдите нужный город через <a href='/tools/geocoding/'>инструмент геокодирования</a>.",
+      pHow2: "В зависимости от местной юрисдикции официальные границы города могут не совпадать с почтовыми зонами. Чтобы узнать, к какому более крупному административному округу относится ваш город, откройте <a href='/state/'>поиск региона и области</a> или проверьте границы государства на странице <a href='/country/'>определения страны</a>.",
+      h2What: "Зачем Знать Свой Текущий Город",
+      bullets: [
+        "Путешествия и Транзит — Уточняйте городской округ при поездках по незнакомым местам",
+        "Местные Сервисы — Находите муниципальные учреждения, экстренные службы и транспортные узлы",
+        "Часовой Пояс — Проверяйте местное административное и солнечное время",
+        "Экстренная Помощь — Точно сообщайте спасательным службам ваш муниципалитет"
+      ],
+      h3Related: "Связанные Страницы Геолокации"
     }
   },
   coordinates: {
@@ -456,6 +573,66 @@ const dict: Record<AttributeType, Record<string, AttributeConfig>> = {
         "Plus Code — Pengalamatan alfanumerik Open Location Code dari Google"
       ],
       h3Related: "Utilitas Koordinat Terkait"
+    },
+    it: {
+      title: "Le Mie Coordinate — Trova le Coordinate Attuali | MyLocationLab",
+      description: "Ottieni subito le tue coordinate attuali. Scopri la tua posizione esatta in gradi decimali (DD), DMS, UTM e altri formati.",
+      h1Prefix: "Le Mie",
+      h1Accent: "Coordinate",
+      subtitle: "Ottieni le coordinate della tua posizione attuale in più formati: gradi decimali (DD), DMS, UTM, Geohash e Plus Code.",
+      emphasisField: "lat",
+      h2How: "Cosa Sono le Coordinate Geografiche?",
+      pHow1: "Le coordinate geografiche definiscono una posizione precisa sulla Terra misurando la distanza angolare a nord o a sud dell'Equatore e a est o a ovest del Meridiano di Greenwich. Per comprendere la notazione e come gli angoli si traducono in distanza sul terreno, leggi la nostra guida dettagliata su <a href='/guides/latitude-and-longitude-explained/'>latitudine e longitudine spiegate</a> oppure consulta la voce sui <a href='/glossary/#decimal-degrees'>gradi decimali</a> nel glossario.",
+      pHow2: "Le diverse app cartografiche e i ricevitori GPS utilizzano rappresentazioni di griglia differenti. Puoi trasformare le tue coordinate in DMS o UTM usando il nostro <a href='/tools/coordinate-converter/'>convertitore di coordinate</a> interattivo, scoprire pro e contro dei vari formati nel confronto <a href='/comparisons/decimal-degrees-vs-dms/'>Gradi Decimali vs DMS</a> oppure visualizzare i valori singoli nella pagina <a href='/latitude-longitude/'>latitudine e longitudine</a>.",
+      h2What: "Sistemi di Coordinate Standard",
+      bullets: [
+        "Gradi Decimali (DD) — Formato digitale standard: 28.613900, 77.209000",
+        "Gradi Minuti Secondi (DMS) — Notazione tradizionale: 28°36'50.0\"N 77°12'32.4\"E",
+        "UTM — Griglia metrica Universale Trasversa di Mercatore: Zona 43R, Est, Nord",
+        "Geohash — Indice spaziale alfanumerico gerarchico per query su database",
+        "Plus Code — Indirizzamento alfanumerico Google Open Location Code"
+      ],
+      h3Related: "Utilità per le Coordinate Correlate"
+    },
+    ja: {
+      title: "現在の座標 — 今の座標を調べる | MyLocationLab",
+      description: "現在の座標を即座に取得。十進角（DD）、DMS、UTMなどの形式で正確な位置を確認できます。",
+      h1Prefix: "私の",
+      h1Accent: "現在の座標",
+      subtitle: "現在地の座標を十進角（DD）、DMS、UTM、Geohash、Plus Codeなどの複数形式で取得できます。",
+      emphasisField: "lat",
+      h2How: "地理座標とは？",
+      pHow1: "地理座標は、赤道から南北方向、本初子午線から東西方向への角度距離を測って地球上の特定地点を定義する仕組みです。表記ルールや角度が地上距離にどう換算されるかを理解するには、<a href='/guides/latitude-and-longitude-explained/'>緯度・経度の解説ガイド</a>や<a href='/glossary/#decimal-degrees'>十進角（DD）の用語集</a>をご覧ください。",
+      pHow2: "地図アプリやGPS機器によって求められるグリッド形式は異なります。<a href='/tools/coordinate-converter/'>座標変換ツール</a>を使って座標をDMSやUTMに変換したり、<a href='/comparisons/decimal-degrees-vs-dms/'>十進角（DD）vs DMS の比較</a>で各表記のメリットを確認したり、<a href='/latitude-longitude/'>緯度・経度ページ</a>で個別データを見ることができます。",
+      h2What: "主な標準座標系",
+      bullets: [
+        "十進角 (DD) — 標準的なデジタル形式: 28.613900, 77.209000",
+        "度分秒 (DMS) — 伝統的な表記法: 28°36'50.0\"N 77°12'32.4\"E",
+        "UTM — ユニバーサル横メルカトル図法のメートルグリッド: ゾーン 43R、Easting、Northing",
+        "Geohash — データベース検索向けの英数字階層型空間インデックス",
+        "Plus Code — Google Open Location Code による英数字の住所表現"
+      ],
+      h3Related: "関連する座標ユーティリティ"
+    },
+    ru: {
+      title: "Мои Координаты — Узнать Текущие Координаты | MyLocationLab",
+      description: "Мгновенно получите свои текущие координаты. Определите точное положение в десятичных градусах (DD), DMS, UTM и других форматах.",
+      h1Prefix: "Мои",
+      h1Accent: "Координаты",
+      subtitle: "Получите координаты вашего текущего местоположения в разных форматах — десятичные градусы (DD), DMS, UTM, Geohash и Plus Code.",
+      emphasisField: "lat",
+      h2How: "Что Такое Географические Координаты?",
+      pHow1: "Географические координаты задают конкретную точку на Земле через угловое расстояние к северу или югу от экватора и к востоку или западу от Гринвичского меридиана. Чтобы подробнее разобраться в системе записи и переводе углов в расстояние на местности, прочитайте руководство <a href='/guides/latitude-and-longitude-explained/'>«Широта и долгота: понятное объяснение»</a> или статью о <a href='/glossary/#decimal-degrees'>десятичных градусах</a> в глоссарии.",
+      pHow2: "Разные картографические приложения и GPS-приемники используют разные форматы сетки. Вы можете преобразовать координаты в DMS или UTM с помощью интерактивного <a href='/tools/coordinate-converter/'>конвертера координат</a>, сравнить форматы в материале <a href='/comparisons/decimal-degrees-vs-dms/'>«Десятичные градусы против DMS»</a> или посмотреть отдельные значения на странице <a href='/latitude-longitude/'>широты и долготы</a>.",
+      h2What: "Стандартные Системы Координат",
+      bullets: [
+        "Десятичные Градусы (DD) — Стандартный цифровой формат: 28.613900, 77.209000",
+        "Градусы Минуты Секунды (DMS) — Традиционная запись: 28°36'50.0\"N 77°12'32.4\"E",
+        "UTM — Универсальная поперечная проекция Меркатора (метрическая сетка): зона 43R, Easting, Northing",
+        "Geohash — Буквенно-цифровой иерархический пространственный индекс для баз данных",
+        "Plus Code — Буквенно-цифровая адресация Google Open Location Code"
+      ],
+      h3Related: "Связанные Инструменты для Координат"
     }
   },
   country: {
@@ -591,6 +768,63 @@ const dict: Record<AttributeType, Record<string, AttributeConfig>> = {
         "Kepatuhan Pajak & Perdagangan — Tentukan aturan pajak lintas batas yang berlaku"
       ],
       h3Related: "Alat Lokasi Terkait"
+    },
+    it: {
+      title: "In Che Paese Mi Trovo? — Trova il Mio Paese Attuale | MyLocationLab",
+      description: "Rileva all'istante in quale paese ti trovi tramite GPS satellitare. Include codice paese ISO e dati sulla capitale.",
+      h1Prefix: "In Che Paese",
+      h1Accent: "Mi Trovo?",
+      subtitle: "Determina il tuo paese sovrano attuale, il codice ufficiale ISO alpha-2/alpha-3 e i confini territoriali tramite GPS.",
+      emphasisField: "country",
+      h2How: "Come Vengono Calcolati i Confini Sovrani",
+      pHow1: "Il tuo paese attuale viene identificato intersecando le tue coordinate con i confini nazionali sovrani e i database internazionali dei confini marittimi. Sebbene i satelliti GNSS si aggancino direttamente al paese fisico in cui ti trovi, chi viaggia in roaming o usa una VPN può risultare connesso altrove; scopri perché nella nostra <a href='/guides/ip-geolocation-accuracy/'>guida all'accuratezza della geolocalizzazione IP</a> oppure testa il routing di rete nella pagina <a href='/ip/'>la mia posizione IP</a>.",
+      pHow2: "Il rilevamento del paese stabilisce il fuso orario predefinito, la giurisdizione principale e la regione continentale. Per approfondire la suddivisione amministrativa interna, visita il nostro rilevatore di <a href='/state/'>regione e provincia</a> oppure trova il tuo comune con il <a href='/city/'>rilevatore della città</a>.",
+      h2What: "Perché la Geolocalizzazione del Paese È Fondamentale",
+      bullets: [
+        "Dogana e Immigrazione — Conferma l'ingresso in nuove giurisdizioni nazionali",
+        "Roaming e Telefonia — Identifica le zone degli operatori mobili internazionali e i prefissi",
+        "Valuta e Normative — Conosci il quadro legale locale e la valuta di riferimento",
+        "Conformità Fiscale e Commerciale — Determina le norme fiscali transfrontaliere applicabili"
+      ],
+      h3Related: "Strumenti di Localizzazione Correlati"
+    },
+    ja: {
+      title: "ここはどの国？ — 現在の国を判定 | MyLocationLab",
+      description: "衛星GPSを使って現在滞在している国を瞬時に特定。ISO国コードや首都情報も確認できます。",
+      h1Prefix: "ここはどの",
+      h1Accent: "国？",
+      subtitle: "現在滞在している主権国家、公式のISO alpha-2 / alpha-3 国コード、および国境情報をGPSで特定します。",
+      emphasisField: "country",
+      h2How: "国境を判定する仕組み",
+      pHow1: "現在の国名は、取得した座標を各国の主権国境および国際海上境界データベースと照合して特定されます。GNSS衛星は物理的にいる国を正確に捉えますが、海外ローミングやVPNを利用している場合は別の国として認識されることがあります。その理由は<a href='/guides/ip-geolocation-accuracy/'>IP位置情報の精度ガイド</a>で解説しているほか、<a href='/ip/'>IP位置情報ページ</a>で現在の通信経路を確認できます。",
+      pHow2: "国判定によって、標準のタイムゾーンや主要管轄、地域区分が決まります。さらに国内の行政区分まで確認するには、<a href='/state/'>都道府県・地域チェック</a>や<a href='/city/'>市区町村チェック</a>をご利用ください。",
+      h2What: "国単位の位置情報特定が重要な理由",
+      bullets: [
+        "出入国・税関 — 新たな国の管轄領域に入ったことを確認",
+        "ローミング・通話 — 国際モバイル通信エリアや国番号を把握",
+        "通貨・法基準 — 現地の法規制や法定通貨を確認",
+        "税務・貿易対応 — 適用される越境税制や取引ルールを判断"
+      ],
+      h3Related: "関連する位置情報ツール"
+    },
+    ru: {
+      title: "В Какой Я Стране? — Определить Текущую Страну | MyLocationLab",
+      description: "Мгновенно определите, в какой стране вы сейчас находитесь, с помощью спутникового GPS. Включает код страны ISO и данные о столице.",
+      h1Prefix: "В Какой Я",
+      h1Accent: "Стране?",
+      subtitle: "Определите ваше текущее государство, официальный код страны ISO alpha-2/alpha-3 и территориальные границы с помощью GPS.",
+      emphasisField: "country",
+      h2How: "Как Вычисляются Государственные Границы",
+      pHow1: "Ваша текущая страна определяется путем пересечения координат с государственными границами и международными базами морских границ. Хотя спутники GNSS точно определяют страну вашего физического нахождения, в роуминге или при использовании VPN соединение может определяться в другой стране; узнайте почему в нашем <a href='/guides/ip-geolocation-accuracy/'>руководстве по точности IP-геолокации</a> или проверьте сетевой маршрут на странице <a href='/ip/'>определения местоположения по IP</a>.",
+      pHow2: "Определение страны задает часовой пояс по умолчанию, основную юрисдикцию и регион мира. Чтобы уточнить административное деление внутри страны, откройте <a href='/state/'>поиск региона и области</a> или определите муниципалитет на странице <a href='/city/'>поиска города</a>.",
+      h2What: "Почему Важно Определять Страну",
+      bullets: [
+        "Таможня и Иммиграция — Подтверждение пересечения границы новой юрисдикции",
+        "Роуминг и Связь — Определение зон международных операторов и телефонных кодов",
+        "Валюта и Правовые Нормы — Понимание местного законодательства и основной валюты",
+        "Налоги и Торговля — Учет применимых трансграничных налоговых правил"
+      ],
+      h3Related: "Связанные Инструменты Геолокации"
     }
   },
   gps: {
@@ -803,6 +1037,198 @@ const dict: Record<AttributeType, Record<string, AttributeConfig>> = {
         { question: "Seberapa akurat koordinat GPS ponsel?", answer: "Ponsel modern memberikan akurasi 3 hingga 5 meter di luar ruangan dengan langit terbuka. Akurasi menurun di dalam ruangan atau di kawasan perkotaan yang padat." },
         { question: "Format koordinat apa yang digunakan?", answer: "Koordinat ditampilkan dalam Derajat Desimal (DD) dan dapat dikonversi menjadi Derajat Menit Detik (DMS) atau koordinat grid UTM." }
       ]
+    },
+    it: {
+      title: "Le Mie Coordinate GPS — Latitudine e Longitudine Satellitari Live | MyLocationLab",
+      description: "In breve: rileva le tue coordinate GPS in tempo reale direttamente dai satelliti GNSS del dispositivo con raggio di precisione orizzontale, altitudine e diagnostica.",
+      h1Prefix: "Le Mie Coordinate",
+      h1Accent: "GPS",
+      subtitle: "Trova le tue coordinate GPS esatte dai segnali satellitari. Visualizza latitudine, longitudine, raggio di precisione ed elevazione in tempo reale.",
+      emphasisField: "lat",
+
+      inShort: "In breve: questa pagina accede all'hardware GNSS integrato del tuo dispositivo tramite la W3C Geolocation API per segnalare latitudine, longitudine ed elevazione in tempo reale. A differenza della geolocalizzazione IP approssimativa, le coordinate vengono calcolate localmente attraverso il tempo di volo dei segnali satellitari e non vengono mai trasmesse ai nostri server.",
+
+      h2How: "Comprendere il Fix GPS Live e le Fonti Dati",
+      pHow1: "Il dispositivo determina la propria posizione ascoltando i segnali radio trasmessi dalle costellazioni a 20.200 km sopra la Terra, inclusi GPS, Galileo e GLONASS. Quando il browser richiede la posizione ad alta precisione, il sistema operativo attiva il processore GNSS per tracciare gli impulsi temporali orbitali. Per scoprire come vengono elaborati matematicamente questi segnali, leggi la nostra guida su <a href='/guides/how-gps-location-works/'>come funziona la posizione GPS</a>.",
+      pHow2: "A differenza della geolocalizzazione IP su desktop, che stima i nodi di rete regionali, il GPS hardware misura direttamente il tuo fix fisico. Puoi verificare la soglia di precisione attuale e la diluizione satellitare con il nostro <a href='/tools/gps-accuracy/'>Monitor di Accuratezza GPS</a> oppure confrontare il posizionamento satellitare con le ricerche di rete nella guida <a href='/comparisons/gps-vs-ip-location/'>GPS vs Posizione IP</a>. Per i formati di griglia multipli, visita la pagina <a href='/coordinates/'>delle mie coordinate</a>.",
+
+      h2What: "Metriche di Precisione e Accuratezza Ambientale",
+      bullets: [
+        "Cielo Aperto (3–5 metri) — Aggancio a doppia frequenza ad alta affidabilità con oltre 8 satelliti visibili",
+        "Distorsione Urbana (10–30 metri) — Riflessioni sulle facciate in vetro e cemento dei palazzi (ritardo multipath)",
+        "Attenuazione in Interni (Fallback) — Schermatura satellitare completa con passaggio alla mappatura BSSID Wi-Fi",
+        "Elevazione Ellissoidale — Altezza calcolata rispetto all'ellissoide matematico WGS 84"
+      ],
+
+      h2WhenToUse: "Quando Usare Questa Pagina Rispetto alle Altre Pagine di Posizione",
+      whenToUse: [
+        {
+          title: "Usa Le Mie Coordinate GPS (/gps/)",
+          desc: "Ideale quando ti servono latitudine, longitudine e raggio di precisione hardware grezzi per navigazione, rilievi sul campo o geocaching."
+        },
+        {
+          title: "Usa I Formati delle Mie Coordinate (/coordinates/)",
+          desc: "Ideale quando devi convertire la posizione in Gradi Minuti Secondi (DMS) o coordinate UTM per software GIS."
+        },
+        {
+          title: "Usa La Mia Posizione IP (/ip/)",
+          desc: "Ideale per diagnosticare il routing VPN, i nodi server ISP o testare il comportamento di geolocalizzazione con i sensori satellitari disattivati."
+        }
+      ],
+
+      nextStepsTitle: "Prossimi Passi: Strumenti e Guide per le Tue Coordinate",
+      nextSteps: [
+        {
+          title: "Controlla Accuratezza Live e HDOP",
+          desc: "Monitora il raggio di confidenza orizzontale e la telemetria del sensore nel Monitor Accuratezza GPS.",
+          href: "/tools/gps-accuracy/"
+        },
+        {
+          title: "Converti Coordinate in DMS o UTM",
+          desc: "Trasforma i gradi decimali grezzi in notazioni topografiche con il Convertitore Coordinate.",
+          href: "/tools/coordinate-converter/"
+        },
+        {
+          title: "Esplora i Formati di Coordinate",
+          desc: "Vai all'analisi completa dei formati di coordinate nella pagina Le Mie Coordinate.",
+          href: "/coordinates/"
+        }
+      ],
+
+      h3Related: "Strumenti GPS e Telemetria Correlati",
+      faq: [
+        { question: "Qual è la differenza tra questa pagina e /coordinates/?", answer: "Questa pagina si concentra sulla telemetria grezza del ricevitore satellitare GNSS e sul raggio di precisione. La pagina /coordinates/ mostra i formati multipli tra cui Gradi Decimali (DD), DMS e UTM per le app cartografiche." },
+        { question: "Perché il mio portatile mostra una posizione diversa dallo smartphone?", answer: "La maggior parte dei laptop non possiede hardware GNSS e si affida ai BSSID Wi-Fi o alla geolocalizzazione IP dell'ISP, con un margine di errore da 5 a 50 km. Gli smartphone hanno antenne GPS dedicate con una precisione di 3–5 metri all'aperto." },
+        { question: "Le mie coordinate vengono trasmesse o memorizzate quando uso questa pagina?", answer: "No. Le coordinate vengono elaborate interamente nel tuo browser. Se risolvi un indirizzo stradale, le coordinate vengono inviate al servizio Nominatim di OpenStreetMap, ma MyLocationLab non registra né conserva mai i tuoi dati spaziali." }
+      ]
+    },
+    ja: {
+      title: "現在のGPS座標 — リアルタイム衛星緯度・経度 | MyLocationLab",
+      description: "要点：端末のGNSS衛星から直接、リアルタイムのGPS座標と水平精度半径、標高、測位診断情報を取得します。",
+      h1Prefix: "現在の",
+      h1Accent: "GPS座標",
+      subtitle: "衛星信号から正確なGPS座標を取得します。緯度・経度、精度半径、標高をリアルタイムで確認できます。",
+      emphasisField: "lat",
+
+      inShort: "要点：このページはW3C Geolocation APIを通じて端末内蔵のGNSSハードウェアにアクセスし、リアルタイムの緯度・経度・標高を表示します。概算のIP位置情報とは異なり、座標は衛星信号の到達時間から端末内で計算され、当サイトのサーバーへ送信されることはありません。",
+
+      h2How: "リアルタイムGPS測位とデータソースの仕組み",
+      pHow1: "端末は地球上空約20,200 kmを周回するGPS、Galileo、GLONASSなどの衛星コンステレーションから送信される電波を受信して位置を特定します。ブラウザで高精度モードを有効にすると、OSがGNSSベースバンドプロセッサを起動して軌道上の時刻パルスを追跡します。これらの信号が数学的にどう処理されるかは、<a href='/guides/how-gps-location-works/'>GPS測位の仕組みガイド</a>をご覧ください。",
+      pHow2: "地域のネットワーク拠点を推定するPCのIP位置情報とは異なり、ハードウェアGPSは物理的な座標を直接測定します。<a href='/tools/gps-accuracy/'>GPS精度モニター</a>で現在の精度や衛星配置を確認したり、<a href='/comparisons/gps-vs-ip-location/'>GPS vs IP位置情報ガイド</a>で衛星測位とネットワーク測位の違いを比較したりできます。複数グリッド形式の確認は<a href='/coordinates/'>座標一覧ページ</a>をご覧ください。",
+
+      h2What: "測位精度の指標と環境による誤差",
+      bullets: [
+        "開けた屋外（3〜5 m） — 8基以上の可視衛星による信頼性の高い2周波測位",
+        "都会のビルの谷間（10〜30 m） — 高層ビルのガラスやコンクリート壁での反射（マルチパス遅延）",
+        "屋内での減衰（フォールバック） — 衛星信号の遮断によりWi-FiのBSSIDマッピングへ切り替え",
+        "楕円体高 — 数学的なWGS 84楕円体を基準に算出された高さ"
+      ],
+
+      h2WhenToUse: "他の位置情報ページとの使い分け",
+      whenToUse: [
+        {
+          title: "現在のGPS座標（/gps/）を使う場合",
+          desc: "ナビゲーション、現地調査、ジオキャッシングなどでハードウェア由来の生の緯度・経度と精度半径が必要なときに最適です。"
+        },
+        {
+          title: "座標フォーマット一覧（/coordinates/）を使う場合",
+          desc: "GISソフトなどのために現在地を度分秒（DMS）やUTMグリッド座標へ変換したいときに最適です。"
+        },
+        {
+          title: "IP位置情報（/ip/）を使う場合",
+          desc: "VPN経路やISPのサーバー拠点を確認したいとき、または衛星センサーを無効にした環境で位置情報挙動を検証するときに最適です。"
+        }
+      ],
+
+      nextStepsTitle: "次のステップ：座標を活用するツールと解説",
+      nextSteps: [
+        {
+          title: "リアルタイム精度とHDOPを確認",
+          desc: "GPS精度チェッカーで水平信頼半径とセンサーのテレメトリを監視します。",
+          href: "/tools/gps-accuracy/"
+        },
+        {
+          title: "座標をDMSやUTMに変換",
+          desc: "座標変換ツールで生の十進角（DD）を測量用表記に変換します。",
+          href: "/tools/coordinate-converter/"
+        },
+        {
+          title: "座標フォーマットを確認",
+          desc: "座標フォーマット一覧ページで詳細な変換結果を確認できます。",
+          href: "/coordinates/"
+        }
+      ],
+
+      h3Related: "関連するGPS・テレメトリツール",
+      faq: [
+        { question: "このページと /coordinates/ の違いは何ですか？", answer: "このページはGNSS衛星ハードウェアの生のテレメトリと精度半径に特化しています。/coordinates/ ページでは、地図アプリ向けの十進角（DD）、DMS、UTMなどの複数形式を一覧で確認できます。" },
+        { question: "ノートPCとスマートフォンで違う場所が表示されるのはなぜですか？", answer: "ほとんどのノートPCにはGNSSハードウェアが搭載されておらず、Wi-FiルーターのBSSIDやISPのIP位置情報に頼るため5〜50 kmの誤差が生じます。スマートフォンは専用のGPSアンテナを備え、屋外では3〜5 mの精度を実現します。" },
+        { question: "このページを使うと座標が送信・保存されますか？", answer: "いいえ。座標はすべてお使いのブラウザ内で処理されます。住所を検索する場合のみOpenStreetMapのNominatimサービスに座標が送信されますが、MyLocationLabが位置データを記録・保存することはありません。" }
+      ]
+    },
+    ru: {
+      title: "Мои GPS-координаты — Широта и Долгота со Спутников | MyLocationLab",
+      description: "Коротко: получайте текущие координаты GPS напрямую от спутников GNSS вашего устройства с радиусом горизонтальной точности, высотой и диагностикой.",
+      h1Prefix: "Мои",
+      h1Accent: "GPS-координаты",
+      subtitle: "Узнайте свои точные GPS-координаты по спутниковым сигналам. Просматривайте широту, долготу, радиус точности и высоту в реальном времени.",
+      emphasisField: "lat",
+
+      inShort: "Коротко: эта страница обращается к встроенному GNSS-модулю вашего устройства через W3C Geolocation API для отображения широты, долготы и высоты в реальном времени. В отличие от приблизительной IP-геолокации, координаты вычисляются локально по времени прохождения спутникового сигнала и никогда не передаются на наши серверы.",
+
+      h2How: "Как Работает Определение GPS и Источники Данных",
+      pHow1: "Ваше устройство определяет положение, принимая радиосигналы от спутниковых группировок на высоте 20 200 км над Землей, включая GPS, Galileo и GLONASS. Когда браузер запрашивает высокую точность, операционная система задействует процессор GNSS для отслеживания импульсов времени. Подробнее о математической обработке сигналов читайте в руководстве <a href='/guides/how-gps-location-works/'>«Как работает GPS-навигация»</a>.",
+      pHow2: "В отличие от IP-геолокации на ПК, оценивающей региональные узлы провайдера, аппаратный GPS напрямую измеряет ваши физические координаты. Вы можете проверить текущий порог точности и спутниковую геометрию в <a href='/tools/gps-accuracy/'>мониторе точности GPS</a> или сравнить спутниковую навигацию с сетевой в руководстве <a href='/comparisons/gps-vs-ip-location/'>«GPS против IP-геолокации»</a>. Для просмотра всех форматов сетки перейдите на страницу <a href='/coordinates/'>«Мои координаты»</a>.",
+
+      h2What: "Показатели Точности и Влияние Окружающей Среды",
+      bullets: [
+        "Открытое небо (3–5 метров) — Высоконадежный двухчастотный захват при 8+ видимых спутниках",
+        "Городская застройка (10–30 метров) — Отражение сигналов от стеклянных и бетонных фасадов (многолучевая задержка)",
+        "В помещениях (резервный режим) — Полное ослабление спутникового сигнала с переходом на Wi-Fi BSSID",
+        "Эллипсоидальная высота — Высота, рассчитанная относительно математического эллипсоида WGS 84"
+      ],
+
+      h2WhenToUse: "Когда Использовать Эту Страницу вместо Других Страниц Геолокации",
+      whenToUse: [
+        {
+          title: "Используйте Мои GPS-координаты (/gps/)",
+          desc: "Лучше всего подходит, когда нужны сырые аппаратные значения широты, долготы и радиуса точности для навигации, полевых работ или геокэшинга."
+        },
+        {
+          title: "Используйте Форматы Координат (/coordinates/)",
+          desc: "Лучше всего подходит, когда требуется перевести координаты в градусы, минуты и секунды (DMS) или сетку UTM для ГИС-программ."
+        },
+        {
+          title: "Используйте Местоположение по IP (/ip/)",
+          desc: "Лучше всего подходит для диагностики маршрутизации VPN, узлов провайдера или проверки геолокации при отключенных спутниковых датчиках."
+        }
+      ],
+
+      nextStepsTitle: "Следующие Шаги: Инструменты и Руководства для Координат",
+      nextSteps: [
+        {
+          title: "Проверьте Точность и HDOP в Реальном Времени",
+          desc: "Отслеживайте радиус горизонтальной погрешности и телеметрию датчика в мониторе точности GPS.",
+          href: "/tools/gps-accuracy/"
+        },
+        {
+          title: "Конвертируйте Координаты в DMS или UTM",
+          desc: "Преобразуйте десятичные градусы в геодезические форматы с помощью конвертера координат.",
+          href: "/tools/coordinate-converter/"
+        },
+        {
+          title: "Изучите Форматы Координат",
+          desc: "Перейдите к полному списку представлений на странице «Мои координаты».",
+          href: "/coordinates/"
+        }
+      ],
+
+      h3Related: "Связанные Инструменты GPS и Телеметрии",
+      faq: [
+        { question: "В чем разница между этой страницей и /coordinates/?", answer: "Эта страница сосредоточена на сырой телеметрии спутникового приемника GNSS и радиусе точности. Страница /coordinates/ отображает различные форматы, включая десятичные градусы (DD), DMS и UTM для картографических приложений." },
+        { question: "Почему ноутбук показывает другое местоположение, чем смартфон?", answer: "У большинства ноутбуков нет встроенного модуля GNSS, поэтому они полагаются на Wi-Fi BSSID или IP-адрес провайдера с погрешностью 5–50 км. Смартфоны оснащены отдельными GPS-антеннами с точностью 3–5 метров на открытом воздухе." },
+        { question: "Передаются ли или сохраняются мои координаты при использовании этой страницы?", answer: "Нет. Координаты обрабатываются исключительно в вашем браузере. При запросе уличного адреса координаты отправляются в сервис Nominatim от OpenStreetMap, однако MyLocationLab никогда не записывает и не хранит ваши пространственные данные." }
+      ]
     }
   },
   'latitude-longitude': {
@@ -931,6 +1357,60 @@ const dict: Record<AttributeType, Record<string, AttributeConfig>> = {
         "Akurasi Sub-meter — Chip GNSS modern menghitung hingga 6 tempat desimal (~0,1 m presisi)"
       ],
       h3Related: "Halaman Koordinat Terkait"
+    },
+    it: {
+      title: "La Mia Latitudine e Longitudine — Coordinate Esatte | MyLocationLab",
+      description: "Trova subito la tua latitudine e longitudine attuale tramite GPS. Coordinate ad alta precisione in Gradi Decimali (DD) e DMS.",
+      h1Prefix: "La Mia Latitudine",
+      h1Accent: "e Longitudine",
+      subtitle: "Scopri le tue coordinate esatte di latitudine e longitudine. Posizionamento GPS ad alta precisione con visualizzazione immediata su mappa.",
+      emphasisField: "lat",
+      h2How: "Comprendere Latitudine e Longitudine",
+      pHow1: "I paralleli di latitudine circondano il globo orizzontalmente in parallelo all'Equatore, mentre i meridiani di longitudine convergono ai poli da Greenwich fino all'antimeridiano. Per scoprire come i sistemi GPS orbitali misurano questi valori angolari sull'<a href='/glossary/#wgs-84'>ellissoide WGS 84</a>, leggi la nostra guida completa su <a href='/guides/latitude-and-longitude-explained/'>latitudine e longitudine spiegate</a>.",
+      pHow2: "Sebbene le mappe web e le API di navigazione mobile utilizzino di default i numeri decimali, la navigazione nautica e i topografi impiegano spesso gradi, minuti e secondi. Consulta il nostro confronto <a href='/comparisons/decimal-degrees-vs-dms/'>Gradi Decimali vs DMS</a> per capire le differenze tra i formati, visualizza tutte le griglie nella pagina <a href='/coordinates/'>delle mie coordinate</a> oppure cerca un luogo qualsiasi con il nostro <a href='/tools/latitude-longitude/'>strumento latitudine e longitudine</a>.",
+      h2What: "Principali Metriche di Precisione",
+      bullets: [
+        "Gradi Decimali (DD) — Formato di calcolo semplice usato da Google Maps e dalle app web",
+        "Gradi Minuti Secondi (DMS) — Notazione standard per la navigazione nautica e aerea",
+        "Precisione Sub-metrica — I chip GNSS moderni arrivano fino a 6 cifre decimali (~0,1 m di precisione)"
+      ],
+      h3Related: "Pagine sulle Coordinate Correlate"
+    },
+    ja: {
+      title: "現在の緯度・経度 — 正確な座標を調べる | MyLocationLab",
+      description: "GPSで現在の緯度と経度を即座に取得。十進角（DD）とDMS形式の高精度座標を地図とともに確認できます。",
+      h1Prefix: "現在の",
+      h1Accent: "緯度・経度",
+      subtitle: "正確な緯度と経度の座標を確認しましょう。高精度GPS測位と地図上での即時表示に対応しています。",
+      emphasisField: "lat",
+      h2How: "緯度と経度の基礎知識",
+      pHow1: "緯線は赤道に平行して地球を横方向に取り囲み、経線はグリニッジから日付変更線付近の反対側の子午線にかけて両極を結びます。GPS衛星システムがこれらの角度値を<a href='/glossary/#wgs-84'>WGS 84 楕円体</a>上でどのように測定しているかは、<a href='/guides/latitude-and-longitude-explained/'>緯度・経度の解説ガイド</a>で詳しく解説しています。",
+      pHow2: "Web地図やモバイルナビAPIでは十進角（DD）が標準ですが、航海や測量では度分秒（DMS）が広く使われます。表記の違いは<a href='/comparisons/decimal-degrees-vs-dms/'>十進角（DD）vs DMS の比較</a>で確認でき、複数グリッド形式は<a href='/coordinates/'>座標一覧ページ</a>で、任意の場所の座標検索は<a href='/tools/latitude-longitude/'>緯度・経度ツール</a>でご利用いただけます。",
+      h2What: "主な精度の指標",
+      bullets: [
+        "十進角 (DD) — Google MapsやWebアプリで使われる扱いやすい計算形式",
+        "度分秒 (DMS) — 航海や航空分野で標準的な表記法",
+        "サブメートル精度 — 最新のGNSSチップは小数点以下6桁（約0.1 m精度）まで算出可能"
+      ],
+      h3Related: "関連する座標ページ"
+    },
+    ru: {
+      title: "Мои Широта и Долгота — Точные Координаты | MyLocationLab",
+      description: "Мгновенно узнайте свою текущую широту и долготу с помощью GPS. Высокоточные координаты в десятичных градусах (DD) и DMS.",
+      h1Prefix: "Мои Широта",
+      h1Accent: "и Долгота",
+      subtitle: "Определите свои точные координаты широты и долготы. Высокоточное GPS-позиционирование с мгновенным отображением на карте.",
+      emphasisField: "lat",
+      h2How: "Понимание Широты и Долготы",
+      pHow1: "Линии широты опоясывают Землю горизонтально параллельно экватору, а линии долготы сходятся на полюсах от Гринвича до антимеридиана. О том, как спутниковые системы GPS измеряют эти угловые величины на <a href='/glossary/#wgs-84'>эллипсоиде WGS 84</a>, читайте в подробном руководстве <a href='/guides/latitude-and-longitude-explained/'>«Широта и долгота: понятное объяснение»</a>.",
+      pHow2: "Хотя веб-карты и мобильные API навигации по умолчанию используют десятичные числа, в морской навигации и геодезии часто применяют градусы, минуты и секунды. Изучите сравнение <a href='/comparisons/decimal-degrees-vs-dms/'>«Десятичные градусы против DMS»</a>, посмотрите все представления сетки на странице <a href='/coordinates/'>«Мои координаты»</a> или найдите координаты любого места в <a href='/tools/latitude-longitude/'>инструменте широты и долготы</a>.",
+      h2What: "Ключевые Показатели Точности",
+      bullets: [
+        "Десятичные Градусы (DD) — Удобный формат для расчетов, используемый Google Maps и веб-приложениями",
+        "Градусы Минуты Секунды (DMS) — Стандартная запись для морской и авиационной навигации",
+        "Субметровая Точность — Современные чипы GNSS обеспечивают до 6 знаков после запятой (~0,1 м)"
+      ],
+      h3Related: "Связанные Страницы Координат"
     }
   },
   state: {
@@ -1066,6 +1546,63 @@ const dict: Record<AttributeType, Record<string, AttributeConfig>> = {
         "Tata Kelola Regional — Akses portal layanan publik khusus provinsi"
       ],
       h3Related: "Alat Lokasi Terkait"
+    },
+    it: {
+      title: "In Che Regione o Provincia Mi Trovo? — Trova il Mio Territorio | MyLocationLab",
+      description: "Scopri in quale stato, provincia o regione ti trovi attualmente tramite GPS. Rilevamento in tempo reale del territorio amministrativo.",
+      h1Prefix: "In Che Regione",
+      h1Accent: "Mi Trovo?",
+      subtitle: "Rileva istantaneamente il tuo stato, provincia, dipartimento o regione amministrativa attuale tramite posizionamento GPS.",
+      emphasisField: "state",
+      h2How: "Come Vengono Identificati i Confini Amministrativi",
+      pHow1: "Lo stato, la provincia o la regione amministrativa di primo livello vengono identificati incrociando le coordinate del dispositivo con i poligoni GIS ufficiali. Quando sei connesso tramite rete mobile o banda larga, i gateway di instradamento possono talvolta risultare registrati in un territorio adiacente; scopri come funziona nella nostra <a href='/guides/ip-geolocation-accuracy/'>guida all'accuratezza della geolocalizzazione IP</a> oppure controlla il fix grezzo nella pagina <a href='/coordinates/'>delle mie coordinate</a>.",
+      pHow2: "I confini regionali regolano tutto, dalle imposte locali al coordinamento dei servizi di emergenza. Per individuare il comune all'interno della tua regione attuale, visita lo <a href='/city/'>strumento di rilevamento città</a> oppure verifica il confine nazionale nella pagina <a href='/country/'>paese attuale</a>.",
+      h2What: "Perché la Geolocalizzazione Regionale È Importante",
+      bullets: [
+        "Tasse e Commercio — Identifica le giurisdizioni fiscali e le norme commerciali locali",
+        "Leggi e Regolamenti — Comprendi le norme stradali, le licenze e le disposizioni regionali",
+        "Servizi di Emergenza — Instrada le comunicazioni verso centrali operative e soccorsi regionali",
+        "Amministrazione Locale — Accedi ai portali di servizi pubblici specifici della tua regione"
+      ],
+      h3Related: "Strumenti di Localizzazione Correlati"
+    },
+    ja: {
+      title: "ここはどの都道府県・地域？ — 現在の行政地域を特定 | MyLocationLab",
+      description: "GPSで現在いる都道府県、州、または行政地域を即座に特定。リアルタイムで行政境界を判定します。",
+      h1Prefix: "ここはどの",
+      h1Accent: "都道府県・地域？",
+      subtitle: "GPS測位を使って、現在滞在している都道府県、州、または行政地域を瞬時に判定します。",
+      emphasisField: "state",
+      h2How: "行政境界を特定する仕組み",
+      pHow1: "都道府県や州などの第一級行政区分は、端末の座標を公式のGIS行政ポリゴンと照合して特定されます。モバイル回線やブロードバンド経由では、中継ゲートウェイが隣接地域として登録されている場合があります。ネットワーク測位の仕組みは<a href='/guides/ip-geolocation-accuracy/'>IP位置情報の精度ガイド</a>で確認できるほか、生の座標は<a href='/coordinates/'>座標一覧ページ</a>でご確認いただけます。",
+      pHow2: "地域境界は税制から緊急通報の管轄までさまざまな制度を定めています。現在の地域に含まれる市区町村を確認するには<a href='/city/'>市区町村チェックツール</a>を、国境の確認には<a href='/country/'>国判定ページ</a>をご利用ください。",
+      h2What: "地域レベルの測位が重要な理由",
+      bullets: [
+        "税務・商取引 — 適用される地方税や商取引ルールの管轄を把握",
+        "法令・規制 — 地域ごとの交通規則や許認可制度を確認",
+        "緊急サービス — 広域指令センターや警察・救急への適切な連携",
+        "自治体行政 — その地域専用の公的サービス窓口にアクセス"
+      ],
+      h3Related: "関連する位置情報ツール"
+    },
+    ru: {
+      title: "В Каком Я Регионе или Области? — Определить Текущий Регион | MyLocationLab",
+      description: "Узнайте, в каком регионе, области, штате или провинции вы сейчас находитесь, с помощью GPS. Определение административной территории в реальном времени.",
+      h1Prefix: "В Каком Я",
+      h1Accent: "Регионе?",
+      subtitle: "Мгновенно определите ваш текущий регион, область, штат, провинцию или административный округ с помощью GPS.",
+      emphasisField: "state",
+      h2How: "Как Определяются Административные Границы",
+      pHow1: "Ваш штат, область, провинция или регион первого уровня определяется путем сопоставления координат устройства с официальными полигонами ГИС. При подключении через мобильную сеть или широкополосный интернет шлюзы маршрутизации иногда могут относиться к соседней территории; узнайте подробнее в <a href='/guides/ip-geolocation-accuracy/'>руководстве по точности IP-геолокации</a> или проверьте исходные координаты на странице <a href='/coordinates/'>«Мои координаты»</a>.",
+      pHow2: "Региональные границы определяют множество факторов — от местных налогов до маршрутизации экстренных служб. Чтобы узнать населенный пункт внутри текущего региона, откройте <a href='/city/'>определитель города</a> или проверьте государственную границу на странице <a href='/country/'>«В какой я стране»</a>.",
+      h2What: "Почему Важна Региональная Геолокация",
+      bullets: [
+        "Налоги и Торговля — Определение налоговых юрисдикций и правил торговли",
+        "Право и Регулирование — Учет региональных ПДД, лицензирования и местных норм",
+        "Экстренные Службы — Направление вызовов в региональные диспетчерские и дорожные службы",
+        "Региональное Управление — Доступ к порталам государственных услуг нужного субъекта"
+      ],
+      h3Related: "Связанные Инструменты Геолокации"
     }
   }
 };
@@ -1117,6 +1654,24 @@ const faqBank: Record<AttributeType, Record<string, { question: string; answer: 
       { question: "Mengapa kota yang ditampilkan berbeda dari perkiraan saya?", answer: "Batas administratif tidak selalu cocok dengan zona pos atau kawasan metropolitan. Anda bisa tinggal di satu munisipalitas tetapi dilayani kantor pos atau media kota tetangga. Hasilnya mengikuti batas munisipalitas resmi." },
       { question: "Bisakah saya berada di dua kota sekaligus?", answer: "Tidak — satu titik hanya bisa berada di dalam satu batas munisipalitas pada satu waktu. Namun di pinggiran kota, alamat dan zona pos kota tetangga mungkin berlaku, sehingga hasilnya bisa berbeda dari alamat pos Anda." },
       { question: "Apakah ini berfungsi di dalam ruangan?", answer: "Ya, tetapi akurasinya menurun. Tanpa pandangan langit yang jelas, ponsel mengandalkan positioning Wi-Fi dan seluler, yang bisa meleset beberapa ratus meter — cukup berpengaruh di dekat batas kota." }
+    ],
+    it: [
+      { question: "Come fa il mio telefono a sapere in che città mi trovo?", answer: "Il telefono combina segnali satellitari GPS, reti Wi-Fi vicine e celle telefoniche per calcolare le coordinate. Questa pagina confronta poi tali coordinate con i confini comunali per restituire il comune in cui ti trovi." },
+      { question: "Perché mostra una città diversa da quella che mi aspettavo?", answer: "I confini amministrativi non sempre coincidono con le zone postali o le aree metropolitane. Potresti risiedere in un comune ma fare riferimento all'ufficio postale di una città vicina. Il risultato rispecchia i confini comunali ufficiali." },
+      { question: "Posso trovarmi in due città contemporaneamente?", answer: "No: un punto può trovarsi solo dentro un unico confine comunale alla volta. Nelle zone periferiche, tuttavia, possono valere gli indirizzi e il CAP della città confinante, motivo per cui il risultato può differire dall'indirizzo postale." },
+      { question: "Funziona anche al chiuso?", answer: "Sì, ma con precisione ridotta. Senza una vista libera del cielo, il telefono si affida a Wi-Fi e celle mobili, che possono avere uno scarto di diverse centinaia di metri — sufficiente a contare vicino a un confine comunale." }
+    ],
+    ja: [
+      { question: "スマホはどうやって現在の市区町村を判定しているのですか？", answer: "スマートフォンはGPS衛星信号、周辺のWi-Fiネットワーク、携帯電話基地局を組み合わせて座標を計算します。このページはその座標を自治体境界データと照合し、現在位置の市区町村を返します。" },
+      { question: "予想とは違う市区町村が表示されるのはなぜですか？", answer: "行政境界は郵便番号の区域や都市圏のイメージと必ずしも一致しません。ある自治体に住んでいても、近隣の郵便局や生活圏に属していることがあります。表示結果は公式の行政境界に基づいています。" },
+      { question: "同時に2つの市区町村にいることはありますか？", answer: "いいえ。1つの地点が同時に属せる自治体境界は1つだけです。ただし境界付近では隣接市の住所や郵便区域が使われることがあり、郵便住所と異なる結果になる場合があります。" },
+      { question: "屋内でも使えますか？", answer: "はい、使えますが精度は下がります。空が見えない場所ではWi-Fiや基地局で測位するため数百メートルの誤差が出ることがあり、市境付近では影響する場合があります。" }
+    ],
+    ru: [
+      { question: "Как телефон узнает, в каком я городе?", answer: "Смартфон объединяет сигналы спутников GPS, ближайших сетей Wi-Fi и вышек сотовой связи для расчета координат. Затем эта страница сопоставляет координаты с границами городов и определяет ваш муниципалитет." },
+      { question: "Почему показывается не тот город, который я ожидал?", answer: "Административные границы не всегда совпадают с почтовыми зонами или агломерациями. Вы можете находиться в одном муниципалитете, но обслуживаться почтой соседнего города. Результат отражает официальные границы." },
+      { question: "Могу ли я находиться в двух городах одновременно?", answer: "Нет: точка может лежать только внутри одной муниципальной границы. Однако на окраинах иногда действуют адреса и индексы соседнего города, поэтому результат может отличаться от почтового адреса." },
+      { question: "Работает ли определение в помещении?", answer: "Да, но с меньшей точностью. Без открытого неба телефон использует Wi-Fi и сотовую связь с возможным отклонением в несколько сотен метров, что заметно рядом с границей города." }
     ]
   },
   state: {
@@ -1161,6 +1716,24 @@ const faqBank: Record<AttributeType, Record<string, { question: string; answer: 
       { question: "Mengapa provinsi saya salah di dekat perbatasan?", answer: "Garis batas didigitalkan dalam basis data GIS dengan presisi terbatas. Dalam beberapa ratus meter dari perbatasan, radius akurasi perangkat Anda bisa melintasi garis dan mengembalikan provinsi tetangga." },
       { question: "Bisakah saya memeriksa kapan saya melewati batas provinsi?", answer: "Bisa. Biarkan halaman ini terbuka selama perjalanan dan tekan tombol segarkan — setiap pembacaan baru menghitung ulang posisi Anda dan memperbarui provinsi begitu Anda melewatinya." },
       { question: "Apakah deteksi provinsi tersedia di seluruh dunia?", answer: "Hampir. Negara mana pun dengan batas administratif tingkat pertama yang terdigitalkan berfungsi — mencakup mayoritas besar. Negara yang sangat kecil mungkin tidak memiliki tingkat ini sama sekali." }
+    ],
+    it: [
+      { question: "Cosa si intende qui per 'regione' o 'stato'?", answer: "La suddivisione amministrativa di primo livello del tuo paese: regioni in Italia e Francia, stati in USA, Australia e Germania (Länder), province in Canada, Spagna e Argentina, cantoni in Svizzera." },
+      { question: "Perché vicino al confine risulta la regione sbagliata?", answer: "I confini regionali sono digitalizzati nei database GIS con precisione finita. A poche centinaia di metri dal confine, il raggio di precisione del dispositivo può attraversare la linea e restituire la regione vicina." },
+      { question: "Posso controllare quando attraverso un confine regionale?", answer: "Sì. Tieni aperta questa pagina durante il viaggio e premi il pulsante di aggiornamento: ogni nuova rilevazione ricalcola la posizione e aggiorna la regione non appena superi il confine." },
+      { question: "Il rilevamento regionale è disponibile in tutto il mondo?", answer: "Quasi ovunque. Funziona in qualsiasi paese dotato di confini amministrativi di primo livello digitalizzati, cioè la stragrande maggioranza. Le nazioni molto piccole possono non avere questo livello." }
+    ],
+    ja: [
+      { question: "ここでいう「都道府県・地域（州）」とは何ですか？", answer: "各国の第一級行政区分を指します。日本では都道府県、アメリカ・オーストラリア・ドイツ（Länder）では州、カナダ・スペイン・アルゼンチンでは州/県、スイスではカントン、フランスでは地域圏が該当します。" },
+      { question: "境界付近で別の地域が表示されるのはなぜですか？", answer: "行政境界はGISデータベース上で有限の精度でデジタル化されています。境界から数百メートル以内では、端末の測位誤差半径が境界線をまたぎ、隣接地域が返されることがあります。" },
+      { question: "県境や州境を越えたタイミングを確認できますか？", answer: "はい。移動中もこのページを開いたまま更新ボタンを押してください。再測位ごとに位置が計算し直され、境界を越えた瞬間に地域表示が切り替わります。" },
+      { question: "この機能は世界中で利用できますか？", answer: "ほぼ世界中で利用できます。第一級行政区分の境界がデジタル化されている大半の国に対応しています。非常に小さな国ではこの階層自体が存在しない場合があります。" }
+    ],
+    ru: [
+      { question: "Что здесь считается «регионом» или «областью»?", answer: "Административная единица первого уровня вашей страны: области, края и республики в России, штаты в США, Австралии и Германии (Länder), провинции в Канаде, Испании и Аргентине, кантоны в Швейцарии и регионы во Франции." },
+      { question: "Почему рядом с границей отображается соседний регион?", answer: "Границы регионов оцифрованы в базах ГИС с конечной точностью. В нескольких сотнях метров от границы радиус погрешности устройства может перекрывать линию и возвращать соседний регион." },
+      { question: "Можно ли проверить момент пересечения границы региона?", answer: "Да. Держите страницу открытой в дороге и нажимайте кнопку обновления — каждое новое определение пересчитывает позицию и обновляет регион сразу после пересечения границы." },
+      { question: "Работает ли определение регионов по всему миру?", answer: "Почти везде. Поддерживаются все страны с оцифрованными административными границами первого уровня — то есть подавляющее большинство. В очень маленьких странах такого уровня может не быть." }
     ]
   },
   country: {
@@ -1205,6 +1778,24 @@ const faqBank: Record<AttributeType, Record<string, { question: string; answer: 
       { question: "Apakah ini berfungsi tanpa izin GPS?", answer: "Jika Anda menolak akses lokasi, halaman beralih ke geolokasi berbasis IP, yang biasanya tetap mengidentifikasi negara Anda dengan benar — hanya saja bukan alamat jalan Anda." },
       { question: "Mengapa saya membutuhkan kode negara ISO?", answer: "Kode ISO 3166 (seperti ID, US, DE) dipakai dalam formulir, pengiriman, perbankan, dan aplikasi. Halaman ini menampilkan kode langsung Anda beserta nama negaranya." },
       { question: "Apakah ini mendeteksi negara tempat saya roaming?", answer: "Ya — negara diambil dari posisi perangkat Anda, bukan dari kartu SIM atau nomor telepon, sehingga mencerminkan lokasi fisik Anda." }
+    ],
+    it: [
+      { question: "Quanto è preciso il rilevamento del paese?", answer: "Praticamente al 100% quando il GPS è disponibile. I confini nazionali sono molto ampi, quindi anche una rilevazione approssimativa (±1 km) ricade quasi sempre nel paese corretto, salvo territori contesi ed enclave." },
+      { question: "Funziona senza permesso GPS?", answer: "Se neghi l'accesso alla posizione, la pagina passa alla geolocalizzazione basata su IP, che di solito identifica comunque correttamente il paese — anche se non l'indirizzo stradale." },
+      { question: "A cosa serve il codice paese ISO?", answer: "I codici ISO 3166 (come IT, US, DE) vengono usati in moduli, spedizioni, banche e app. Questa pagina mostra il tuo codice live insieme al nome del paese." },
+      { question: "Rileva il paese in cui mi trovo in roaming?", answer: "Sì: il paese deriva dalla posizione del dispositivo, non dalla SIM o dal numero di telefono, quindi riflette dove ti trovi fisicamente." }
+    ],
+    ja: [
+      { question: "国判定の精度はどれくらいですか？", answer: "GPSが利用可能な場合、ほぼ100%正確です。国境は広大なため、おおまかな測位（±1 km）でもほぼ正しい国に収まります。主な例外は係争地や飛び地です。" },
+      { question: "GPSの許可がなくても動作しますか？", answer: "位置情報へのアクセスを拒否した場合、IPベースの測位にフォールバックします。住所までは分かりませんが、通常は国名であれば正しく判定できます。" },
+      { question: "ISO国コードは何に使うのですか？", answer: "ISO 3166コード（JP、US、DEなど）は入力フォーム、配送手続き、銀行、各種アプリなどで使用されます。このページでは国名とあわせてリアルタイムに表示します。" },
+      { question: "海外ローミング中でも滞在国を判定できますか？", answer: "はい。国はSIMカードや電話番号ではなく端末の物理位置から判定されるため、実際にいる国が表示されます。" }
+    ],
+    ru: [
+      { question: "Насколько точно определяется страна?", answer: "Практически на 100% при доступном GPS. Государственные границы велики, поэтому даже грубая фиксация (±1 км) почти всегда попадает в нужную страну. Исключения составляют спорные территории и анклавы." },
+      { question: "Работает ли страница без разрешения на GPS?", answer: "Если отклонить доступ к геолокации, страница переключится на определение по IP, которое обычно все равно верно определяет страну, но не улицу и дом." },
+      { question: "Зачем нужен код страны ISO?", answer: "Коды ISO 3166 (например, RU, US, DE) применяются в формах, доставке, банках и приложениях. На странице код отображается вместе с названием страны." },
+      { question: "Определит ли сервис страну в роуминге?", answer: "Да — страна берется из фактического положения устройства, а не из данных SIM-карты или номера телефона." }
     ]
   },
   coordinates: {
@@ -1242,6 +1833,21 @@ const faqBank: Record<AttributeType, Record<string, { question: string; answer: 
       { question: "Format apa yang sebaiknya saya pakai untuk membagikan koordinat?", answer: "Derajat desimal (mis. 40.7128, -74.0060) paling universal — berfungsi di Google Maps, Apple Maps, dan sebagian besar aplikasi. Gunakan DMS hanya jika dokumen atau instrumen secara khusus memintanya." },
       { question: "Berapa tempat desimal yang saya butuhkan?", answer: "Empat desimal (~11 m) cukup untuk menggambarkan sebuah bangunan; enam desimal (~0,1 m) melampaui apa yang benar-benar bisa diukur GPS konsumen. Digit tambahan menambah presisi di atas kertas, bukan di kenyataan." },
       { question: "Mengapa koordinat saya sedikit berubah saat saya diam?", answer: "Sinyal satelit, kondisi atmosfer, dan pantulan multipath menyebabkan fluktuasi kecil beberapa meter. Itu normal — lingkaran akurasi menunjukkan rentang kemungkinan posisi sebenarnya Anda." }
+    ],
+    it: [
+      { question: "Quale formato dovrei usare per condividere le mie coordinate?", answer: "I gradi decimali (es. 40.7128, -74.0060) sono i più universali: funzionano su Google Maps, Apple Maps e nella maggior parte delle app. Usa DMS solo quando un documento o uno strumento lo richiede esplicitamente." },
+      { question: "Quante cifre decimali mi servono?", answer: "Quattro cifre decimali (~11 m) bastano per indicare un edificio; sei (~0,1 m) superano ciò che un GPS consumer può misurare davvero. Cifre extra aggiungono precisione solo su carta, non nella realtà." },
+      { question: "Perché le coordinate cambiano leggermente mentre sono fermo?", answer: "I segnali satellitari, le condizioni atmosferiche e le riflessioni multipath provocano piccole oscillazioni di pochi metri. È normale: il cerchio di precisione mostra l'area in cui ricade probabilmente la tua posizione reale." }
+    ],
+    ja: [
+      { question: "座標を共有するときはどの形式を使えばよいですか？", answer: "十進角（例：40.7128, -74.0060）が最も汎用的で、Google MapsやApple Maps、大半のアプリでそのまま使えます。DMS形式は書類や機器で特に指定された場合のみ使用してください。" },
+      { question: "小数点以下は何桁必要ですか？", answer: "小数点以下4桁（約11 m）あれば建物を特定するのに十分です。6桁（約0.1 m）は民生用GPSの実際の測位性能を上回るため、桁を増やしても現実の精度は上がりません。" },
+      { question: "じっと立っているのに座標がわずかに変動するのはなぜですか？", answer: "衛星信号、大気の状態、マルチパス反射によって数メートル程度の揺らぎが生じるためです。これは正常な現象で、精度円は実際の位置が含まれる可能性が高い範囲を示しています。" }
+    ],
+    ru: [
+      { question: "В каком формате лучше делиться координатами?", answer: "Десятичные градусы (например, 40.7128, -74.0060) наиболее универсальны — они поддерживаются в Google Maps, Apple Maps и большинстве приложений. Используйте DMS, только если этого прямо требует документ или прибор." },
+      { question: "Сколько знаков после запятой нужно?", answer: "Четырех знаков (~11 м) достаточно для указания здания; шесть знаков (~0,1 м) уже превосходят реальную точность бытового GPS. Лишние цифры добавляют точность только на бумаге." },
+      { question: "Почему координаты немного меняются, даже если я стою на месте?", answer: "Спутниковые сигналы, состояние атмосферы и многолучевые отражения вызывают небольшие колебания в несколько метров. Это нормально — круг точности показывает вероятную область вашего истинного положения." }
     ]
   },
   'latitude-longitude': {
@@ -1279,6 +1885,21 @@ const faqBank: Record<AttributeType, Record<string, { question: string; answer: 
       { question: "Angka mana lintang dan mana bujur?", answer: "Lintang mendahului dalam pasangan (mis. 51.5007, -0.1246 untuk Big Ben). Lintang berjalan dari -90° hingga +90° (selatan ke utara); bujur dari -180° hingga +180° (barat ke timur dari Greenwich)." },
       { question: "Apa arti huruf arah seperti N, S, E, W?", answer: "Huruf-huruf itu menggantikan tanda positif/negatif: N/S menunjukkan apakah Anda di utara atau selatan Khatulistiwa, E/W menunjukkan timur atau barat Meridian Utama. 40.7128° N sama dengan +40.7128. Di Indonesia arah ini ditulis U (Utara), S (Selatan), T (Timur), dan B (Barat)." },
       { question: "Seberapa presisi enam tempat desimal?", answer: "Sekitar 11 sentimeter — jauh lebih halus daripada GPS ponsel mana pun. Lima desimal (~1,1 m) sudah cukup menandai satu tempat parkir; lebih dari itu, digitnya hanyalah derau." }
+    ],
+    it: [
+      { question: "Quale numero è la latitudine e quale la longitudine?", answer: "La latitudine viene sempre per prima (es. 51.5007, -0.1246 per il Big Ben). La latitudine va da -90° a +90° (sud-nord), mentre la longitudine va da -180° a +180° (ovest-est rispetto a Greenwich)." },
+      { question: "Cosa significano le lettere N, S, E, W (o O)?", answer: "Sostituiscono il segno: N/S indica se sei a nord o a sud dell'Equatore, E/W (O in italiano) se sei a est o a ovest del Meridiano di Greenwich. 40.7128° N equivale a +40.7128." },
+      { question: "Quanto sono precise sei cifre decimali?", answer: "Circa 11 centimetri — molto più preciso di qualsiasi GPS per smartphone. Cinque cifre (~1,1 m) identificano già un posto auto; oltre quel limite sono solo rumore." }
+    ],
+    ja: [
+      { question: "どちらの数値が緯度で、どちらが経度ですか？", answer: "通常は緯度が先に記載されます（例：ビッグベンは 51.5007, -0.1246）。緯度は -90°〜+90°（南〜北）、経度は -180°〜+180°（グリニッジの西〜東）の範囲です。" },
+      { question: "N、S、E、W の文字は何を意味しますか？", answer: "プラス・マイナスの符号の代わりです。N/Sは赤道より北か南か、E/Wは本初子午線より東か西かを示します。たとえば 40.7128° N は +40.7128 と同じ意味です。" },
+      { question: "小数点以下6桁はどれくらいの精度ですか？", answer: "およそ11センチメートルで、スマートフォンのGPS精度を大きく上回ります。5桁（約1.1 m）で駐車スペース1台分を特定できるため、それ以上の桁は実質的にノイズです。" }
+    ],
+    ru: [
+      { question: "Какое число — широта, а какое — долгота?", answer: "В паре сначала идет широта (например, 51.5007, -0.1246 для Биг-Бена). Широта изменяется от -90° до +90° (с юга на север), долгота — от -180° до +180° (с запада на восток от Гринвича)." },
+      { question: "Что означают буквы N, S, E, W?", answer: "Они заменяют знак: N/S показывает положение севернее или южнее экватора, E/W — восточнее или западнее Гринвичского меридиана. Запись 40.7128° N эквивалентна +40.7128." },
+      { question: "Какую точность дают шесть знаков после запятой?", answer: "Около 11 сантиметров — гораздо точнее возможностей любого GPS в смартфоне. Пять знаков (~1,1 м) уже указывают на отдельное парковочное место; дальнейшие цифры являются шумом." }
     ]
   },
   address: {
@@ -1323,6 +1944,24 @@ const faqBank: Record<AttributeType, Record<string, { question: string; answer: 
       { question: "Mengapa jalan tetangga yang ditampilkan?", answer: "Reverse geocoding menempelkan koordinat Anda ke titik alamat terpetakan terdekat. Dengan akurasi GPS ±10–30 m, algoritme terkadang memilih sisi jalan seberang atau pintu berikutnya." },
       { question: "Apakah pencarian alamat saya privat?", answer: "Koordinat Anda dikirim langsung dari peramban Anda ke layanan geocoding publik OpenStreetMap untuk menyelesaikan alamat. MyLocationLab tidak menyimpan apa pun — tidak ada alamat, koordinat, atau log." },
       { question: "Bisakah saya mencari alamat tempat lain?", answer: "Bisa — gunakan alat Pencari Alamat untuk memasukkan koordinat apa pun dan mendapatkan alamat jalannya, atau tempelkan alamat ke Geocoder untuk mendapatkan koordinatnya." }
+    ],
+    it: [
+      { question: "Perché nel mio indirizzo manca il numero civico?", answer: "In alcune aree OpenStreetMap potrebbe non avere dati dettagliati sui singoli edifici, quindi restituisce il tratto di strada più vicino. È comune nelle zone rurali e nei nuovi insediamenti." },
+      { question: "Perché viene mostrata una via vicina?", answer: "La geocodifica inversa aggancia le tue coordinate al punto indirizzo mappato più vicino. Con una precisione GPS di ±10–30 m, l'algoritmo può talvolta selezionare il lato opposto della strada o il civico accanto." },
+      { question: "La ricerca del mio indirizzo è privata?", answer: "Le tue coordinate vengono inviate direttamente dal browser al servizio pubblico di geocodifica di OpenStreetMap per ricavare l'indirizzo. MyLocationLab non conserva nulla: nessun indirizzo, nessuna coordinata, nessun log." },
+      { question: "Posso trovare l'indirizzo di un altro luogo?", answer: "Sì: usa lo strumento Trova Indirizzo per inserire qualsiasi coordinata e ottenerne la via, oppure incolla un indirizzo nel Geocodificatore per ricavarne le coordinate." }
+    ],
+    ja: [
+      { question: "住所に番地や建物番号が表示されないことがあるのはなぜですか？", answer: "地域によってはOpenStreetMapに建物単位のデータが存在しない場合があり、その際は最も近い道路区間が返されます。郊外や新しい開発区域ではよくある現象です。" },
+      { question: "隣の通りが表示されるのはなぜですか？", answer: "逆ジオコーディングは座標を地図上の最寄りの住所ポイントに当てはめます。GPS精度が±10〜30 m程度あるため、道路の反対側や隣の建物が選ばれることがあります。" },
+      { question: "住所検索のプライバシーは守られますか？", answer: "座標は住所を特定する目的でのみ、お使いのブラウザからOpenStreetMapの公開ジオコーディングサービスへ直接送信されます。MyLocationLabは住所、座標、ログを一切保存しません。" },
+      { question: "別の場所の住所を調べることもできますか？", answer: "はい。住所検索ツールに任意の座標を入力すれば住所を取得できます。逆にジオコーダーへ住所を入力すると座標を調べることができます。" }
+    ],
+    ru: [
+      { question: "Почему в моем адресе отсутствует номер дома?", answer: "В некоторых районах в OpenStreetMap может не хватать данных на уровне отдельных зданий, поэтому возвращается ближайший участок улицы. Это часто встречается в сельской местности и новостройках." },
+      { question: "Почему отображается соседняя улица?", answer: "Обратное геокодирование привязывает ваши координаты к ближайшей отмеченной на карте точке адреса. При точности GPS ±10–30 м алгоритм иногда выбирает противоположную сторону улицы или соседний подъезд." },
+      { question: "Приватен ли запрос моего адреса?", answer: "Ваши координаты отправляются напрямую из браузера в публичный сервис геокодирования OpenStreetMap исключительно для получения адреса. MyLocationLab ничего не сохраняет — ни адрес, ни координаты, ни журналы." },
+      { question: "Можно ли узнать адрес другого места?", answer: "Да — воспользуйтесь инструментом «Поиск адреса», чтобы ввести любые координаты и получить уличный адрес, или вставьте адрес в геокодер, чтобы узнать координаты." }
     ]
   }
 };
@@ -1447,6 +2086,57 @@ const relatedLinkLabels: Record<string, Record<string, string>> = {
     distance: 'Kalkulator Jarak',
     elevation: 'Pencari Elevasi',
     qr: 'QR Code Lokasi'
+  },
+  it: {
+    gps: 'Le Mie Coordinate GPS',
+    address: 'Il Mio Indirizzo Attuale',
+    coordinates: 'Hub delle Mie Coordinate',
+    latLong: 'La Mia Latitudine e Longitudine',
+    city: 'In Che Città Mi Trovo?',
+    state: 'In Che Regione Mi Trovo?',
+    country: 'In Che Paese Mi Trovo?',
+    gpsFinder: 'Trova Coordinate GPS',
+    converter: 'Convertitore Coordinate (DD/DMS/UTM)',
+    addressFinder: 'Trova Indirizzo (qualsiasi coordinata)',
+    reverseGeo: 'Geocodificatore Inverso (Lat/Lng → Indirizzo)',
+    accuracy: 'Monitor Accuratezza GPS',
+    distance: 'Calcolatore Distanza',
+    elevation: 'Altitudine ed Elevazione',
+    qr: 'Generatore Codice QR Posizione'
+  },
+  ja: {
+    gps: '現在のGPS座標',
+    address: '現在の住所',
+    coordinates: '座標フォーマット一覧',
+    latLong: '現在の緯度・経度',
+    city: 'ここはどの市区町村？',
+    state: 'ここはどの都道府県・地域？',
+    country: 'ここはどの国？',
+    gpsFinder: 'GPS座標ファインダー',
+    converter: '座標変換ツール (DD/DMS/UTM)',
+    addressFinder: '住所検索（任意の座標）',
+    reverseGeo: '逆ジオコーダー（緯度・経度→住所）',
+    accuracy: 'GPS精度チェッカー',
+    distance: '距離計算ツール',
+    elevation: '標高・高度ファインダー',
+    qr: '位置情報QRコード生成'
+  },
+  ru: {
+    gps: 'Мои GPS-координаты',
+    address: 'Мой Текущий Адрес',
+    coordinates: 'Форматы Моих Координат',
+    latLong: 'Мои Широта и Долгота',
+    city: 'В Каком Я Городе?',
+    state: 'В Каком Я Регионе?',
+    country: 'В Какой Я Стране?',
+    gpsFinder: 'Поиск Координат GPS',
+    converter: 'Конвертер Координат (DD/DMS/UTM)',
+    addressFinder: 'Поиск Адреса (по любым координатам)',
+    reverseGeo: 'Обратный Геокодер (Широта/Долгота → Адрес)',
+    accuracy: 'Проверка Точности GPS',
+    distance: 'Калькулятор Расстояний',
+    elevation: 'Поиск Высоты и Альтитуды',
+    qr: 'Генератор QR-кода Местоположения'
   }
 };
 
@@ -1535,7 +2225,7 @@ const faqSchema = faq ? {
                 <td style="padding: 8px 12px; border: 1px solid var(--color-border);">Land surveying, autonomous farming</td>
               </tr>
               <tr>
-                <td style="padding: 8px 12px; border: 1px solid var(--color-border); font-weight: 700; color: #2563eb;">Smartphone Outdoor GPS</td>
+                <td style="padding: 8px 12px; border: 1px solid var(--color-border); font-weight: 700; color: var(--color-accent-primary);">Smartphone Outdoor GPS</td>
                 <td style="padding: 8px 12px; border: 1px solid var(--color-border);">± 3 – 5 m</td>
                 <td style="padding: 8px 12px; border: 1px solid var(--color-border);">L1/L5 Multi-GNSS satellites</td>
                 <td style="padding: 8px 12px; border: 1px solid var(--color-border);">Clear sky, outdoors, highways</td>
@@ -1710,6 +2400,9 @@ const faqSchema = faq ? {
            lang === 'pt' ? 'Explore ferramentas relacionadas de geolocalização e coordenadas:' :
            lang === 'hi' ? 'संबंधित भौगोलिक उपकरण और निर्देशांक विश्लेषक देखें:' :
            lang === 'id' ? 'Jelajahi alat geolokasi dan analisis koordinat terkait:' :
+           lang === 'it' ? 'Esplora gli strumenti di geolocalizzazione e le utilità per le coordinate correlati:' :
+           lang === 'ja' ? '関連する位置情報ツールや座標ユーティリティを見る:' :
+           lang === 'ru' ? 'Изучите связанные инструменты геолокации и работы с координатами:' :
            'Explore related geolocation tools and coordinate utilities:'}
         </p>
         <div class="contextual-next-grid">
@@ -1720,8 +2413,8 @@ const faqSchema = faq ? {
                 <div class="contextual-link-title">{l.label}</div>
                 <div class="contextual-link-sub">
                   {['gps', 'address', 'coordinates', 'latLong', 'city', 'state', 'country'].includes(l.key) 
-                    ? (lang === 'es' ? 'Lectura directa' : lang === 'fr' ? 'Mesure en direct' : lang === 'de' ? 'Live-Erkennung' : lang === 'pt' ? 'Leitura direta' : lang === 'hi' ? 'लाइव पहचान' : lang === 'id' ? 'Deteksi langsung' : 'Live Detection')
-                    : (lang === 'es' ? 'Herramienta de precisión' : lang === 'fr' ? 'Outil de précision' : lang === 'de' ? 'Präzisionswerkzeug' : lang === 'pt' ? 'Ferramenta de precisão' : lang === 'hi' ? 'सटीक उपकरण' : lang === 'id' ? 'Alat presisi' : 'Precision Utility')}
+                    ? (lang === 'es' ? 'Lectura directa' : lang === 'fr' ? 'Mesure en direct' : lang === 'de' ? 'Live-Erkennung' : lang === 'pt' ? 'Leitura direta' : lang === 'hi' ? 'लाइव पहचान' : lang === 'id' ? 'Deteksi langsung' : lang === 'it' ? 'Rilevamento live' : lang === 'ja' ? 'リアルタイム検出' : lang === 'ru' ? 'Определение в реальном времени' : 'Live Detection')
+                    : (lang === 'es' ? 'Herramienta de precisión' : lang === 'fr' ? 'Outil de précision' : lang === 'de' ? 'Präzisionswerkzeug' : lang === 'pt' ? 'Ferramenta de precisão' : lang === 'hi' ? 'सटीक उपकरण' : lang === 'id' ? 'Alat presisi' : lang === 'it' ? 'Strumento di precisione' : lang === 'ja' ? '高精度ユーティリティ' : lang === 'ru' ? 'Точный инструмент' : 'Precision Utility')}
                 </div>
               </div>
             </a>

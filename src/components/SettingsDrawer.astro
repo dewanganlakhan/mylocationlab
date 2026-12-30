@@ -6,14 +6,315 @@
  * positioning accuracy toggles, theme, and quick actions.
  */
 import ThemeToggle from './ThemeToggle.astro';
-import LanguageSelector from './LanguageSelector.astro';
+import { type SupportedLang, defaultLang } from '../i18n/config';
 
 interface Props {
   lang?: string;
   currentPath?: string;
 }
 
-const { lang = 'en', currentPath = '/' } = Astro.props;
+const { lang = defaultLang } = Astro.props;
+
+const drawerStrings: Record<SupportedLang, {
+  heading: string;
+  closeLabel: string;
+  closeTitle: string;
+  formatLabel: string;
+  ddTitle: string;
+  ddDesc: string;
+  dmsTitle: string;
+  dmsDesc: string;
+  unitsLabel: string;
+  altSpeedUnits: string;
+  unitsAria: string;
+  metric: string;
+  imperial: string;
+  telemetryLabel: string;
+  liveTitle: string;
+  liveDesc: string;
+  addrTitle: string;
+  addrDesc: string;
+  appearanceLabel: string;
+  colorTheme: string;
+  quickActionsLabel: string;
+  copyCoords: string;
+  emergencyMode: string;
+  copied: string;
+  noCoords: string;
+}> = {
+  en: {
+    heading: 'Tool Settings',
+    closeLabel: 'Close Settings Drawer',
+    closeTitle: 'Close (ESC)',
+    formatLabel: 'Coordinate Display Format',
+    ddTitle: 'Decimal Degrees (DD)',
+    ddDesc: 'Standard digital format (e.g. 40.7128, -74.0060)',
+    dmsTitle: 'Degrees Minutes Seconds (DMS)',
+    dmsDesc: 'Navigation format (e.g. 40° 42\' 46" N)',
+    unitsLabel: 'Measurement Units',
+    altSpeedUnits: 'Altitude & Speed Units',
+    unitsAria: 'Units',
+    metric: 'Metric (m, km/h)',
+    imperial: 'Imperial (ft, mph)',
+    telemetryLabel: 'Telemetry & Live Sensors',
+    liveTitle: 'Continuous GPS Watch',
+    liveDesc: 'Keep sensor active to update coordinates while in motion',
+    addrTitle: 'Automatic Address Lookup',
+    addrDesc: 'Reverse-geocode latitude/longitude into human street address',
+    appearanceLabel: 'Appearance & Display',
+    colorTheme: 'Color Theme',
+    quickActionsLabel: 'Quick Actions',
+    copyCoords: 'Copy Current Coordinates',
+    emergencyMode: 'Emergency Readout Mode',
+    copied: '✓ Copied to clipboard!',
+    noCoords: 'No coordinates yet',
+  },
+  es: {
+    heading: 'Ajustes de herramientas',
+    closeLabel: 'Cerrar panel de ajustes',
+    closeTitle: 'Cerrar (ESC)',
+    formatLabel: 'Formato de coordenadas',
+    ddTitle: 'Grados decimales (DD)',
+    ddDesc: 'Formato digital estándar (ej. 40.7128, -74.0060)',
+    dmsTitle: 'Grados, minutos y segundos (DMS)',
+    dmsDesc: 'Formato de navegación (ej. 40° 42\' 46" N)',
+    unitsLabel: 'Unidades de medida',
+    altSpeedUnits: 'Altitud y velocidad',
+    unitsAria: 'Unidades',
+    metric: 'Métrico (m, km/h)',
+    imperial: 'Imperial (ft, mph)',
+    telemetryLabel: 'Telemetría y sensores',
+    liveTitle: 'Seguimiento GPS continuo',
+    liveDesc: 'Mantener el sensor activo para actualizar en movimiento',
+    addrTitle: 'Búsqueda automática de dirección',
+    addrDesc: 'Convertir coordenadas en una dirección postal legible',
+    appearanceLabel: 'Apariencia',
+    colorTheme: 'Tema de color',
+    quickActionsLabel: 'Acciones rápidas',
+    copyCoords: 'Copiar coordenadas actuales',
+    emergencyMode: 'Modo de lectura de emergencia',
+    copied: '✓ ¡Copiado al portapapeles!',
+    noCoords: 'Aún no hay coordenadas',
+  },
+  fr: {
+    heading: 'Paramètres des outils',
+    closeLabel: 'Fermer les paramètres',
+    closeTitle: 'Fermer (ESC)',
+    formatLabel: 'Format des coordonnées',
+    ddTitle: 'Degrés décimaux (DD)',
+    ddDesc: 'Format numérique standard (ex. 40.7128, -74.0060)',
+    dmsTitle: 'Degrés minutes secondes (DMS)',
+    dmsDesc: 'Format de navigation (ex. 40° 42\' 46" N)',
+    unitsLabel: 'Unités de mesure',
+    altSpeedUnits: 'Altitude et vitesse',
+    unitsAria: 'Unités',
+    metric: 'Métrique (m, km/h)',
+    imperial: 'Impérial (ft, mph)',
+    telemetryLabel: 'Télémétrie et capteurs',
+    liveTitle: 'Suivi GPS continu',
+    liveDesc: 'Garder le capteur actif en déplacement',
+    addrTitle: 'Recherche d’adresse automatique',
+    addrDesc: 'Convertir les coordonnées en adresse postale',
+    appearanceLabel: 'Apparence',
+    colorTheme: 'Thème de couleur',
+    quickActionsLabel: 'Actions rapides',
+    copyCoords: 'Copier les coordonnées actuelles',
+    emergencyMode: 'Mode d’affichage d’urgence',
+    copied: '✓ Copié !',
+    noCoords: 'Aucune coordonnée disponible',
+  },
+  de: {
+    heading: 'Werkzeug-Einstellungen',
+    closeLabel: 'Einstellungen schließen',
+    closeTitle: 'Schließen (ESC)',
+    formatLabel: 'Koordinatenformat',
+    ddTitle: 'Dezimalgrad (DD)',
+    ddDesc: 'Digitales Standardformat (z. B. 40.7128, -74.0060)',
+    dmsTitle: 'Grad Minuten Sekunden (DMS)',
+    dmsDesc: 'Navigationsformat (z. B. 40° 42\' 46" N)',
+    unitsLabel: 'Maßeinheiten',
+    altSpeedUnits: 'Höhe & Geschwindigkeit',
+    unitsAria: 'Einheiten',
+    metric: 'Metrisch (m, km/h)',
+    imperial: 'Imperial (ft, mph)',
+    telemetryLabel: 'Telemetrie & Sensoren',
+    liveTitle: 'Kontinuierliches GPS-Tracking',
+    liveDesc: 'Sensor aktiv lassen, um Koordinaten in Bewegung zu aktualisieren',
+    addrTitle: 'Automatische Adresssuche',
+    addrDesc: 'Koordinaten in eine lesbare Straßenadresse umwandeln',
+    appearanceLabel: 'Darstellung',
+    colorTheme: 'Farbschema',
+    quickActionsLabel: 'Schnellaktionen',
+    copyCoords: 'Aktuelle Koordinaten kopieren',
+    emergencyMode: 'Notfall-Anzeigemodus',
+    copied: '✓ In Zwischenablage kopiert!',
+    noCoords: 'Noch keine Koordinaten',
+  },
+  pt: {
+    heading: 'Configurações das ferramentas',
+    closeLabel: 'Fechar configurações',
+    closeTitle: 'Fechar (ESC)',
+    formatLabel: 'Formato das coordenadas',
+    ddTitle: 'Graus decimais (DD)',
+    ddDesc: 'Formato digital padrão (ex. 40.7128, -74.0060)',
+    dmsTitle: 'Graus, minutos e segundos (DMS)',
+    dmsDesc: 'Formato de navegação (ex. 40° 42\' 46" N)',
+    unitsLabel: 'Unidades de medida',
+    altSpeedUnits: 'Altitude e velocidade',
+    unitsAria: 'Unidades',
+    metric: 'Métrico (m, km/h)',
+    imperial: 'Imperial (ft, mph)',
+    telemetryLabel: 'Telemetria e sensores',
+    liveTitle: 'Rastreamento GPS contínuo',
+    liveDesc: 'Manter sensor ativo para atualizar em movimento',
+    addrTitle: 'Busca automática de endereço',
+    addrDesc: 'Converter coordenadas em endereço legível',
+    appearanceLabel: 'Aparência',
+    colorTheme: 'Tema de cor',
+    quickActionsLabel: 'Ações rápidas',
+    copyCoords: 'Copiar coordenadas atuais',
+    emergencyMode: 'Modo de leitura de emergência',
+    copied: '✓ Copiado!',
+    noCoords: 'Nenhuma coordenada ainda',
+  },
+  hi: {
+    heading: 'टूल सेटिंग्स',
+    closeLabel: 'सेटिंग्स बंद करें',
+    closeTitle: 'बंद करें (ESC)',
+    formatLabel: 'निर्देशांक प्रारूप',
+    ddTitle: 'दशमलव डिग्री (DD)',
+    ddDesc: 'मानक डिजिटल प्रारूप (जैसे 40.7128, -74.0060)',
+    dmsTitle: 'डिग्री मिनट सेकंड (DMS)',
+    dmsDesc: 'नेविगेशन प्रारूप (जैसे 40° 42\' 46" N)',
+    unitsLabel: 'माप इकाइयाँ',
+    altSpeedUnits: 'ऊँचाई और गति इकाइयाँ',
+    unitsAria: 'इकाइयाँ',
+    metric: 'मीट्रिक (m, km/h)',
+    imperial: 'इंपीरियल (ft, mph)',
+    telemetryLabel: 'टेलीमेट्री और सेंसर',
+    liveTitle: 'लगातार GPS ट्रैकिंग',
+    liveDesc: 'गति के दौरान निर्देशांक अपडेट रखने के लिए सेंसर सक्रिय रखें',
+    addrTitle: 'स्वचालित पता खोज',
+    addrDesc: 'निर्देशांकों को सड़क के पते में बदलें',
+    appearanceLabel: 'दिखावट',
+    colorTheme: 'रंग थीम',
+    quickActionsLabel: 'त्वरित क्रियाएँ',
+    copyCoords: 'वर्तमान निर्देशांक कॉपी करें',
+    emergencyMode: 'आपातकालीन डिस्प्ले मोड',
+    copied: '✓ कॉपी हो गया!',
+    noCoords: 'अभी कोई निर्देशांक नहीं',
+  },
+  id: {
+    heading: 'Pengaturan Alat',
+    closeLabel: 'Tutup panel pengaturan',
+    closeTitle: 'Tutup (ESC)',
+    formatLabel: 'Format Tampilan Koordinat',
+    ddTitle: 'Derajat Desimal (DD)',
+    ddDesc: 'Format digital standar (mis. 40.7128, -74.0060)',
+    dmsTitle: 'Derajat Menit Detik (DMS)',
+    dmsDesc: 'Format navigasi (mis. 40° 42\' 46" N)',
+    unitsLabel: 'Satuan Pengukuran',
+    altSpeedUnits: 'Satuan Ketinggian & Kecepatan',
+    unitsAria: 'Satuan',
+    metric: 'Metrik (m, km/h)',
+    imperial: 'Imperial (ft, mph)',
+    telemetryLabel: 'Telemetri & Sensor',
+    liveTitle: 'Pelacakan GPS Berkelanjutan',
+    liveDesc: 'Aktifkan sensor terus-menerus saat bergerak',
+    addrTitle: 'Pencarian Alamat Otomatis',
+    addrDesc: 'Ubah koordinat menjadi alamat jalan yang mudah dibaca',
+    appearanceLabel: 'Tampilan',
+    colorTheme: 'Tema Warna',
+    quickActionsLabel: 'Tindakan Cepat',
+    copyCoords: 'Salin Koordinat Saat Ini',
+    emergencyMode: 'Mode Tampilan Darurat',
+    copied: '✓ Disalin ke papan klip!',
+    noCoords: 'Belum ada koordinat',
+  },
+  ja: {
+    heading: 'ツール設定',
+    closeLabel: '設定パネルを閉じる',
+    closeTitle: '閉じる (ESC)',
+    formatLabel: '座標の表示形式',
+    ddTitle: '十進度 (DD)',
+    ddDesc: '標準的な数値形式 (例: 40.7128, -74.0060)',
+    dmsTitle: '度分秒 (DMS)',
+    dmsDesc: 'ナビゲーション形式 (例: 40° 42\' 46" N)',
+    unitsLabel: '測定単位',
+    altSpeedUnits: '標高・速度の単位',
+    unitsAria: '単位',
+    metric: 'メートル法 (m, km/h)',
+    imperial: 'ヤード・ポンド法 (ft, mph)',
+    telemetryLabel: 'テレメトリ・センサー',
+    liveTitle: '継続的なGPS追跡',
+    liveDesc: '移動中も座標を自動更新',
+    addrTitle: '住所の自動検索',
+    addrDesc: '緯度経度から住所を逆引き表示',
+    appearanceLabel: '外観',
+    colorTheme: 'カラーテーマ',
+    quickActionsLabel: 'クイック操作',
+    copyCoords: '現在の座標をコピー',
+    emergencyMode: '緊急表示モード',
+    copied: '✓ コピーしました！',
+    noCoords: '座標がまだありません',
+  },
+  it: {
+    heading: 'Impostazioni strumenti',
+    closeLabel: 'Chiudi impostazioni',
+    closeTitle: 'Chiudi (ESC)',
+    formatLabel: 'Formato coordinate',
+    ddTitle: 'Gradi decimali (DD)',
+    ddDesc: 'Formato digitale standard (es. 40.7128, -74.0060)',
+    dmsTitle: 'Gradi minuti secondi (DMS)',
+    dmsDesc: 'Formato di navigazione (es. 40° 42\' 46" N)',
+    unitsLabel: 'Unità di misura',
+    altSpeedUnits: 'Altitudine e velocità',
+    unitsAria: 'Unità',
+    metric: 'Metrico (m, km/h)',
+    imperial: 'Imperiale (ft, mph)',
+    telemetryLabel: 'Telemetria e sensori',
+    liveTitle: 'Monitoraggio GPS continuo',
+    liveDesc: 'Mantieni attivo il sensore durante lo spostamento',
+    addrTitle: 'Ricerca automatica indirizzo',
+    addrDesc: 'Converti le coordinate in un indirizzo leggibile',
+    appearanceLabel: 'Aspetto',
+    colorTheme: 'Tema colore',
+    quickActionsLabel: 'Azioni rapide',
+    copyCoords: 'Copia coordinate attuali',
+    emergencyMode: 'Modalità lettura di emergenza',
+    copied: '✓ Copiato negli appunti!',
+    noCoords: 'Nessuna coordinate disponibile',
+  },
+  ru: {
+    heading: 'Настройки инструментов',
+    closeLabel: 'Закрыть настройки',
+    closeTitle: 'Закрыть (ESC)',
+    formatLabel: 'Формат координат',
+    ddTitle: 'Десятичные градусы (DD)',
+    ddDesc: 'Стандартный цифровой формат (напр. 40.7128, -74.0060)',
+    dmsTitle: 'Градусы, минуты, секунды (DMS)',
+    dmsDesc: 'Навигационный формат (напр. 40° 42\' 46" N)',
+    unitsLabel: 'Единицы измерения',
+    altSpeedUnits: 'Высота и скорость',
+    unitsAria: 'Единицы',
+    metric: 'Метрическая (м, км/ч)',
+    imperial: 'Имперская (ft, mph)',
+    telemetryLabel: 'Телеметрия и датчики',
+    liveTitle: 'Непрерывный GPS-трекинг',
+    liveDesc: 'Обновлять координаты автоматически при движении',
+    addrTitle: 'Автоматический поиск адреса',
+    addrDesc: 'Преобразовать координаты в адрес улицы',
+    appearanceLabel: 'Внешний вид',
+    colorTheme: 'Цветовая тема',
+    quickActionsLabel: 'Быстрые действия',
+    copyCoords: 'Копировать текущие координаты',
+    emergencyMode: 'Экстренный режим экрана',
+    copied: '✓ Скопировано!',
+    noCoords: 'Координат пока нет',
+  },
+};
+
+const ds = drawerStrings[(lang in drawerStrings ? lang : defaultLang) as SupportedLang];
 ---
 
 <!-- Right-Side Settings Drawer Backdrop Overlay -->
@@ -42,15 +343,15 @@ const { lang = 'en', currentPath = '/' } = Astro.props;
           <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
         </svg>
       </span>
-      <h2 id="settings-drawer-title" class="settings-drawer-heading">Tool Settings</h2>
+      <h2 id="settings-drawer-title" class="settings-drawer-heading">{ds.heading}</h2>
     </div>
     <button
       type="button"
       class="settings-close-btn"
       id="close-settings-btn"
       data-close-settings
-      aria-label="Close Settings Drawer"
-      title="Close (ESC)"
+      aria-label={ds.closeLabel}
+      title={ds.closeTitle}
     >
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -63,20 +364,20 @@ const { lang = 'en', currentPath = '/' } = Astro.props;
   <div class="settings-drawer-body">
     <!-- Section 1: Coordinate Format -->
     <div class="drawer-group">
-      <div class="drawer-group-label">Coordinate Display Format</div>
+      <div class="drawer-group-label">{ds.formatLabel}</div>
       <div class="drawer-options-grid">
         <label class="drawer-option-card">
           <input type="radio" name="setting-coord-format" value="dd" id="fmt-opt-dd" checked />
           <div class="drawer-option-content">
-            <span class="drawer-opt-title">Decimal Degrees (DD)</span>
-            <span class="drawer-opt-desc">Standard digital format (e.g. 40.7128, -74.0060)</span>
+            <span class="drawer-opt-title">{ds.ddTitle}</span>
+            <span class="drawer-opt-desc">{ds.ddDesc}</span>
           </div>
         </label>
         <label class="drawer-option-card">
           <input type="radio" name="setting-coord-format" value="dms" id="fmt-opt-dms" />
           <div class="drawer-option-content">
-            <span class="drawer-opt-title">Degrees Minutes Seconds (DMS)</span>
-            <span class="drawer-opt-desc">Navigation format (e.g. 40° 42' 46" N)</span>
+            <span class="drawer-opt-title">{ds.dmsTitle}</span>
+            <span class="drawer-opt-desc">{ds.dmsDesc}</span>
           </div>
         </label>
       </div>
@@ -84,23 +385,23 @@ const { lang = 'en', currentPath = '/' } = Astro.props;
 
     <!-- Section 2: Measurement Units -->
     <div class="drawer-group">
-      <div class="drawer-group-label">Measurement Units</div>
+      <div class="drawer-group-label">{ds.unitsLabel}</div>
       <div class="drawer-toggle-row">
-        <span>Altitude & Speed Units</span>
-        <div class="unit-toggle-pills" role="radiogroup" aria-label="Units">
-          <button type="button" class="unit-pill active" id="unit-metric-btn" data-unit="metric">Metric (m, km/h)</button>
-          <button type="button" class="unit-pill" id="unit-imperial-btn" data-unit="imperial">Imperial (ft, mph)</button>
+        <span>{ds.altSpeedUnits}</span>
+        <div class="unit-toggle-pills" role="radiogroup" aria-label={ds.unitsAria}>
+          <button type="button" class="unit-pill active" id="unit-metric-btn" data-unit="metric">{ds.metric}</button>
+          <button type="button" class="unit-pill" id="unit-imperial-btn" data-unit="imperial">{ds.imperial}</button>
         </div>
       </div>
     </div>
 
     <!-- Section 3: Live GPS Tracking -->
     <div class="drawer-group">
-      <div class="drawer-group-label">Telemetry & Live Sensors</div>
+      <div class="drawer-group-label">{ds.telemetryLabel}</div>
       <label class="drawer-switch-row" id="drawer-live-row">
         <div class="drawer-switch-text">
-          <span class="drawer-switch-title">Continuous GPS Watch</span>
-          <span class="drawer-switch-desc">Keep sensor active to update coordinates while in motion</span>
+          <span class="drawer-switch-title">{ds.liveTitle}</span>
+          <span class="drawer-switch-desc">{ds.liveDesc}</span>
         </div>
         <div class="toggle-switch">
           <input type="checkbox" id="drawer-live-tracking" />
@@ -110,8 +411,8 @@ const { lang = 'en', currentPath = '/' } = Astro.props;
 
       <label class="drawer-switch-row" style="margin-top: var(--space-3);">
         <div class="drawer-switch-text">
-          <span class="drawer-switch-title">Automatic Address Lookup</span>
-          <span class="drawer-switch-desc">Reverse-geocode latitude/longitude into human street address</span>
+          <span class="drawer-switch-title">{ds.addrTitle}</span>
+          <span class="drawer-switch-desc">{ds.addrDesc}</span>
         </div>
         <div class="toggle-switch">
           <input type="checkbox" id="drawer-address-lookup" checked />
@@ -122,23 +423,23 @@ const { lang = 'en', currentPath = '/' } = Astro.props;
 
     <!-- Section 4: Appearance & Theme -->
     <div class="drawer-group">
-      <div class="drawer-group-label">Appearance & Display</div>
+      <div class="drawer-group-label">{ds.appearanceLabel}</div>
       <div class="drawer-theme-row">
-        <span>Color Theme</span>
+        <span>{ds.colorTheme}</span>
         <ThemeToggle id="drawer-theme-toggle" showLabel />
       </div>
     </div>
 
     <!-- Section 5: Quick Utilities -->
     <div class="drawer-group">
-      <div class="drawer-group-label">Quick Actions</div>
+      <div class="drawer-group-label">{ds.quickActionsLabel}</div>
       <div class="drawer-actions-stack">
-        <button type="button" class="drawer-btn" id="drawer-copy-coords">
+        <button type="button" class="drawer-btn" id="drawer-copy-coords" data-copied-msg={ds.copied} data-no-coords-msg={ds.noCoords}>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
             <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
           </svg>
-          <span id="drawer-copy-text">Copy Current Coordinates</span>
+          <span id="drawer-copy-text">{ds.copyCoords}</span>
         </button>
 
         <button type="button" class="drawer-btn" id="drawer-emergency-mode">
@@ -147,7 +448,7 @@ const { lang = 'en', currentPath = '/' } = Astro.props;
             <line x1="12" y1="9" x2="12" y2="13"/>
             <line x1="12" y1="17" x2="12.01" y2="17"/>
           </svg>
-          <span>Emergency Readout Mode</span>
+          <span>{ds.emergencyMode}</span>
         </button>
       </div>
     </div>
@@ -289,10 +590,13 @@ const { lang = 'en', currentPath = '/' } = Astro.props;
         setTimeout(() => { copyText.textContent = original; }, 2000);
       };
 
+      const copiedMsg = copyDrawerBtn.getAttribute('data-copied-msg') || '✓ Copied to clipboard!';
+      const noCoordsMsg = copyDrawerBtn.getAttribute('data-no-coords-msg') || 'No coordinates yet';
+
       if (copyBtn) {
         const ddVal = document.getElementById('val-dd')?.textContent?.trim();
         copyBtn.click();
-        showCopied(ddVal && ddVal !== '--' && ddVal !== '—' ? '✓ Copied to clipboard!' : 'No coordinates yet');
+        showCopied(ddVal && ddVal !== '--' && ddVal !== '—' ? copiedMsg : noCoordsMsg);
         return;
       }
 
@@ -303,9 +607,9 @@ const { lang = 'en', currentPath = '/' } = Astro.props;
         document.getElementById('af-coords');
       const val = fallbackEl?.textContent?.trim();
       if (val && val !== '--' && val !== '—') {
-        navigator.clipboard?.writeText(val).then(() => showCopied('✓ Copied to clipboard!'));
+        navigator.clipboard?.writeText(val).then(() => showCopied(copiedMsg));
       } else {
-        showCopied('No coordinates yet');
+        showCopied(noCoordsMsg);
       }
     });
 

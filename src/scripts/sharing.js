@@ -225,7 +225,7 @@ const Sharing = {
    * @returns {string}
    */
   getLocationUrl(lat, lng) {
-    return `https://mylocationlab.com/maps/coordinates/?lat=${lat}&lng=${lng}`;
+    return `https://mylocationlab.com/maps/?lat=${encodeURIComponent(lat)}&lng=${encodeURIComponent(lng)}`;
   },
 
   /**
@@ -235,21 +235,17 @@ const Sharing = {
    * @param {number} size
    */
   async generateQR(text, container, size = 256) {
-    if (typeof QRCode === 'undefined') {
-      // Load QRCode library dynamically
-      const script = document.createElement('script');
-      script.src = 'https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js';
-      document.head.appendChild(script);
-      await new Promise(resolve => script.onload = resolve);
-    }
+    const QRCodeLib = typeof QRCode !== 'undefined'
+      ? QRCode
+      : (await import('qrcode')).default;
 
     const canvas = document.createElement('canvas');
-    await QRCode.toCanvas(canvas, text, {
+    await QRCodeLib.toCanvas(canvas, text, {
       width: size,
       margin: 2,
       color: { dark: '#0a0e1a', light: '#ffffff' },
     });
-    container.innerHTML = '';
+    container.textContent = '';
     container.appendChild(canvas);
     return canvas;
   },

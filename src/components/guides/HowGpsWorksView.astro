@@ -359,6 +359,402 @@ const translations: Record<string, any> = {
     tool3Desc: "Model ketinggian satelit",
     tool4Title: "Perbandingan GPS vs IP",
     tool4Desc: "Posisi satelit vs jaringan"
+  },
+  it: {
+    title: "Come Funziona il GPS — Trilaterazione, Costellazioni e WGS 84 | MyLocationLab",
+    description: "In breve: il GPS calcola la tua posizione usando i segnali radio di oltre 24 satelliti tramite trilaterazione 3D, temporizzazione atomica al nanosecondo e il datum di coordinate WGS 84.",
+    h1: "Come Funziona la Localizzazione GPS: Satelliti, Trilaterazione e WGS 84",
+    subtitle: "Un approfondimento su costellazioni satellitari, fisica del tempo di volo radio, dilatazione temporale relativistica e moderni ricevitori multi-GNSS.",
+
+    // In short answer
+    inShort: "In breve: il Global Positioning System (GPS) determina le tue coordinate fisiche sulla Terra calcolando quanto tempo impiegano i segnali radio a viaggiare da almeno quattro satelliti in orbita fino al tuo ricevitore. Moltiplicando il tempo di percorrenza del segnale per la velocità della luce e compensando la deriva degli orologi atomici e la relatività di Einstein, il tuo dispositivo individua con precisione latitudine, longitudine e altitudine sull'ellissoide WGS 84.",
+
+    // Key takeaways
+    takeawaysTitle: "Punti Chiave",
+    takeaways: [
+      "I ricevitori GPS sono ascoltatori rigorosamente passivi: non trasmettono mai segnali radio verso i satelliti né espongono la tua posizione in orbita.",
+      "Per una posizione 3D completa servono almeno quattro satelliti: tre risolvono le dimensioni spaziali (X, Y, Z) e il quarto elimina l'errore dell'orologio del ricevitore.",
+      "Senza le correzioni relativistiche del tempo (+38 microsecondi netti al giorno), il GPS deriverebbe di circa 10 chilometri ogni giorno.",
+      "La precisione standard di uno smartphone varia tra 3 e 5 metri in campo aperto e può essere verificata con i nostri strumenti diagnostici in tempo reale.",
+      "Le coordinate di latitudine e longitudine calcolate dal GPS fanno riferimento al datum geodetico internazionale WGS 84."
+    ],
+
+    pIntro1: "Che tu abbia bisogno di controllare le tue coordinate, calcolare l'altitudine del terreno con il nostro <a href='/tools/elevation-finder/'>calcolatore di altitudine</a> o calibrare la qualità del segnale del ricevitore con il nostro <a href='/tools/gps-accuracy/'>strumento di verifica precisione GPS</a>, il tuo dispositivo calcola silenziosamente la tua posizione sulla Terra grazie ai segnali di orologi atomici trasmessi da 20.200 km di quota.",
+    pIntro2: "Il Global Positioning System si basa sulla <a href='/glossary/#trilateration'>trilaterazione</a> satellitare per individuare le coordinate. Se il tuo dispositivo mostra una città errata o coordinate sfalsate, leggi la nostra guida passo passo per <a href='/guides/wrong-location/'>correggere gli errori di posizione errata</a> oppure scopri come <a href='/guides/improve-gps-accuracy/'>migliorare la precisione GPS</a> in ambienti difficili.",
+
+    calloutBadge: "🛰️ Diagnostica Hardware in Tempo Reale",
+    calloutTitle: "Ispeziona il Fix GPS in Tempo Reale del Tuo Dispositivo",
+    calloutDesc: "Visualizza latitudine, longitudine, altitudine e raggio di precisione orizzontale in tempo reale calcolati direttamente dal ricevitore GNSS del tuo browser.",
+    calloutBtn: "Verifica Coordinate GPS →",
+
+    h2Segments: "1. L'Architettura: I Tre Segmenti del GPS",
+    pSegmentsIntro: "Il sistema GPS è strutturato in tre segmenti operativi interdipendenti che collaborano per garantire capacità di posizionamento globale continuo.",
+    seg1Title: "Il Segmento Spaziale (Costellazioni Satellitari)",
+    seg1Desc: "La costellazione GPS di base è composta da almeno 24 satelliti operativi (tipicamente 31 attivi) in orbita terrestre media (MEO) a circa 20.200 chilometri di altitudine. I satelliti sono distribuiti su sei piani orbitali inclinati di 55 gradi rispetto all'equatore e completano due orbite per giorno siderale. Questa distribuzione geometrica garantisce che qualsiasi punto della Terra con vista libera sul cielo possa ricevere segnali da almeno sei-dieci satelliti contemporaneamente.",
+    seg2Title: "Il Segmento di Controllo (Tracciamento a Terra e Orologio Master)",
+    seg2Desc: "Una rete mondiale di stazioni di monitoraggio e antenne traccia la traiettoria di volo di ciascun satellite, calcolando i parametri orbitali noti come dati di <a href='/glossary/#ephemeris'>effemeridi</a> e la deriva relativistica degli orologi per preservare la fedeltà del posizionamento.",
+    seg3Title: "Il Segmento Utente (Smartphone, Navigatori e Rilevatori)",
+    seg3Desc: "Il segmento utente comprende tutti i dispositivi commerciali e civili dotati di antenna GNSS e processore baseband. Un aspetto fondamentale per la privacy e l'architettura è che i ricevitori GPS sono puramente passivi: ricevono trasmissioni radio in downlink ma non inviano mai dati nello spazio. Il tuo dispositivo calcola la posizione localmente sul proprio chip senza informare alcun satellite di dove ti trovi.",
+
+    h2Trilateration: "2. Il Motore Matematico: Trilaterazione 3D",
+    pTrilateration1: "La trilaterazione è il metodo geometrico per determinare una posizione sconosciuta misurando le distanze da punti di riferimento noti. Nella navigazione GPS, i satelliti fungono da punti di riferimento noti e le loro coordinate nello spazio tridimensionale derivano dal messaggio di navigazione trasmesso. Poiché le onde radio viaggiano nello spazio alla velocità della luce (c ≈ 299.792.458 metri al secondo), la distanza tra qualsiasi satellite e il tuo dispositivo è uguale al tempo di propagazione del segnale moltiplicato per c.",
+    pTrilateration2: "Se conosci la distanza esatta dal Satellite A, devi trovarti in un punto qualsiasi della superficie di una sfera immaginaria centrata su quel satellite. Aggiungendo un secondo satellite (Satellite B), l'intersezione delle due sfere forma una circonferenza bidimensionale. Introducendo un terzo satellite (Satellite C), l'intersezione si riduce a soli due punti distinti nello spazio: uno vicino alla superficie terrestre e l'altro lontano nello spazio, facilmente scartato dal processore del ricevitore.",
+    pTrilateration3: "Per risolvere le discrepanze tra i cristalli di quarzo economici dei ricevitori e gli orologi atomici a bordo dei satelliti, è necessario un quarto satellite. Il ricevitore tratta l'errore del proprio orologio interno come quarta incognita, calcolando simultaneamente le coordinate 3D (X, Y, Z) e l'offset dell'orologio. Scopri in che modo la fisica satellitare differisce dal routing di rete nel nostro <a href='/comparisons/gps-vs-ip-location/'>confronto completo tra posizione GPS e IP</a>.",
+
+    // Worked Example
+    workedExampleTitle: "Esempio Pratico Svolto: Calcolo del Tempo di Volo",
+    workedExampleIntro: "Per vedere la matematica in azione, ecco come un ricevitore calcola la distanza a partire dalla trasmissione di un satellite:",
+    workedExampleStep1: "1. Partenza del Segnale: esattamente alle 12:00:00.000000000 UTC, il satellite GPS PRN-14 trasmette un impulso codificato marcato con l'ora del proprio orologio atomico.",
+    workedExampleStep2: "2. Arrivo del Segnale: l'antenna del ricevitore capta l'impulso alle 12:00:00.067380000 UTC, indicando un tempo di transito di 0,06738 secondi (67,38 millisecondi).",
+    workedExampleStep3: "3. Calcolo della Pseudodistanza: moltiplicando la durata del transito per la velocità della luce: 0,06738 s × 299.792.458 m/s = 20.200.015,8 metri (circa 20.200 km).",
+    workedExampleStep4: "4. Correzione dell'Orologio: il ricevitore confronta questo risultato con le misurazioni di altri tre satelliti visibili, isolando un offset locale di 12 nanosecondi e determinando le coordinate esatte a terra.",
+
+    h2Relativity: "3. Dilatazione Temporale Relativistica: Einstein in Tasca",
+    pRelativity1: "Il GPS è una delle poche tecnologie di uso quotidiano che non possono funzionare senza tenere conto sia della Relatività Ristretta sia della Relatività Generale. Senza continue correzioni matematiche relativistiche, le posizioni calcolate dalle app di navigazione deriverebbero di circa 10 chilometri ogni singolo giorno, rendendo l'intero sistema inutilizzabile nel giro di poche ore.",
+    pRelativity2: "In orbita agiscono due effetti relativistici opposti:",
+    relativityBullet1: "Relatività Ristretta (Effetto Velocità): poiché i satelliti GPS orbitano intorno alla Terra a circa 14.000 km/h rispetto a un osservatore a terra, la dilatazione temporale fa ticchettare i loro orologi di bordo leggermente più lentamente rispetto a quelli terrestri, con una perdita di circa 7 microsecondi al giorno.",
+    relativityBullet2: "Relatività Generale (Effetto Gravitazionale): poiché i satelliti orbitano a 20.200 km sopra la Terra, sperimentano un campo gravitazionale più debole rispetto agli orologi a terra. Secondo la teoria generale di Einstein, gli orologi in un campo gravitazionale più debole scorrono più velocemente, guadagnando circa 45 microsecondi al giorno.",
+    pRelativity3: "La combinazione dei due effetti produce un guadagno netto giornaliero di circa +38 microsecondi (+45 µs - 7 µs). Gli ingegneri satellitari compensano questo scarto prima del lancio calibrando gli oscillatori degli orologi atomici a 10,22999999543 MHz anziché ai 10,23 MHz nominali, sincronizzandoli perfettamente con il tempo terrestre una volta in orbita.",
+
+    h2Wgs84: "4. Il Riferimento delle Coordinate: WGS 84 e Datum",
+    pWgs84_1: "Convertire le coordinate cartesiane (X, Y, Z) dallo spazio in latitudine, longitudine e altitudine richiede un modello matematico della Terra. La Terra non è una sfera liscia: è uno sferoide oblato rigonfio all'equatore e appiattito ai poli a causa dell'inerzia di rotazione. Il GPS utilizza il World Geodetic System 1984 (WGS 84, standardizzato come EPSG:4326) come sistema di riferimento universale.",
+    pWgs84_2: "Nel sistema WGS 84, la latitudine misura i gradi a nord o a sud dell'Equatore (-90° a +90°), mentre la longitudine misura i gradi a est o a ovest del Meridiano di Greenwich (-180° a +180°). Come questi angoli si traducano in metri sul terreno è spiegato nella nostra guida dettagliata su latitudine e longitudine. Quando si converte tra sistemi come la griglia UTM o datum nazionali locali, è essenziale consultare la nostra guida ai sistemi di riferimento e ai datum.",
+
+    // Common Mistakes
+    commonMistakesTitle: "Equivoci ed Errori Comuni sul GPS",
+    mistakes: [
+      {
+        title: "Credere che il GPS trasmetta la tua posizione ad altri",
+        desc: "I satelliti GPS trasmettono solo onde radio verso la Terra e non possono ricevere segnali da telefoni o veicoli. Il tuo telefono sa dove si trova, ma i satelliti e gli operatori militari non lo sanno."
+      },
+      {
+        title: "Pensare che il GPS richieda rete cellulare o Wi-Fi per funzionare",
+        desc: "Il GPS autonomo funziona ovunque sul pianeta senza copertura cellulare né connessione Internet. Le reti cellulari servono solo per l'Assisted GPS (A-GPS) per velocizzare il download dei dati orbitali dei satelliti."
+      },
+      {
+        title: "Confondere la precisione GPS con la localizzazione cellulare o IP",
+        desc: "Quando un'app di mappe mostra un ampio cerchio blu (es. ±500 metri o ±20 km), in genere sta usando il posizionamento Wi-Fi o la geolocalizzazione IP anziché un vero aggancio satellitare."
+      },
+      {
+        title: "Aspettarsi che l'altitudine GPS coincida esattamente con quella barometrica",
+        desc: "L'altitudine GPS misura la quota rispetto a un ellissoide matematico idealizzato (WGS 84), che può differire fino a 100 metri dal livello medio del mare (altezza del geoide). Usa il nostro strumento dedicato all'altitudine per verificare le quote al suolo."
+      }
+    ],
+
+    // FAQ Section
+    faqTitle: "Domande Frequenti su Come Funziona il GPS",
+    faqList: [
+      {
+        q: "Perché il GPS impiega più tempo ad agganciare la posizione quando il telefono è stato spento?",
+        a: "Quando un ricevitore rimane spento per ore o si sposta di centinaia di chilometri, i dati di effemeridi salvati diventano obsoleti ('avvio a freddo' o cold start). Deve scaricare un almanacco e nuove effemeridi direttamente dai segnali satellitari a 50 bit al secondo, operazione che richiede dai 30 ai 90 secondi se non viene accelerata da A-GPS tramite rete cellulare."
+      },
+      {
+        q: "Cosa rende i segnali GPS imprecisi o ne causa l'interruzione?",
+        a: "Il GPS opera su onde radio ad altissima frequenza (L1 a 1575,42 MHz e L5 a 1176,45 MHz) che non penetrano facilmente cemento armato, metallo o fitta vegetazione. Nei canyon urbani, i segnali rimbalzano sui grattacieli (interferenza multipath), introducendo ritardi di transito che riducono la precisione."
+      },
+      {
+        q: "A quanti satelliti si collega effettivamente uno smartphone moderno?",
+        a: "Gli smartphone moderni integrano chipset multi-GNSS che tracciano simultaneamente il GPS statunitense, il sistema europeo Galileo, il russo GLONASS e il cinese BeiDou. A cielo aperto, un telefono a doppia frequenza segue spesso da 20 a 35 satelliti contemporaneamente, raggiungendo una precisione tra 1 e 3 metri."
+      },
+      {
+        q: "Il GPS continua a funzionare quando il dispositivo è in Modalità Aereo?",
+        a: "Sì. La Modalità Aereo disattiva le radio cellulari, Wi-Fi e Bluetooth, ma il chip ricevitore GPS passivo resta pienamente operativo sui sistemi operativi moderni poiché non emette radiazioni elettromagnetiche."
+      }
+    ],
+
+    // Next steps block
+    nextStepsTitle: "Prossimi Passi: Testa e Approfondisci il GPS",
+    nextSteps: [
+      {
+        title: "Testa la Precisione in Tempo Reale del Tuo Dispositivo",
+        desc: "Controlla raggio di precisione orizzontale GPS, HDOP satellitare e velocità con il nostro Monitor di Precisione GPS in tempo reale.",
+        href: "/tools/gps-accuracy/"
+      },
+      {
+        title: "Ottimizza la Ricezione Satellitare",
+        desc: "Scopri interventi pratici su hardware e ambiente per ridurre il raggio d'errore fino a 3 metri nella nostra guida per migliorare la precisione GPS.",
+        href: "/guides/improve-gps-accuracy/"
+      },
+      {
+        title: "Risolvi i Problemi di Posizione Errata",
+        desc: "Scopri perché le app di mappe a volte ti collocano a chilometri di distanza nella nostra guida alla risoluzione della posizione errata.",
+        href: "/guides/wrong-location/"
+      }
+    ],
+
+    connectedGuides: "🔗 Guide Collegate e Strumenti Pratici",
+    tool1Title: "Calcolatore Coordinate GPS",
+    tool1Desc: "Telemetria satellitare live",
+    tool2Title: "Monitor Precisione GPS",
+    tool2Desc: "Analizza il raggio d'errore",
+    tool3Title: "Calcolatore Altitudine",
+    tool3Desc: "Modelli di altitudine satellitare",
+    tool4Title: "Confronto GPS vs IP",
+    tool4Desc: "Posizionamento satellitare vs rete"
+  },
+  ja: {
+    title: "GPS の仕組み — 三辺測量・衛星コンステレーション・WGS 84 | MyLocationLab",
+    description: "要するに、GPS は 24 基以上の衛星からの電波信号を使い、3D 三辺測量・ナノ秒精度の原子時計・WGS 84 測地系によって現在地を計算します。",
+    h1: "GPS 位置情報の仕組み：衛星・三辺測量・WGS 84",
+    subtitle: "衛星コンステレーション、電波の飛行時間（Time-of-Flight）の物理、相対論的な時間の遅れ、そして最新のマルチ GNSS 受信機を徹底解説します。",
+
+    // In short answer
+    inShort: "要するに、GPS（全地球測位システム）は、軌道上の少なくとも 4 基の衛星から受信機まで電波が届く所要時間を計算することで、地球上の物理的な座標を割り出します。信号の到達時間に光速を掛け、原子時計の誤差とアインシュタインの相対性理論を補正することで、WGS 84 楕円体上の緯度・経度・標高を特定します。",
+
+    // Key takeaways
+    takeawaysTitle: "重要ポイント",
+    takeaways: [
+      "GPS 受信機は完全に受動的（パッシブ）な受信専用機器であり、衛星へ電波を送信したり、現在地を軌道上へ知らせたりすることは一切ありません。",
+      "完全な 3D 測位には最低 4 基の衛星が必要です。3 基で空間座標（X, Y, Z）を求め、4 基目で受信機側の時計誤差を取り除きます。",
+      "相対論的な時刻補正（1 日あたり正味 +38 マイクロ秒）がなければ、GPS は毎日およそ 10 km ずつずれてしまいます。",
+      "開けた空の下での一般的なスマートフォンの精度は 3〜5 m 程度で、当サイトのリアルタイム診断ツールで確認できます。",
+      "GPS が算出する緯度・経度座標は、国際測地基準である WGS 84 を参照しています。"
+    ],
+
+    pIntro1: "座標の確認、<a href='/tools/elevation-finder/'>標高ファインダー</a>による土地の標高計算、<a href='/tools/gps-accuracy/'>GPS 精度チェッカー</a>による受信感度の確認など、どのような場面でも、お使いの端末は上空 20,200 km から放送される原子時計信号を使って静かに現在地を計算しています。",
+    pIntro2: "GPS は衛星による<a href='/glossary/#trilateration'>三辺測量</a>を用いて座標を特定します。端末が誤った都市やずれた座標を表示する場合は、<a href='/guides/wrong-location/'>誤った位置情報の修正ガイド</a>を確認するか、受信環境が厳しい場所での<a href='/guides/improve-gps-accuracy/'>GPS 精度改善方法</a>をご覧ください。",
+
+    calloutBadge: "🛰️ リアルタイム・ハードウェア診断",
+    calloutTitle: "端末のリアルタイム GPS 測位結果を検査",
+    calloutDesc: "ブラウザの GNSS 受信機から直接計算されたリアルタイムの緯度・経度・標高・水平精度半径を確認できます。",
+    calloutBtn: "GPS 座標を確認 →",
+
+    h2Segments: "1. アーキテクチャ：GPS を構成する 3 つのセグメント",
+    pSegmentsIntro: "GPS システムは、継続的な全地球測位能力を維持するために連携して動作する、相互依存の 3 つの運用セグメントで構成されています。",
+    seg1Title: "宇宙セグメント（衛星コンステレーション）",
+    seg1Desc: "基本となる GPS コンステレーションは、高度約 20,200 km の中地球軌道（MEO）を周回する最低 24 基（通常は 31 基が稼働）の運用衛星で構成されます。赤道に対して 55 度傾斜した 6 つの軌道面に配置され、1 恒星日に 2 周します。この幾何学的配置により、空が開けている地球上のあらゆる地点で、常に少なくとも 6〜10 基の衛星からの信号を同時に受信できます。",
+    seg2Title: "制御セグメント（地上追跡とマスタークロック）",
+    seg2Desc: "世界中に配置された監視局とアンテナのネットワークが各衛星の飛行軌道を追跡し、測位精度を維持するために<a href='/glossary/#ephemeris'>エフェメリス（軌道暦）</a>データや相対論的な時計のずれを算出します。",
+    seg3Title: "ユーザーセグメント（スマートフォン・ナビ・測量機）",
+    seg3Desc: "ユーザーセグメントには、GNSS アンテナとベースバンドプロセッサを搭載したすべての民生・商業機器が含まれます。プライバシーとアーキテクチャ上の重要な事実として、GPS 受信機は純粋に受動的です。ダウンリンクの電波を受信するのみで、宇宙へデータを送り返すことはありません。位置は端末内部のチップ上でローカルに計算され、どの衛星にもあなたの居場所は通知されません。",
+
+    h2Trilateration: "2. 数学エンジン：3D 三辺測量",
+    pTrilateration1: "三辺測量とは、既知の基準点からの距離を測定して未知の位置を特定する幾何学的な手法です。GPS ナビゲーションでは衛星が既知の基準点となり、3 次元空間上の座標は衛星が放送する航法メッセージから取得されます。電波は宇宙空間を光速（c ≈ 299,792,458 m/s）で進むため、衛星から端末までの距離は信号の伝播時間に c を掛けた値に等しくなります。",
+    pTrilateration2: "衛星 A からの正確な距離が分かれば、その衛星を中心とした仮想の球面のどこか上に位置していることになります。2 基目の衛星 B を加えると、2 つの球面の交差は 2 次元の円になります。さらに 3 基目の衛星 C を加えると交点は空間上のわずか 2 点に絞られ、1 点は地表付近、もう 1 点は宇宙の遠方になるため、受信機のプロセッサは後者を容易に除外できます。",
+    pTrilateration3: "安価な水晶振動子を使う受信機と衛星搭載の原子時計との時刻差を解消するには、4 基目の衛星が必要です。受信機は内蔵時計の誤差を 4 番目の未知数として扱い、3D 座標（X, Y, Z）と受信機クロックのオフセットを同時に算出します。衛星物理とネットワーク経路の違いについては、<a href='/comparisons/gps-vs-ip-location/'>GPS と IP 位置情報の比較</a>で詳しく解説しています。",
+
+    // Worked Example
+    workedExampleTitle: "実例計算：飛行時間（Time-of-Flight）の算出",
+    workedExampleIntro: "実際の計算例として、受信機が衛星の放送信号から距離を求める手順を見てみましょう。",
+    workedExampleStep1: "1. 信号送信：正確に 12:00:00.000000000 UTC に、GPS 衛星 PRN-14 が原子時計の時刻を刻んだコードパルスを送信します。",
+    workedExampleStep2: "2. 信号受信：受信機のアンテナが 12:00:00.067380000 UTC にそのパルスを捕捉し、到達時間は 0.06738 秒（67.38 ミリ秒）と記録されます。",
+    workedExampleStep3: "3. 擬似距離の計算：到達時間に光速を掛けます。0.06738 s × 299,792,458 m/s = 20,200,015.8 メートル（約 20,200 km）。",
+    workedExampleStep4: "4. 時計誤差の補正：受信機はこの結果を他の可視衛星 3 基の測定値と比較し、ローカル時計の 12 ナノ秒のオフセットを特定して正確な地表座標を決定します。",
+
+    h2Relativity: "3. 相対論的な時間の遅れ：ポケットの中のアインシュタイン",
+    pRelativity1: "GPS は、特殊相対性理論と一般相対性理論の両方を考慮しなければ機能しない数少ない身近な消費者向け技術の一つです。継続的な相対論的補正がなければ、ナビアプリが計算する位置は毎日およそ 10 km もずれ、数時間でシステム全体が使い物にならなくなります。",
+    pRelativity2: "軌道上では、相反する 2 つの相対論的効果が働いています。",
+    relativityBullet1: "特殊相対性理論（速度効果）：GPS 衛星は地上の観測者に対して時速約 14,000 km で周回しているため、時間の遅れにより搭載時計は地上の時計よりわずかに遅く進み、1 日あたり約 7 マイクロ秒遅れます。",
+    relativityBullet2: "一般相対性理論（重力効果）：衛星は地表から 20,200 km の高度を飛行しており、地上の時計より弱い重力場にあります。アインシュタインの一般相対性理論により、重力が弱い場所の時計は速く進み、1 日あたり約 45 マイクロ秒進みます。",
+    pRelativity3: "両方の効果を合わせると、1 日あたり正味およそ +38 マイクロ秒（+45 µs - 7 µs）時計が進むことになります。衛星エンジニアは打ち上げ前にこの差を相殺するため、原子時計の発振器を公称の 10.23 MHz ではなく 10.22999999543 MHz に調整し、軌道投入後に地上の時刻と完全に同期するよう設計しています。",
+
+    h2Wgs84: "4. 座標基準：WGS 84 と測地系（データム）",
+    pWgs84_1: "宇宙空間の直交座標（X, Y, Z）を緯度・経度・標高に変換するには、地球の数学的モデルが必要です。地球は滑らかな球体ではなく、自転の遠心力によって赤道付近が膨らみ両極が扁平になった回転楕円体です。GPS は世界測地系 1984（WGS 84、EPSG:4326 として標準化）を共通の基準フレームとして採用しています。",
+    pWgs84_2: "WGS 84 では、緯度は赤道から南北の角度（-90°〜+90°）、経度はグリニッジの本初子午線から東西の角度（-180°〜+180°）を表します。これらの角度が地上で何メートルに相当するかは、緯度と経度の詳細解説ガイドで紹介しています。UTM 座標系や各国のローカル測地系と変換する際は、座標参照系とデータムに関するガイドの確認が不可欠です。",
+
+    // Common Mistakes
+    commonMistakesTitle: "GPS に関するよくある誤解と間違い",
+    mistakes: [
+      {
+        title: "GPS が現在地を周囲や衛星に送信していると信じている",
+        desc: "GPS 衛星は地球に向けて電波を送信するだけで、スマートフォンや車両から信号を受信する機能は持っていません。端末自身は現在地を知っていますが、衛星や運用機関は把握していません。"
+      },
+      {
+        title: "GPS の利用にモバイル通信や Wi-Fi が必須だと思っている",
+        desc: "スタンドアロン GPS は携帯電波やインターネット接続がなくても地球上のどこでも動作します。モバイル通信は、衛星の軌道データ取得を高速化する A-GPS（補助 GPS）にのみ使われます。"
+      },
+      {
+        title: "GPS 精度を基地局や IP 推定と混同している",
+        desc: "地図アプリが大きな青い円（例：±500 m や ±20 km）を表示している場合、真の衛星測位ではなく Wi-Fi 測位や IP 位置情報に依存していることが一般的です。"
+      },
+      {
+        title: "GPS の標高が気圧高度や海抜と完全一致すると思っている",
+        desc: "GPS の標高は理想化された数学的楕円体（WGS 84）からの高さを示すため、平均海水面（ジオイド高）と最大 100 m ほど異なる場合があります。地表面の標高を確認するには専用の標高ツールをご利用ください。"
+      }
+    ],
+
+    // FAQ Section
+    faqTitle: "GPS の仕組みに関するよくある質問",
+    faqList: [
+      {
+        q: "電源を切っていた後に GPS の測位に時間がかかるのはなぜですか？",
+        a: "受信機の電源が数時間切れていたり、数百 km 移動したりすると、保存済みのエフェメリスデータが古くなります（「コールドスタート」）。この場合、衛星信号から直接毎秒 50 ビットで最新のアルマナックとエフェメリスを受信する必要があるため、モバイル通信による A-GPS の補助がなければ 30〜90 秒ほどかかります。"
+      },
+      {
+        q: "GPS 信号が不正確になったり途切れたりする原因は何ですか？",
+        a: "GPS は極超短波（L1：1575.42 MHz、L5：1176.45 MHz）の電波を使用しており、厚いコンクリートや金属、密集した樹木を容易に透過できません。都市部のビル街（アーバンキャニオン）では高層ビルに電波が反射するマルチパス干渉が発生し、伝播遅延によって精度が低下します。"
+      },
+      {
+        q: "現代のスマートフォンは実際に何基の衛星に接続していますか？",
+        a: "現代のスマートフォンはマルチ GNSS チップセットを搭載し、米国の GPS、欧州の Galileo、ロシアの GLONASS、中国の BeiDou を同時に追跡します。開けた空の下では、デュアル周波数端末が 20〜35 基もの衛星を同時に捕捉し、1〜3 m の高精度を達成することも珍しくありません。"
+      },
+      {
+        q: "機内モードにしても GPS は動作し続けますか？",
+        a: "はい。機内モードはモバイル通信・Wi-Fi・Bluetooth の無線送信をオフにしますが、受動的な GPS 受信チップは電磁波を一切放出しないため、最新の OS ではそのまま完全に動作します。"
+      }
+    ],
+
+    // Next steps block
+    nextStepsTitle: "次のステップ：GPS 精度を試して理解を深める",
+    nextSteps: [
+      {
+        title: "端末のリアルタイム精度をテストする",
+        desc: "リアルタイムの GPS 精度モニターで、水平精度半径・衛星 HDOP・移動速度を確認しましょう。",
+        href: "/tools/gps-accuracy/"
+      },
+      {
+        title: "衛星の受信状態を最適化する",
+        desc: "GPS 精度改善ガイドで、誤差半径を 3 m 程度まで縮めるためのハードウェアや環境面の具体的な対策を学びましょう。",
+        href: "/guides/improve-gps-accuracy/"
+      },
+      {
+        title: "誤った位置情報をトラブルシューティングする",
+        desc: "地図アプリが数 km 離れた場所を表示する原因を、誤った位置情報のトラブルシューティングガイドで確認しましょう。",
+        href: "/guides/wrong-location/"
+      }
+    ],
+
+    connectedGuides: "🔗 関連ガイド＆実践ツール",
+    tool1Title: "GPS 座標ファインダー",
+    tool1Desc: "衛星テレメトリをライブ表示",
+    tool2Title: "GPS 精度モニター",
+    tool2Desc: "誤差半径を検査",
+    tool3Title: "標高ファインダー",
+    tool3Desc: "衛星標高モデル",
+    tool4Title: "GPS vs IP 比較",
+    tool4Desc: "衛星測位 vs ネットワーク測位"
+  },
+  ru: {
+    title: "Как работает GPS — трилатерация, группировки спутников и WGS 84 | MyLocationLab",
+    description: "Коротко: GPS вычисляет ваше местоположение по радиосигналам более 24 спутников с помощью 3D-трилатерации, наносекундной атомной синхронизации и системы координат WGS 84.",
+    h1: "Как работает GPS-навигация: спутники, трилатерация и WGS 84",
+    subtitle: "Подробный разбор спутниковых группировок, физики времени распространения радиосигнала, релятивистского замедления времени и современных мульти-GNSS приёмников.",
+
+    // In short answer
+    inShort: "Коротко: глобальная система позиционирования (GPS) определяет ваши физические координаты на Земле, вычисляя время прохождения радиосигналов от как минимум четырёх спутников на орбите до вашего приёмника. Умножая время распространения сигнала на скорость света и учитывая дрейф атомных часов и теорию относительности Эйнштейна, устройство точно вычисляет широту, долготу и высоту на эллипсоиде WGS 84.",
+
+    // Key takeaways
+    takeawaysTitle: "Ключевые выводы",
+    takeaways: [
+      "Приёмники GPS работают исключительно пассивно: они никогда не передают радиосигналы обратно на спутники и не раскрывают ваше местоположение на орбите.",
+      "Для полного 3D-позиционирования нужно минимум четыре спутника: три определяют пространственные координаты (X, Y, Z), а четвёртый устраняет смещение часов приёмника.",
+      "Без релятивистской поправки времени (чистое ускорение +38 микросекунд в сутки) ошибка GPS накапливалась бы примерно на 10 километров каждый день.",
+      "Стандартная точность смартфона под открытым небом составляет от 3 до 5 метров — её можно проверить с помощью наших инструментов диагностики в реальном времени.",
+      "Вычисляемые GPS координаты широты и долготы задаются в международной геодезической системе WGS 84."
+    ],
+
+    pIntro1: "Проверяете ли вы координаты, вычисляете высоту рельефа с помощью нашего <a href='/tools/elevation-finder/'>калькулятора высоты</a> или оцениваете качество приёма сигнала через <a href='/tools/gps-accuracy/'>проверку точности GPS</a>, ваше устройство незаметно вычисляет своё положение на Земле по сигналам атомных часов, транслируемым с высоты 20 200 км.",
+    pIntro2: "GPS определяет координаты методом спутниковой <a href='/glossary/#trilateration'>трилатерации</a>. Если устройство показывает неверный город или смещённые координаты, изучите пошаговое руководство по <a href='/guides/wrong-location/'>исправлению неверной геолокации</a> или узнайте, как <a href='/guides/improve-gps-accuracy/'>повысить точность GPS</a> в сложных условиях.",
+
+    calloutBadge: "🛰️ Живая аппаратная диагностика",
+    calloutTitle: "Проверьте текущий GPS-сигнал вашего устройства",
+    calloutDesc: "Посмотрите широту, долготу, высоту и радиус горизонтальной погрешности в реальном времени напрямую от GNSS-приёмника вашего браузера.",
+    calloutBtn: "Проверить GPS-координаты →",
+
+    h2Segments: "1. Архитектура: три сегмента GPS",
+    pSegmentsIntro: "Система GPS состоит из трёх взаимозависимых операционных сегментов, которые совместно обеспечивают непрерывное глобальное позиционирование.",
+    seg1Title: "Космический сегмент (спутниковая группировка)",
+    seg1Desc: "Базовая группировка GPS включает не менее 24 рабочих спутников (обычно 31 активный) на средней околоземной орбите (MEO) на высоте около 20 200 километров. Спутники распределены по шести орбитальным плоскостям с наклонением 55 градусов к экватору и совершают два оборота за звёздные сутки. Такая геометрия гарантирует, что в любой точке Земли с открытым небом одновременно видны сигналы минимум от шести до десяти спутников.",
+    seg2Title: "Сегмент управления (наземное слежение и эталонные часы)",
+    seg2Desc: "Всемирная сеть станций мониторинга и антенн отслеживает траекторию полёта каждого спутника, вычисляя орбитальные параметры (<a href='/glossary/#ephemeris'>эфемериды</a>) и релятивистский дрейф часов для поддержания высокой точности позиционирования.",
+    seg3Title: "Пользовательский сегмент (смартфоны, навигаторы и геодезисты)",
+    seg3Desc: "Пользовательский сегмент охватывает все коммерческие и гражданские устройства с антенной GNSS и процессором обработки сигнала. Принципиальный факт архитектуры и приватности: приёмники GPS полностью пассивны — они принимают нисходящие радиопередачи, но никогда не отправляют данные обратно в космос. Координаты вычисляются локально на чипе устройства, и ни один спутник не знает, где вы находитесь.",
+
+    h2Trilateration: "2. Математический механизм: 3D-трилатерация",
+    pTrilateration1: "Трилатерация — это геометрический метод определения неизвестной точки по расстояниям до известных опорных точек. В GPS-навигации такими опорными точками служат спутники, чьи трёхмерные координаты берутся из передаваемого навигационного сообщения. Поскольку радиоволны распространяются в космосе со скоростью света (c ≈ 299 792 458 метров в секунду), расстояние от любого спутника до устройства равно времени прохождения сигнала, умноженному на c.",
+    pTrilateration2: "Если известно точное расстояние до спутника A, вы находитесь где-то на поверхности воображаемой сферы с центром в этом спутнике. Добавление второго спутника (B) сужает пересечение двух сфер до двумерной окружности. Третий спутник (C) сводит пересечение всего к двум точкам в пространстве: одна находится у поверхности Земли, а другая — далеко в космосе, и процессор приёмника легко отбрасывает вторую.",
+    pTrilateration3: "Чтобы устранить расхождение между недорогим кварцевым генератором приёмника и бортовыми атомными часами, необходим четвёртый спутник. Приёмник рассматривает погрешность своих внутренних часов как четвёртое неизвестное и одновременно вычисляет координаты (X, Y, Z) и поправку времени. Подробнее о том, чем спутниковая физика отличается от сетевой маршрутизации, читайте в нашем <a href='/comparisons/gps-vs-ip-location/'>сравнении GPS и IP-геолокации</a>.",
+
+    // Worked Example
+    workedExampleTitle: "Практический пример: расчёт времени прохождения сигнала",
+    workedExampleIntro: "Чтобы увидеть математику в действии, рассмотрим, как приёмник вычисляет расстояние до спутника по принятому сигналу:",
+    workedExampleStep1: "1. Отправка сигнала: ровно в 12:00:00.000000000 UTC спутник GPS PRN-14 передаёт кодовый импульс с меткой времени своих атомных часов.",
+    workedExampleStep2: "2. Приём сигнала: антенна приёмника улавливает импульс в 12:00:00.067380000 UTC, что соответствует времени прохождения 0,06738 секунды (67,38 миллисекунды).",
+    workedExampleStep3: "3. Вычисление псевдодальности: умножаем длительность перелёта на скорость света: 0,06738 с × 299 792 458 м/с = 20 200 015,8 метра (около 20 200 км).",
+    workedExampleStep4: "4. Поправка часов: приёмник сравнивает этот результат с измерениями от трёх других видимых спутников, выделяет локальное смещение часов в 12 наносекунд и определяет точные координаты на поверхности.",
+
+    h2Relativity: "3. Релятивистское замедление времени: Эйнштейн у вас в кармане",
+    pRelativity1: "GPS — одна из немногих повседневных технологий, которые не могут работать без учёта как специальной, так и общей теории относительности. Без постоянных релятивистских поправок вычисленные в навигаторах координаты уплывали бы примерно на 10 километров каждые сутки, и вся система стала бы бесполезной за считанные часы.",
+    pRelativity2: "На орбите действуют два противоположных релятивистских эффекта:",
+    relativityBullet1: "Специальная теория относительности (эффект скорости): поскольку спутники GPS движутся относительно наблюдателя на Земле со скоростью около 14 000 км/ч, замедление времени заставляет их бортовые часы идти немного медленнее земных — примерно на 7 микросекунд отставания в сутки.",
+    relativityBullet2: "Общая теория относительности (гравитационный эффект): так как спутники находятся на высоте 20 200 км, гравитационное поле там слабее, чем на поверхности Земли. По общей теории Эйнштейна часы в более слабой гравитации идут быстрее — примерно на 45 микросекунд опережения в сутки.",
+    pRelativity3: "В сумме эти эффекты дают чистое суточное опережение около +38 микросекунд (+45 мкс − 7 мкс). Инженеры компенсируют его ещё до запуска, настраивая генераторы атомных часов на 10,22999999543 МГц вместо номинальных 10,23 МГц, чтобы на орбите они шли синхронно с земным временем.",
+
+    h2Wgs84: "4. Система координат: WGS 84 и датумы",
+    pWgs84_1: "Для перевода декартовых координат (X, Y, Z) из космоса в широту, долготу и высоту требуется математическая модель Земли. Земля — не идеальный шар, а сплюснутый сфероид: из-за вращения она расширена на экваторе и приплюснута у полюсов. GPS использует Всемирную геодезическую систему 1984 года (WGS 84, стандарт EPSG:4326) как единый глобальный референц-фрейм.",
+    pWgs84_2: "В системе WGS 84 широта измеряется в градусах к северу или югу от экватора (от −90° до +90°), а долгота — к востоку или западу от Гринвичского меридиана (от −180° до +180°). О том, как эти углы переводятся в метры на местности, рассказано в нашем подробном руководстве о широте и долготе. При пересчёте между системами вроде сетки UTM или локальными национальными датумами обязательно сверяйтесь с нашим руководством по системам координат и датумам.",
+
+    // Common Mistakes
+    commonMistakesTitle: "Распространённые мифы и ошибки о GPS",
+    mistakes: [
+      {
+        title: "Мнение, что GPS передаёт ваше местоположение другим",
+        desc: "Спутники GPS лишь излучают радиоволны к Земле и физически не принимают сигналы от телефонов или автомобилей. Ваш телефон знает, где он находится, но спутники и военные операторы — нет."
+      },
+      {
+        title: "Уверенность, что GPS требует мобильного интернета или Wi-Fi",
+        desc: "Автономный GPS работает в любой точке планеты без сотовой связи и интернета. Сотовая сеть используется лишь для Assisted GPS (A-GPS), чтобы быстрее загружать орбитальные данные спутников."
+      },
+      {
+        title: "Смешение точности GPS с определением по вышкам связи или IP",
+        desc: "Когда картографическое приложение рисует большой синий круг (например, ±500 м или ±20 км), оно обычно опирается на Wi-Fi или IP-геолокацию, а не на реальный спутниковый захват."
+      },
+      {
+        title: "Ожидание полного совпадения высоты GPS с барометрической",
+        desc: "Высота GPS измеряется над идеализированным математическим эллипсоидом (WGS 84), который может отличаться от среднего уровня моря (высоты геоида) на величину до 100 метров. Для проверки высоты над землёй используйте наш специализированный инструмент."
+      }
+    ],
+
+    // FAQ Section
+    faqTitle: "Часто задаваемые вопросы о работе GPS",
+    faqList: [
+      {
+        q: "Почему GPS дольше определяет местоположение после долгого выключения телефона?",
+        a: "Если приёмник был выключен несколько часов или переместился на сотни километров, сохранённые эфемериды устаревают («холодный старт»). Устройству приходится загружать свежий альманах и эфемериды напрямую со спутников на скорости 50 бит/с, что занимает от 30 до 90 секунд без помощи A-GPS через мобильную сеть."
+      },
+      {
+        q: "Из-за чего сигнал GPS становится неточным или пропадает?",
+        a: "GPS использует радиоволны сверхвысокой частоты (L1 — 1575,42 МГц и L5 — 1176,45 МГц), которые плохо проходят сквозь плотный бетон, металл и густую листву. В «городских каньонах» сигналы отражаются от небоскрёбов (многолучёвость), создавая задержки и снижая точность."
+      },
+      {
+        q: "К скольким спутникам реально подключается современный смартфон?",
+        a: "Современные смартфоны оснащаются мульти-GNSS чипами, одновременно отслеживающими американскую GPS, европейскую Galileo, российскую ГЛОНАСС (GLONASS) и китайскую BeiDou. Под открытым небом двухчастотный телефон часто принимает сигналы от 20 до 35 спутников сразу, достигая точности 1–3 метра."
+      },
+      {
+        q: "Работает ли GPS в режиме полёта?",
+        a: "Да. Режим полёта отключает сотовую связь, Wi-Fi и Bluetooth, но пассивный чип приёмника GPS на современных ОС остаётся полностью активным, так как не излучает электромагнитных волн."
+      }
+    ],
+
+    // Next steps block
+    nextStepsTitle: "Следующие шаги: проверьте и углубите знания о GPS",
+    nextSteps: [
+      {
+        title: "Проверьте точность вашего устройства в реальном времени",
+        desc: "Измерьте радиус горизонтальной погрешности GPS, спутниковый HDOP и скорость в нашем мониторе точности GPS.",
+        href: "/tools/gps-accuracy/"
+      },
+      {
+        title: "Оптимизируйте приём спутникового сигнала",
+        desc: "Узнайте практические аппаратные и средовые способы снизить погрешность до 3 метров в руководстве по повышению точности GPS.",
+        href: "/guides/improve-gps-accuracy/"
+      },
+      {
+        title: "Устраните ошибки неверной геолокации",
+        desc: "Разберитесь, почему карты иногда указывают точку в нескольких километрах от вас, в нашем руководстве по устранению неверного местоположения.",
+        href: "/guides/wrong-location/"
+      }
+    ],
+
+    connectedGuides: "🔗 Связанные руководства и инструменты",
+    tool1Title: "Поиск GPS-координат",
+    tool1Desc: "Живая спутниковая телеметрия",
+    tool2Title: "Монитор точности GPS",
+    tool2Desc: "Проверка радиуса погрешности",
+    tool3Title: "Калькулятор высоты",
+    tool3Desc: "Спутниковые модели высот",
+    tool4Title: "Сравнение GPS и IP",
+    tool4Desc: "Спутники vs сетевая геолокация"
   }
 };
 
@@ -372,7 +768,7 @@ const c = translations[lang] || translations.en;
   h1={c.h1}
   subtitle={c.subtitle}
   section="guides"
-  sectionLabel={lang === 'es' ? 'Guías Educativas' : lang === 'fr' ? 'Guides Pédagogiques' : lang === 'de' ? 'Fachratgeber' : lang === 'pt' ? 'Guias Educativos' : lang === 'hi' ? 'शैक्षिक गाइड' : lang === 'id' ? 'Panduan Edukasi' : 'Educational Guides'}
+  sectionLabel={lang === 'es' ? 'Guías Educativas' : lang === 'fr' ? 'Guides Pédagogiques' : lang === 'de' ? 'Fachratgeber' : lang === 'pt' ? 'Guias Educativos' : lang === 'hi' ? 'शैक्षिक गाइड' : lang === 'id' ? 'Panduan Edukasi' : lang === 'it' ? 'Guide Educative' : lang === 'ja' ? '解説ガイド' : lang === 'ru' ? 'Обучающие руководства' : 'Educational Guides'}
   readTime="9 min"
   publishDate="2026-09-15"
   modifiedDate="2026-10-30"
@@ -471,8 +867,8 @@ const c = translations[lang] || translations.en;
   {c.pRelativity3 && <p>{c.pRelativity3}</p>}
 
   <h2>{c.h2Wgs84}</h2>
-  <p set:html={localizeHtml(c.pWgs84, lang)}></p>
-  <p set:html={localizeHtml(c.pWgs84_2, lang)}></p>
+  <p set:html={localizeHtml(c.pWgs84_1 || c.pWgs84, lang)}></p>
+  {c.pWgs84_2 && <p set:html={localizeHtml(c.pWgs84_2, lang)}></p>}
 
   {c.commonMistakesTitle && (
     <div style="margin: var(--space-10) 0;">

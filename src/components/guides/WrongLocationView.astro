@@ -670,6 +670,288 @@ const translations: Record<string, any> = {
     tool3Desc: "Perbandingan teknis",
     tool4Title: "Lokasi IP Saya",
     tool4Desc: "Periksa gateway jaringan"
+  },
+  it: {
+    title: "Perché la mia posizione è sbagliata? Guida completa | MyLocationLab",
+    description: "In breve: Una posizione errata è causata dal routing VPN, da database di indirizzi IP dell'ISP associati a data center lontani o da record BSSID obsoleti del router Wi-Fi. Ecco come risolvere.",
+    h1: "Perché la mia posizione è sbagliata? Guida completa alla risoluzione",
+    subtitle: "Scopri le cause principali di una geolocalizzazione imprecisa, degli errori di routing IP dell'ISP e dei BSSID Wi-Fi obsoleti, e come correggerli.",
+
+    inShort: "In breve: Il tuo dispositivo mostra una posizione errata quando una VPN attiva instrada la connessione attraverso un server lontano, quando il tuo ISP assegna un blocco IP registrato presso un hub regionale distante 5-50 km, oppure quando i database globali associano l'indirizzo MAC del tuo router Wi-Fi alla sua precedente posizione fisica.",
+
+    takeawaysTitle: "Punti chiave",
+    takeaways: [
+      "I computer desktop sono privi di chip GPS satellitare e si affidano ai database IP dell'ISP, che spesso collocano gli utenti con uno scarto di 5-50 km.",
+      "Le VPN cifrano e instradano il traffico tramite server remoti, mascherando completamente la vera geolocalizzazione IP.",
+      "Spostare un router Wi-Fi mantiene la sua vecchia posizione fisica nei database BSSID globali finché non viene aggiornata dalle scansioni degli smartphone.",
+      "Le autorizzazioni del browser spesso impostano in modo predefinito «Posizione approssimativa», applicando un raggio di imprecisione artificiale di 2-5 km.",
+      "Puoi confrontare il routing di rete con i sensori hardware verificando la tua posizione in tempo reale."
+    ],
+
+    pIntro1: "Hai mai aperto un sito web o un'app scoprendo che crede tu sia a centinaia di chilometri di distanza, in un'altra città, regione o addirittura in un altro Paese? Testare la connessione con il nostro strumento <a href='/ip/'>La mia posizione IP</a> rivela subito quale nodo di rete viene rilevato.",
+    pIntro2: "I problemi di posizione errata sono tra gli inconvenienti tecnici più frequenti sul web. Poiché i dispositivi moderni determinano la posizione tramite GPS, ripetitori cellulari, database Wi-Fi e routing IP, un solo segnale obsoleto può falsare la tua posizione. Scopri le differenze tra metodi hardware e di rete nella nostra guida <a href='/comparisons/gps-vs-ip-location/'>GPS vs posizione IP</a>.",
+
+    calloutBadge: "🔍 Diagnosi in tempo reale",
+    calloutTitle: "Confronta la geolocalizzazione GPS e IP",
+    calloutDesc: "Controlla quale posizione restituisce il browser rispetto al tuo indirizzo IP esterno per capire se il problema riguarda l'hardware o la rete.",
+    calloutBtn: "Verifica posizione IP →",
+
+    h2Reasons: "1. I 5 motivi più comuni per cui la posizione è sbagliata",
+    r1Title: "VPN attiva o tunnel proxy aziendale",
+    r1Desc: "Se hai una VPN o un proxy attivo, il traffico esce attraverso un data center remoto. I siti che effettuano query IP vedranno la città del data center anziché le tue coordinate fisiche. Per saperne di più sulla precisione di rete, leggi la nostra analisi su <a href='/guides/ip-geolocation-accuracy/'>precisione e limiti della geolocalizzazione IP</a>.",
+    r2Title: "Computer desktop privo di GPS hardware",
+    r2Desc: "I PC desktop e le workstation cablate non dispongono di chip GPS satellitari. Si affidano interamente ai database IP dell'ISP, che mappano i blocchi IP solo al centro di distribuzione telecomunicazioni più vicino, spesso a 5-50 km di distanza. Per verificare invece la tua antenna satellitare, visita <a href='/gps/'>La mia posizione GPS</a>.",
+    r3Title: "Database BSSID dei router Wi-Fi obsoleti (router spostati)",
+    r3Desc: "Quando cambi casa o acquisti un router Wi-Fi usato, i database globali di posizionamento continuano ad associare l'indirizzo MAC del router (<a href='/glossary/#bssid'>BSSID</a>) al vecchio indirizzo fisico finché non viene aggiornato dalle scansioni degli smartphone vicini.",
+    r4Title: "Autorizzazione «Posizione approssimativa» attiva",
+    r4Desc: "I browser su iOS e Android usano «Posizione approssimativa» per impostazione predefinita se si rifiutano i permessi precisi, creando uno scarto intenzionale di 2-5 km. Segui i passaggi della nostra guida <a href='/guides/improve-gps-accuracy/'>Come migliorare la precisione GPS</a> per ripristinare una precisione metrica.",
+    r5Title: "Riflessione multipath o simulazione della posizione",
+    r5Desc: "Nei centri urbani densi le riflessioni radio possono spostare la posizione di 50-200 metri. In alternativa, strumenti di test potrebbero avere provider di posizione fittizia attivi; scopri di più nella nostra guida su <a href='/guides/how-to-fake-or-mock-location/'>come falsificare o simulare la posizione</a>.",
+
+    h2Fixes: "2. Soluzioni passo dopo passo per dispositivo e piattaforma",
+    h3Chrome: "Risoluzione su Google Chrome (desktop e mobile)",
+    cStep1: "1. Fai clic sull'icona delle impostazioni/lucchetto a sinistra della barra degli indirizzi.",
+    cStep2: "2. Trova la voce Posizione e assicurati che sia impostata su Consenti.",
+    cStep3: "3. Se è bloccata, fai clic su «Ripristina autorizzazioni» e ricarica la pagina web.",
+    cStep4: "4. Su mobile, verifica che in Impostazioni Android > Posizione > Precisione della posizione di Google sia su ON.",
+    h3Safari: "Risoluzione su Apple Safari (iOS e macOS)",
+    sStep1: "1. Su iPhone: vai in Impostazioni > Privacy e sicurezza > Localizzazione.",
+    sStep2: "2. Tocca Siti web di Safari e seleziona «Mentre usi l'app».",
+    sStep3: "3. Attiva l'interruttore «Posizione esatta».",
+    sStep4: "4. Su Mac: vai in Impostazioni di Sistema > Privacy e sicurezza > Localizzazione e verifica che Safari sia autorizzato.",
+    h3Windows: "Risoluzione su Windows 10 / 11",
+    wStep1: "1. Apri Impostazioni Windows > Privacy e sicurezza > Posizione.",
+    wStep2: "2. Attiva Servizi di posizione e «Consenti alle app desktop di accedere alla posizione».",
+    wStep3: "3. Imposta la posizione in «Posizione predefinita» se il PC non dispone di scheda GPS.",
+
+    h2Router: "3. Come forzare l'aggiornamento di un router Wi-Fi spostato",
+    pRouter1: "Se ti sei trasferito di recente e la tua rete Wi-Fi continua a collocare i dispositivi nella vecchia abitazione:",
+    pRouter2: "Collega un telefono Android o un iPhone alla rete Wi-Fi, esci all'aperto con visuale libera del cielo, apri Google Maps o Apple Maps e attendi 5–10 minuti con un aggancio GPS stabile. Il telefono invierà passivamente la nuova associazione BSSID + GPS ai database di localizzazione globali (in genere aggiornati entro 48-72 ore).",
+
+    workedExampleTitle: "Esempio reale di risoluzione: il router Wi-Fi spostato",
+    workedExampleIntro: "Scenario: Una famiglia si trasferisce da Chicago a Denver portando con sé il router Wi-Fi esistente. Tutti i portatili connessi al Wi-Fi a Denver mostrano meteo e notizie locali di Chicago.",
+    workedExampleStep1: "Passo 1: Identificare la fonte. Gli smartphone su rete cellulare segnalano Denver, mentre i portatili su Wi-Fi segnalano Chicago.",
+    workedExampleStep2: "Passo 2: Diagnosi. Il BSSID (indirizzo MAC) del router è memorizzato nella cache dei database globali di localizzazione Wi-Fi con il vecchio indirizzo di Chicago.",
+    workedExampleStep3: "Passo 3: Soluzione. Un telefono Android connesso al Wi-Fi viene usato all'aperto per 10 minuti con posizione GPS attiva.",
+    workedExampleStep4: "Passo 4: Verifica. Entro 48 ore i servizi di localizzazione di Google aggiornano il record BSSID e tutti i portatili di casa risolvono subito la posizione su Denver.",
+
+    commonMistakesTitle: "Errori comuni durante la risoluzione dei problemi di posizione",
+    commonMistakes: [
+      { mistake: "Pensare che i server web possano leggere il GPS senza autorizzazione", explanation: "I browser impediscono rigorosamente l'accesso ai sensori hardware a meno che tu non faccia clic su Consenti nel popup di autorizzazione." },
+      { mistake: "Dimenticare una VPN aziendale attiva", explanation: "I portatili di lavoro spesso instradano il traffico in background attraverso gateway aziendali remoti in regioni o Paesi diversi." },
+      { mistake: "Svuotare la cache del browser invece di ripristinare i permessi", explanation: "La posizione è regolata dalle autorizzazioni per singolo sito e dal routing IP di rete, non dai cookie o dai file di cache temporanei." }
+    ],
+
+    faqs: [
+      { question: "Perché la mia posizione mostra un Paese completamente diverso?", answer: "Un tunnel VPN attivo, un proxy aziendale o un'estensione browser orientata alla privacy (come iCloud Private Relay o Tor) instrada la connessione tramite un nodo di uscita situato in un altro Paese." },
+      { question: "Perché il mio PC desktop dice che sono a 48 km (30 miglia) di distanza?", answer: "I computer desktop non dispongono di antenne GPS satellitari. Si basano esclusivamente sull'indirizzo IP pubblico del tuo ISP, che punta al punto di interscambio internet regionale o al gateway centrale." },
+      { question: "Posso impostare manualmente la mia posizione nel browser web?", answer: "Sì. Nei browser basati su Chromium (Chrome, Edge, Brave), apri gli Strumenti per sviluppatori (F12) > Altri strumenti > Sensori e seleziona «Posizione» per sovrascrivere latitudine e longitudine a scopo di test." }
+    ],
+
+    nextStepsTitle: "Prossimi passi",
+    nextSteps: [
+      { title: "Verifica la tua geolocalizzazione IP", href: "/ip/", desc: "Controlla quale città, ISP e nodo di routing di rete la tua connessione mostra al mondo." },
+      { title: "Migliora la precisione GPS", href: "/guides/improve-gps-accuracy/", desc: "Scopri come ottimizzare i sensori hardware ed eliminare gli errori multipath satellitari." },
+      { title: "Guida GPS vs posizione IP", href: "/comparisons/gps-vs-ip-location/", desc: "Esplora le differenze tecniche tra trilaterazione satellitare e tabelle GeoIP." }
+    ],
+
+    connectedGuides: "🔗 Guide e diagnostica correlate",
+    tool1Title: "Migliora precisione GPS",
+    tool1Desc: "Calibrazione hardware e sensori",
+    tool2Title: "Precisione geolocalizzazione IP",
+    tool2Desc: "Come funzionano i database GeoIP",
+    tool3Title: "Geolocalizzazione GPS vs IP",
+    tool3Desc: "Satellite vs ricerca di rete",
+    tool4Title: "La mia posizione IP",
+    tool4Desc: "Ispeziona il gateway di rete"
+  },
+  ja: {
+    title: "現在地が間違っている原因は？完全修正ガイド | MyLocationLab",
+    description: "結論：現在地がずれる原因は、VPNルーティング、離れたデータセンターに紐付いたISPのIPアドレスデータベース、または古いWi-FiルーターのBSSID情報です。解決方法を解説します。",
+    h1: "現在地が間違っている原因は？完全トラブルシューティングガイド",
+    subtitle: "不正確な位置情報、ISPのIPルーティングの不一致、古いWi-FiルーターのBSSIDなどの根本原因と修正方法を解説します。",
+
+    inShort: "結論：VPNが有効で遠いサーバーを経由している場合、ISPが5〜50km離れた地域データハブに登録されたIPブロックを割り当てている場合、またはグローバルデータベースがWi-FiルーターのMACアドレスを以前の設置場所と紐付けたままにしている場合に、端末は誤った位置を表示します。",
+
+    takeawaysTitle: "重要なポイント",
+    takeaways: [
+      "デスクトップPCには衛星GPSチップがなく、ISPのIPデータベースに依存するため、通常5〜50kmの誤差が生じます。",
+      "VPNは通信を暗号化してリモートサーバー経由でルーティングするため、実際のIP位置情報が完全に隠されます。",
+      "Wi-Fiルーターを移動しても、スマートフォンのスキャンで更新されるまでグローバルBSSIDデータベースには旧住所が残ります。",
+      "ブラウザの権限設定は「おおよその位置情報」が既定になっていることが多く、意図的に2〜5kmの誤差半径が加えられます。",
+      "実際の測位結果と比較することで、ネットワークのルーティングとハードウェアセンサーの違いを切り分けられます。"
+    ],
+
+    pIntro1: "ウェブサイトやアプリを開いたとき、何百キロも離れた別の都市や地域、さらには別の国にいると表示されたことはありませんか？<a href='/ip/'>マイIP位置情報ツール</a>で接続を確認すると、現在どのネットワークハブが検出されているかすぐに分かります。",
+    pIntro2: "現在地の誤認識は、ウェブ利用者が遭遇する最も多い技術トラブルの一つです。現代の端末はGPS、基地局、Wi-Fiデータベース、IPルーティングを組み合わせて位置を特定するため、古い信号が1つあるだけで結果が歪むことがあります。ハードウェア方式とネットワーク方式の違いは<a href='/comparisons/gps-vs-ip-location/'>GPSとIP位置情報の比較ガイド</a>をご覧ください。",
+
+    calloutBadge: "🔍 リアルタイム診断",
+    calloutTitle: "GPS位置情報とIP位置情報を比較",
+    calloutDesc: "ブラウザが返す位置と外部IPアドレスの位置を比較し、原因がハードウェア側かネットワーク側かを特定しましょう。",
+    calloutBtn: "IP位置情報を確認 →",
+
+    h2Reasons: "1. 現在地が間違って表示される主な5つの原因",
+    r1Title: "VPNまたは企業プロキシが有効になっている",
+    r1Desc: "VPNやプロキシが有効な場合、通信はリモートのデータセンター経由で外部に出ます。IP検索を行うサイトには物理的な座標ではなくデータセンターの都市が表示されます。ネットワーク精度の詳細は<a href='/guides/ip-geolocation-accuracy/'>IP位置情報の精度と限界</a>をご覧ください。",
+    r2Title: "ハードウェアGPSのないデスクトップPC",
+    r2Desc: "デスクトップPCや有線ワークステーションには衛星GPSチップがありません。ISPのIPデータベースのみに依存しており、多くの場合5〜50km離れた最寄りの通信拠点にマッピングされます。衛星アンテナ側の位置を確認するには<a href='/gps/'>マイGPS位置情報</a>をご利用ください。",
+    r3Title: "古いWi-FiルーターのBSSIDデータベース（引っ越し後）",
+    r3Desc: "引っ越しや中古のWi-Fiルーターの購入後、近くのスマートフォンによるスキャンで更新されるまで、グローバル測位データベースはルーターのMACアドレス（<a href='/glossary/#bssid'>BSSID</a>）を古い住所に紐付け続けます。",
+    r4Title: "「おおよその位置情報」の権限が有効",
+    r4Desc: "iOSやAndroidのブラウザは、正確な位置情報の許可が拒否されると既定で「おおよその位置情報」を使用し、意図的に2〜5kmの誤差を加えます。メートル単位の精度を取り戻すには<a href='/guides/improve-gps-accuracy/'>GPS精度を改善する方法</a>の手順をお試しください。",
+    r5Title: "マルチパス反射や位置情報のモック（偽装）",
+    r5Desc: "高層ビルが密集する都市部では、電波の反射で位置が50〜200メートルずれることがあります。また、検証ツールでモックプロバイダーが有効な場合もあります。詳細は<a href='/guides/how-to-fake-or-mock-location/'>位置情報を偽装・モックする方法</a>をご参照ください。",
+
+    h2Fixes: "2. デバイス・プラットフォーム別の手順",
+    h3Chrome: "Google Chromeでの修正（PC・モバイル）",
+    cStep1: "1. アドレスバー左側の設定／鍵アイコンをクリックします。",
+    cStep2: "2. 「位置情報」を見つけて「許可」に設定します。",
+    cStep3: "3. ブロックされている場合は「権限をリセット」をクリックしてページを再読み込みします。",
+    cStep4: "4. モバイルでは、Androidの「設定」>「位置情報」>「Google 位置情報の精度」がオンになっていることを確認します。",
+    h3Safari: "Apple Safariでの修正（iOS・macOS）",
+    sStep1: "1. iPhoneの場合：「設定」>「プライバシーとセキュリティ」>「位置情報サービス」を開きます。",
+    sStep2: "2. 「SafariのWebサイト」をタップし、「このAppの使用中」を選択します。",
+    sStep3: "3. 「正確な位置情報」のトグルをオンにします。",
+    sStep4: "4. Macの場合：「システム設定」>「プライバシーとセキュリティ」>「位置情報サービス」でSafariが許可されているか確認します。",
+    h3Windows: "Windows 10 / 11での修正",
+    wStep1: "1. Windowsの「設定」>「プライバシーとセキュリティ」>「位置情報」を開きます。",
+    wStep2: "2. 「位置情報サービス」および「デスクトップアプリに位置情報へのアクセスを許可する」を有効にします。",
+    wStep3: "3. PCにGPSカードがない場合は「既定の場所」で標準の位置を設定します。",
+
+    h2Router: "3. 移動したWi-Fiルーターの情報を強制更新する方法",
+    pRouter1: "最近引っ越したにもかかわらず、Wi-Fi接続時に以前の住所が表示される場合：",
+    pRouter2: "Android端末またはiPhoneをそのWi-Fiに接続したまま、空が開けた屋外へ出てGoogle MapsまたはApple Mapsを開き、強いGPSロック状態で5〜10分待ちます。スマートフォンが新しいBSSIDとGPSの組み合わせをグローバル位置情報データベースへ自動的に送信します（通常48〜72時間以内に反映されます）。",
+
+    workedExampleTitle: "実際の解決事例：引っ越し後のWi-Fiルーター",
+    workedExampleIntro: "状況：ある家族がシカゴからデンバーへ引っ越し、既存のWi-Fiルーターをそのまま使い始めました。デンバーでWi-Fiに接続したすべてのノートPCで、天気や地域ニュースがシカゴのものになります。",
+    workedExampleStep1: "ステップ1：原因箇所の特定。モバイル回線のスマホはデンバーを表示する一方、Wi-Fi接続のノートPCはシカゴを表示しています。",
+    workedExampleStep2: "ステップ2：診断。ルーターのBSSID（MACアドレス）がグローバルWi-Fi位置データベースに旧住所（シカゴ）でキャッシュされています。",
+    workedExampleStep3: "ステップ3：対処。Wi-Fiに接続したAndroid端末をGPS有効状態で屋外にて10分間使用します。",
+    workedExampleStep4: "ステップ4：確認。48時間以内にGoogleの位置情報サービスがBSSIDレコードを更新し、自宅のノートPCがすべてデンバーを示すようになりました。",
+
+    commonMistakesTitle: "トラブルシューティングでよくある間違い",
+    commonMistakes: [
+      { mistake: "ウェブサーバーは許可なしでGPSを読めると考えること", explanation: "ブラウザは、権限プロンプトで「許可」をクリックしない限りハードウェアセンサーへのアクセスを厳格に禁止しています。" },
+      { mistake: "会社のVPNが有効なのを忘れること", explanation: "業務用ノートPCは、別の地域や国にある企業ゲートウェイを経由してバックグラウンド通信を行っていることがよくあります。" },
+      { mistake: "権限をリセットせずにブラウザのキャッシュだけ削除すること", explanation: "位置情報はCookieやキャッシュファイルではなく、オリジンごとのサイト権限とネットワークIPルーティングによって決まります。" }
+    ],
+
+    faqs: [
+      { question: "現在地がまったく別の国と表示されるのはなぜですか？", answer: "有効なVPNトンネル、企業プロキシ、またはiCloud Private RelayやTorなどのプライバシー保護拡張機能により、通信が他国の出口ノードを経由しているためです。" },
+      { question: "デスクトップPCが約48km（30マイル）離れた場所を表示するのはなぜですか？", answer: "デスクトップPCには衛星GPSアンテナがありません。ISPのパブリックIPアドレスのみを使用するため、地域のインターネットエクスチェンジや中央ゲートウェイの場所が返されます。" },
+      { question: "ブラウザで位置情報を手動設定できますか？", answer: "はい。Chromium系ブラウザ（Chrome、Edge、Brave）でデベロッパーツール（F12）> その他のツール > センサー を開き、「場所」でテスト用の緯度・経度を上書きできます。" }
+    ],
+
+    nextStepsTitle: "次のステップ",
+    nextSteps: [
+      { title: "IP位置情報をチェック", href: "/ip/", desc: "自分の接続が外部からどの都市・ISP・ルーティングハブとして見えているか確認します。" },
+      { title: "GPS精度を改善する", href: "/guides/improve-gps-accuracy/", desc: "ハードウェアセンサーの最適化とマルチパス誤差の軽減方法を学びます。" },
+      { title: "GPS vs IP位置情報ガイド", href: "/comparisons/gps-vs-ip-location/", desc: "衛星による三辺測量とGeoIPテーブルの技術的な違いを解説します。" }
+    ],
+
+    connectedGuides: "🔗 関連ガイド・診断ツール",
+    tool1Title: "GPS精度を改善",
+    tool1Desc: "ハードウェアとセンサーの調整",
+    tool2Title: "IP位置情報の精度",
+    tool2Desc: "GeoIPデータベースの仕組み",
+    tool3Title: "GPS vs IP位置情報",
+    tool3Desc: "衛星測位とネットワーク検索",
+    tool4Title: "マイIP位置情報",
+    tool4Desc: "ネットワークゲートウェイを確認"
+  },
+  ru: {
+    title: "Почему местоположение определяется неверно? Полное руководство | MyLocationLab",
+    description: "Кратко: Неверное местоположение возникает из-за маршрутизации VPN, баз данных IP-адресов провайдера (ISP), привязанных к удалённым дата-центрам, или устаревших записей BSSID Wi-Fi роутера. Рассказываем, как это исправить.",
+    h1: "Почему местоположение определяется неверно? Полное руководство по исправлению",
+    subtitle: "Разберитесь в причинах неточной геолокации, несоответствиях маршрутизации IP провайдера (ISP) и устаревших записях BSSID Wi-Fi роутеров, а также узнайте, как всё исправить.",
+
+    inShort: "Кратко: Ваше устройство показывает неверное местоположение, когда активный VPN перенаправляет трафик через удалённый сервер, когда интернет-провайдер (ISP) выдаёт блок IP-адресов, зарегистрированный на региональный дата-центр в 5–50 км от вас, или когда глобальные базы данных связывают MAC-адрес вашего Wi-Fi роутера с его прежним физическим адресом.",
+
+    takeawaysTitle: "Главное",
+    takeaways: [
+      "Настольные ПК не имеют спутниковых чипов GPS и полагаются на базы IP провайдера (ISP), которые нередко ошибаются на 5–50 км.",
+      "VPN шифрует и направляет трафик через удалённые серверы, полностью скрывая вашу реальную IP-геолокацию.",
+      "При переносе Wi-Fi роутера его старые координаты сохраняются в глобальных базах BSSID, пока не обновятся данными со смартфонов.",
+      "В настройках разрешений браузера часто по умолчанию включена «Приблизительная геолокация», задающая искусственное смещение на 2–5 км.",
+      "Вы можете сравнить маршрутизацию сети с аппаратными датчиками, проверив текущее определение координат."
+    ],
+
+    pIntro1: "Открывали ли вы сайт или приложение, которые вдруг считали, что вы находитесь за сотни километров — в другом городе, регионе или даже стране? Проверка соединения с помощью нашего инструмента <a href='/ip/'>Моё местоположение по IP</a> сразу покажет, какой сетевой узел обнаруживается.",
+    pIntro2: "Ошибки геолокации — одна из самых частых технических проблем пользователей. Поскольку современные устройства определяют координаты по GPS, вышкам сотовой связи, базам Wi-Fi и маршрутизации IP, один устаревший сигнал способен исказить результат. О различиях аппаратных и сетевых методов читайте в нашем руководстве <a href='/comparisons/gps-vs-ip-location/'>GPS и геолокация по IP</a>.",
+
+    calloutBadge: "🔍 Диагностика в реальном времени",
+    calloutTitle: "Сравните геолокацию по GPS и по IP",
+    calloutDesc: "Проверьте, какие координаты возвращает браузер в сравнении с вашим внешним IP-адресом, чтобы понять, связана ли проблема с оборудованием или сетью.",
+    calloutBtn: "Проверить местоположение по IP →",
+
+    h2Reasons: "1. Пять самых частых причин неверного местоположения",
+    r1Title: "Активный VPN или корпоративный прокси-туннель",
+    r1Desc: "Если у вас включён VPN или прокси, трафик выходит в сеть через удалённый дата-центр. Сайты, выполняющие поиск по IP, увидят город этого дата-центра, а не ваши реальные координаты. Подробнее о точности сетей читайте в нашем разборе <a href='/guides/ip-geolocation-accuracy/'>точности и ограничений IP-геолокации</a>.",
+    r2Title: "Настольный компьютер без аппаратного GPS",
+    r2Desc: "В настольных ПК и проводных рабочих станциях нет спутниковых чипов GPS. Они полностью зависят от баз IP провайдера (ISP), которые сопоставляют блоки адресов с ближайшим узлом связи — нередко в 5–50 км от вас. Чтобы проверить спутниковую антенну, откройте <a href='/gps/'>Моё местоположение по GPS</a>.",
+    r3Title: "Устаревшие базы BSSID Wi-Fi роутеров (перевезённый роутер)",
+    r3Desc: "При переезде или покупке подержанного Wi-Fi роутера глобальные базы позиционирования продолжают связывать его MAC-адрес (<a href='/glossary/#bssid'>BSSID</a>) со старым физическим адресом, пока запись не обновят сканирования смартфонов поблизости.",
+    r4Title: "Включено разрешение «Приблизительная геолокация»",
+    r4Desc: "Браузеры на iOS и Android по умолчанию используют «Приблизительную геолокацию», если точный доступ отклонён, намеренно добавляя смещение 2–5 км. Следуйте шагам из руководства <a href='/guides/improve-gps-accuracy/'>Как повысить точность GPS</a>, чтобы вернуть точность до нескольких метров.",
+    r5Title: "Многолучевое отражение сигнала или подмена координат",
+    r5Desc: "В плотной городской застройке отражения радиосигнала могут смещать позицию на 50–200 метров. Кроме того, в инструментах тестирования могут быть активны фиктивные провайдеры координат; подробнее об этом — в руководстве <a href='/guides/how-to-fake-or-mock-location/'>как подменить или имитировать местоположение</a>.",
+
+    h2Fixes: "2. Пошаговое исправление по устройствам и платформам",
+    h3Chrome: "Исправление в Google Chrome (ПК и смартфоны)",
+    cStep1: "1. Нажмите значок настроек или замка слева от адресной строки.",
+    cStep2: "2. Найдите пункт «Местоположение» и убедитесь, что выбрано «Разрешить».",
+    cStep3: "3. Если доступ заблокирован, нажмите «Сбросить разрешения» и перезагрузите страницу.",
+    cStep4: "4. На смартфоне убедитесь, что в Android открыт путь Настройки > Местоположение > Точность геолокации Google и функция включена.",
+    h3Safari: "Исправление в Apple Safari (iOS и macOS)",
+    sStep1: "1. На iPhone: откройте Настройки > Конфиденциальность и безопасность > Службы геолокации.",
+    sStep2: "2. Нажмите «Сайты Safari» и выберите «При использовании приложения».",
+    sStep3: "3. Включите переключатель «Точная геопозиция».",
+    sStep4: "4. На Mac: откройте Системные настройки > Конфиденциальность и безопасность > Службы геолокации и проверьте, что доступ для Safari разрешён.",
+    h3Windows: "Исправление в Windows 10 / 11",
+    wStep1: "1. Откройте Параметры Windows > Конфиденциальность и защита > Расположение.",
+    wStep2: "2. Включите службы определения местоположения и пункт «Разрешить классическим приложениям доступ к расположению».",
+    wStep3: "3. Задайте координаты в разделе «Расположение по умолчанию», если на ПК нет модуля GPS.",
+
+    h2Router: "3. Как принудительно обновить координаты перевезённого Wi-Fi роутера",
+    pRouter1: "Если вы недавно переехали, а ваша Wi-Fi сеть по-прежнему определяет устройства по старому адресу:",
+    pRouter2: "Подключите Android-смартфон или iPhone к этой сети Wi-Fi, выйдите на улицу с открытым видом на небо, откройте Google Maps или Apple Maps и подождите 5–10 минут при уверенном сигнале GPS. Телефон в фоновом режиме отправит новую связку BSSID + GPS в глобальные базы геолокации (обновление обычно занимает 48–72 часа).",
+
+    workedExampleTitle: "Реальный пример диагностики: перевезённый Wi-Fi роутер",
+    workedExampleIntro: "Сценарий: Семья переезжает из Чикаго в Денвер и забирает с собой прежний Wi-Fi роутер. Все ноутбуки, подключённые к Wi-Fi в Денвере, показывают погоду и местные новости Чикаго.",
+    workedExampleStep1: "Шаг 1: Выявление источника. Смартфоны через мобильную сеть показывают Денвер, а ноутбуки по Wi-Fi — Чикаго.",
+    workedExampleStep2: "Шаг 2: Диагноз. BSSID (MAC-адрес) роутера закэширован в глобальных базах Wi-Fi геолокации со старым адресом в Чикаго.",
+    workedExampleStep3: "Шаг 3: Решение. Android-смартфон, подключённый к Wi-Fi, используют на улице 10 минут с включённым GPS.",
+    workedExampleStep4: "Шаг 4: Проверка. В течение 48 часов службы геолокации Google обновляют запись BSSID, и все домашние ноутбуки сразу начинают определяться в Денвере.",
+
+    commonMistakesTitle: "Частые ошибки при диагностике местоположения",
+    commonMistakes: [
+      { mistake: "Считать, что сайты могут читать GPS без разрешения", explanation: "Браузеры строго блокируют доступ к аппаратным датчикам, пока вы явно не нажмёте «Разрешить» в запросе." },
+      { mistake: "Забыть об активном корпоративном VPN", explanation: "Рабочие ноутбуки часто направляют фоновый трафик через удалённые шлюзы компании в других регионах или странах." },
+      { mistake: "Очищать кэш браузера вместо сброса разрешений", explanation: "Определение местоположения регулируется разрешениями для каждого сайта и маршрутизацией IP, а не cookie или временными файлами кэша." }
+    ],
+
+    faqs: [
+      { question: "Почему моё местоположение показывает совсем другую страну?", answer: "Активный VPN-туннель, корпоративный прокси или ориентированное на конфиденциальность расширение (например, iCloud Private Relay или Tor) направляют ваш трафик через выходной узел в другой стране." },
+      { question: "Почему настольный ПК показывает, что я примерно в 48 км (30 милях) от реального места?", answer: "У настольных компьютеров нет спутниковой антенны GPS. Они используют только публичный IP-адрес провайдера (ISP), который указывает на региональную точку обмена трафиком или центральный шлюз." },
+      { question: "Можно ли вручную задать местоположение в браузере?", answer: "Да. В браузерах на базе Chromium (Chrome, Edge, Brave) откройте Инструменты разработчика (F12) > Дополнительные инструменты > Датчики и выберите «Местоположение», чтобы переопределить широту и долготу для тестирования." }
+    ],
+
+    nextStepsTitle: "Следующие шаги",
+    nextSteps: [
+      { title: "Проверьте свою IP-геолокацию", href: "/ip/", desc: "Узнайте, какой город, провайдер (ISP) и узел маршрутизации видят сайты при вашем подключении." },
+      { title: "Повысьте точность GPS", href: "/guides/improve-gps-accuracy/", desc: "Узнайте, как настроить аппаратные датчики и устранить ошибки многолучевого отражения." },
+      { title: "Руководство: GPS и геолокация по IP", href: "/comparisons/gps-vs-ip-location/", desc: "Изучите технические различия между спутниковой трилатерацией и таблицами GeoIP." }
+    ],
+
+    connectedGuides: "🔗 Связанные руководства и диагностика",
+    tool1Title: "Повысить точность GPS",
+    tool1Desc: "Калибровка оборудования и датчиков",
+    tool2Title: "Точность IP-геолокации",
+    tool2Desc: "Как работают базы GeoIP",
+    tool3Title: "Геолокация по GPS и IP",
+    tool3Desc: "Спутники vs сетевой поиск",
+    tool4Title: "Моё местоположение по IP",
+    tool4Desc: "Проверка сетевого шлюза"
   }
 };
 
@@ -683,7 +965,7 @@ const c = translations[lang] || translations.en;
   h1={c.h1}
   subtitle={c.subtitle}
   section="guides"
-  sectionLabel={lang === 'es' ? 'Guías Prácticas' : lang === 'fr' ? 'Guides Pratiques' : lang === 'de' ? 'Praxis-Leitfäden' : lang === 'pt' ? 'Guias Práticos' : lang === 'hi' ? 'मार्गदर्शिका' : lang === 'id' ? 'Panduan Praktis' : 'Practical Guides'}
+  sectionLabel={lang === 'es' ? 'Guías Prácticas' : lang === 'fr' ? 'Guides Pratiques' : lang === 'de' ? 'Praxis-Leitfäden' : lang === 'pt' ? 'Guias Práticos' : lang === 'hi' ? 'मार्गदर्शिका' : lang === 'id' ? 'Panduan Praktis' : lang === 'it' ? 'Guide Pratiche' : lang === 'ja' ? '実践ガイド' : lang === 'ru' ? 'Практические руководства' : 'Practical Guides'}
   readTime="7 min"
   publishDate="2026-09-15"
   modifiedDate="2026-09-22"

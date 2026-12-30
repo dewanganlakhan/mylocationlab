@@ -1015,15 +1015,21 @@ const t = translations[lang] || translations.en;
     const valtEl = document.getElementById('acc-valt');
     const coordsEl = document.getElementById('acc-coords');
 
+    function setStatus(color, text, glow = false) {
+      if (!statusIndicator) return;
+      statusIndicator.textContent = '';
+      const dot = document.createElement('span');
+      dot.style.cssText = `width: 10px; height: 10px; border-radius: 50%; background: ${color};${glow ? ` box-shadow: 0 0 8px ${color};` : ''}`;
+      statusIndicator.append(dot, document.createTextNode(` ${text}`));
+    }
+
     function startTracking() {
       if (!navigator.geolocation) {
         alert('Geolocation is not supported by your browser.');
         return;
       }
 
-      if (statusIndicator) {
-        statusIndicator.innerHTML = `<span style="width: 10px; height: 10px; border-radius: 50%; background: #00d4ff; box-shadow: 0 0 8px #00d4ff;"></span> ${tData.statusAcquiring}`;
-      }
+      setStatus('#00d4ff', tData.statusAcquiring, true);
 
       watchId = navigator.geolocation.watchPosition(
         (pos) => {
@@ -1106,14 +1112,10 @@ const t = translations[lang] || translations.en;
             }
           }
 
-          if (statusIndicator) {
-            statusIndicator.innerHTML = `<span style="width: 10px; height: 10px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981;"></span> ${tData.statusActive}`;
-          }
+          setStatus('#10b981', tData.statusActive, true);
         },
         (err) => {
-          if (statusIndicator) {
-            statusIndicator.innerHTML = `<span style="width: 10px; height: 10px; border-radius: 50%; background: #ef4444;"></span> ${err.message}`;
-          }
+          setStatus('#ef4444', err?.message || 'Unable to acquire location.');
         },
         { enableHighAccuracy: true, maximumAge: 1000, timeout: 15000 }
       );
@@ -1129,9 +1131,7 @@ const t = translations[lang] || translations.en;
       }
       if (startBtn) startBtn.style.display = 'inline-flex';
       if (stopBtn) stopBtn.style.display = 'none';
-      if (statusIndicator) {
-        statusIndicator.innerHTML = `<span style="width: 10px; height: 10px; border-radius: 50%; background: #64748b;"></span> ${tData.statusStandby}`;
-      }
+      setStatus('#64748b', tData.statusStandby);
     }
 
     if (startBtn) startBtn.addEventListener('click', startTracking);

@@ -712,6 +712,306 @@ const translations: Record<string, any> = {
     tool3Desc: "Perbedaan akurasi",
     tool4Title: "Cari Alamat Jalan",
     tool4Desc: "Ubah GPS jadi alamat"
+  },
+  it: {
+    title: "Come Migliorare la Precisione del GPS su Qualsiasi Dispositivo | MyLocationLab",
+    description: "In breve: Migliora la precisione GPS sotto i 3 metri attivando Posizione esatta, mantenendo attivo il Wi-Fi per l'A-GPS ed evitando i riflessi dei canyon urbani.",
+    h1: "Come Migliorare la Precisione del GPS su iPhone, Android e Desktop",
+    subtitle: "Passaggi pratici per eliminare le interferenze multipath, calibrare la bussola interna e ottimizzare le prestazioni GNSS del dispositivo.",
+
+    inShort: "In breve: Puoi migliorare la precisione GPS del dispositivo da oltre 50 metri a meno di 3 metri attivando 'Posizione esatta' nei permessi del browser e del sistema operativo, mantenendo il Wi-Fi attivo per l'Assisted GPS (A-GPS), calibrando la bussola con un movimento a forma di 8 e allontanandoti dai grattacieli in vetro riflettente.",
+
+    takeawaysTitle: "Punti Chiave",
+    takeaways: [
+      "La scansione Wi-Fi è essenziale per l'Assisted GPS (A-GPS); disattivarla costringe a un avvio a freddo dei satelliti che richiede minuti invece di un aggancio in 2 secondi.",
+      "I sistemi operativi usano spesso per impostazione predefinita la 'Posizione approssimativa' per tutelare la privacy, introducendo uno scarto intenzionale da 1 a 5 km.",
+      "I canyon urbani generano riflessioni multipath in cui le onde radio rimbalzano sul cemento, spostando il segnaposto di 50–200 metri.",
+      "Il movimento a forma di 8 ricalibra il magnetometro interno dello smartphone compensando le interferenze delle custodie magnetiche a portafoglio.",
+      "Puoi verificare in tempo reale il tuo reale cerchio di errore con il nostro monitor di precisione basato su browser."
+    ],
+
+    pIntro1: "Che tu stia navigando su strada, facendo geocaching o verificando l'antenna sulla nostra pagina <a href='/gps/'>La mia posizione GPS</a>, una lettura imprecisa può risultare frustrante. Gli smartphone moderni integrano chipset multi-GNSS in grado di raggiungere una precisione inferiore a 3 metri, ma spesso gli utenti subiscono errori da 50 a 500 metri.",
+    pIntro2: "Comprendere la fisica alla base è fondamentale: come spiegato nella nostra guida su <a href='/guides/how-gps-location-works/'>come funziona la posizione GPS</a>, i segnali satellitari percorrono 20.200 km attraverso l'atmosfera. Se le coordinate oscillano in modo irregolare, puoi effettuare un controllo incrociato con il nostro <a href='/tools/gps-accuracy/'>Monitor Precisione GPS</a> o seguire i passaggi per risolvere gli <a href='/guides/wrong-location/'>errori di posizione errata</a>.",
+
+    calloutBadge: "🎯 Diagnostica in Tempo Reale",
+    calloutTitle: "Testa la Tua Attuale Precisione GPS in Tempo Reale",
+    calloutDesc: "Misura istantaneamente la diluizione orizzontale della precisione (HDOP), l'incertezza della direzione e il raggio di aggancio delle coordinate del dispositivo.",
+    calloutBtn: "Apri Monitor Precisione →",
+
+    h2Wifi: "1. Attiva la Scansione Wi-Fi e Bluetooth (Assisted GPS / A-GPS)",
+    pWifi1: "È convinzione diffusa che disattivare il Wi-Fi faccia risparmiare batteria senza compromettere la precisione. In realtà, i sistemi operativi mobili si affidano fortemente all'<a href='/glossary/#a-gps'>Assisted GPS (A-GPS)</a> e al posizionamento Wi-Fi:",
+    wifiBullet1: "Time-to-First-Fix (TTFF) più rapido: con Wi-Fi o rete cellulare attivi, il telefono scarica via internet i parametri orbitali aggiornati dei satelliti in meno di 1,5 secondi, invece di attendere minuti per un avvio a freddo.",
+    wifiBullet2: "Fingerprinting ambientale BSSID: rilevare i beacon Wi-Fi vicini restringe la posizione a 10–25 metri negli ambienti chiusi dove i segnali satellitari non penetrano.",
+
+    h2Precise: "2. Attiva 'Posizione esatta' nei Permessi del Browser e del SO",
+    pPrecise: "I moderni sistemi operativi mobili includono opzioni di privacy che limitano i browser web alla 'Posizione approssimativa' (un raggio generico da 1 a 5 chilometri). Se la tua posizione risulta nel quartiere sbagliato, controlla la <a href='/glossary/#hdop'>Diluizione Orizzontale della Precisione (HDOP)</a> e assicurati che la modalità esatta sia attiva.",
+    iosTitle: "Apple iPhone e iPad (iOS 16 / 17 / 18)",
+    iosDesc: "Apri Impostazioni > Privacy e sicurezza > Localizzazione. Seleziona Siti web Safari (o Chrome). Assicurati che Consenti accesso alla posizione sia impostato su 'Mentre usi l'app' e attiva 'Posizione esatta'.",
+    androidTitle: "Dispositivi Android (Samsung, Pixel, Xiaomi)",
+    androidDesc: "Apri Impostazioni > Posizione > Autorizzazioni app. Tocca Chrome. Seleziona 'Consenti solo mentre l'app è in uso' e assicurati che 'Usa posizione esatta' sia attivo. Attiva inoltre Precisione posizione Google.",
+    macTitle: "macOS (Safari e Chrome)",
+    macDesc: "Vai su Impostazioni di Sistema > Privacy e sicurezza > Localizzazione. Assicurati che Localizzazione sia selezionata per il tuo browser.",
+    winTitle: "PC Windows 10 / 11",
+    winDesc: "Vai su Impostazioni > Privacy e sicurezza > Posizione. Attiva Servizi di posizione e abilita 'Consenti alle app desktop di accedere alla posizione'.",
+
+    h2Compass: "3. Calibra il Magnetometro (Bussola del Dispositivo)",
+    pCompass: "Quando l'indicatore di posizione nelle app di mappe mostra un fascio direzionale irregolare o ruota in modo imprevedibile, il magnetometro interno ha subito una deriva magnetica. Custodie metalliche e accessori magnetici a portafoglio sono cause frequenti.",
+    h3Fig8: "Tecnica di Ricalibrazione a Figura di 8:",
+    figStep1: "1. Apri l'applicazione di mappe o lo strumento di precisione nel browser.",
+    figStep2: "2. Tieni saldamente il telefono con il braccio disteso.",
+    figStep3: "3. Muovi fluidamente il dispositivo nell'aria disegnando un ampio 8 per tre-cinque volte.",
+    figStep4: "4. Osserva il cono blu della posizione: si restringerà immediatamente in un fascio direzionale mirato.",
+
+    h2Multipath: "4. Riduci le Riflessioni Multipath e l'Effetto Canyon Urbano",
+    pMultipath1: "Nei centri città con grattacieli, i segnali satellitari rimbalzano sugli edifici prima di raggiungere il telefono (canyon urbani). Il ricevitore interpreta il ritardo dei segnali riflessi come distanza aggiuntiva, distorcendo la posizione calcolata.",
+    pMultipath2: "Come risolvere: spostati verso un incrocio stradale aperto o un parco dove il ricevitore abbia una visuale libera del cielo. Evita di sostare direttamente sotto tettoie metalliche o chiome d'alberi fitte.",
+
+    workedExampleTitle: "Esempio Pratico di Risoluzione: L'Aggancio nel Canyon Urbano",
+    workedExampleIntro: "Scenario: un pedone nel centro di Manhattan nota che Google Maps lo posiziona a 85 metri di distanza, dentro un edificio per uffici dall'altro lato della strada.",
+    workedExampleStep1: "Passaggio 1: Verifica il raggio di precisione orizzontale. La diagnostica del browser riporta precisione = ±92 metri con HDOP = 4.2.",
+    workedExampleStep2: "Passaggio 2: Diagnosi. Un valore HDOP elevato conferma che la geometria satellitare è ostruita dai grattacieli su entrambi i lati del viale.",
+    workedExampleStep3: "Passaggio 3: Azione correttiva. Il pedone si sposta di 20 metri verso l'incrocio del viale e attiva la scansione Wi-Fi.",
+    workedExampleStep4: "Passaggio 4: Risultato. Il dispositivo aggancia 14 satelliti multi-costellazione + 3 beacon Wi-Fi BSSID. La precisione scende subito a ±3,2 metri.",
+
+    commonMistakesTitle: "Errori Comuni che Compromettono la Precisione GPS",
+    commonMistakes: [
+      { mistake: "Lasciare il Wi-Fi spento in modalità aereo", explanation: "Disattivare il Wi-Fi impedisce il download delle effemeridi A-GPS, obbligando il ricevitore a impiegare 2–5 minuti per calcolare le tabelle orbitali dai deboli segnali radio." },
+      { mistake: "Usare custodie spesse magnetiche o metalliche", explanation: "I magneti nelle custodie a portafoglio e nelle piastre per supporti auto distorcono direttamente il magnetometro a effetto Hall del telefono, alterando rilevamento della bussola e orientamento." },
+      { mistake: "Aspettarsi il segnale GPS satellitare al chiuso", explanation: "I segnali satellitari a microonde non attraversano cemento, armature in acciaio o vetri basso-emissivi. Al chiuso il posizionamento si basa su Wi-Fi e reti cellulari." }
+    ],
+
+    faqs: [
+      { question: "Perché la mia precisione GPS mostra un cerchio di 50 metri invece di individuarmi con esattezza?", answer: "Il cerchio blu ombreggiato rappresenta il raggio di confidenza al 68% del dispositivo. Un cerchio ampio indica un basso rapporto segnale-rumore dei satelliti, visibilità del cielo ostruita o che al browser è stato concesso solo il permesso 'Posizione approssimativa'." },
+      { question: "Il maltempo come pioggia intensa o neve peggiora la precisione GPS?", answer: "Sì, dense nubi temporalesche e acquazzoni violenti introducono un lieve ritardo troposferico e attenuazione del segnale, riducendo in genere la precisione di 1–3 metri, ma raramente causano la perdita completa del segnale." },
+      { question: "Perché la precisione GPS è migliore sugli smartphone moderni rispetto ai modelli più vecchi?", answer: "I telefoni moderni integrano GNSS a doppia frequenza (bande L1 + L5) e ricevono simultaneamente segnali da più costellazioni satellitari (GPS, Galileo, GLONASS, BeiDou) per filtrare le distorsioni ionosferiche." }
+    ],
+
+    nextStepsTitle: "Prossimi Passi",
+    nextSteps: [
+      { title: "Testa la Precisione GPS Live", href: "/tools/gps-accuracy/", desc: "Esegui un test hardware in tempo reale per misurare il raggio di precisione orizzontale e il margine di errore." },
+      { title: "Come Funziona la Posizione GPS", href: "/guides/how-gps-location-works/", desc: "Scopri la fisica orbitale degli impulsi orari atomici e la trilaterazione satellitare." },
+      { title: "Risolvi la Posizione Errata", href: "/guides/wrong-location/", desc: "Correggi le discrepanze persistenti causate dal routing ISP o da router Wi-Fi memorizzati nella cache." }
+    ],
+
+    h2Checklist: "5. Checklist Riepilogativa di Risoluzione",
+    thAction: "Azione",
+    thBenefit: "Beneficio Principale",
+    thTime: "Tempo Richiesto",
+    row1: ["Attiva scansione Wi-Fi / Bluetooth", "Riduce il tempo di aggancio satellitare da minuti a < 2 secondi", "10 secondi"],
+    row2: ["Attiva 'Posizione esatta' nel browser", "Migliora la precisione da ~3 km a < 3 metri", "30 secondi"],
+    row3: ["Esegui calibrazione a figura di 8", "Elimina deriva direzionale ed errori di rilevamento", "15 secondi"],
+    row4: ["Rimuovi custodie magnetiche", "Evita distorsioni del sensore magnetometro interno", "Immediato"],
+    row5: ["Spostati in spazio aperto / incrocio", "Elimina riflessioni multipath nei canyon urbani", "1–2 minuti"],
+
+    connectedGuides: "🔗 Guide e Diagnostiche Correlate",
+    tool1Title: "Correggi Posizione Errata",
+    tool1Desc: "Risolvi discrepanze di rete",
+    tool2Title: "Come Funziona il GPS",
+    tool2Desc: "Fisica della trilaterazione satellitare",
+    tool3Title: "GPS vs Geolocalizzazione IP",
+    tool3Desc: "Differenze di precisione spiegate",
+    tool4Title: "Trova il Mio Indirizzo",
+    tool4Desc: "Converti GPS in indirizzo stradale"
+  },
+  ja: {
+    title: "あらゆるデバイスでGPS精度を向上させる方法 | MyLocationLab",
+    description: "要点：正確な位置情報権限を有効にし、A-GPS用にWi-Fiスキャンをオンのままに保ち、ビル街の反射を避けることで、GPS精度を3メートル未満に向上させられます。",
+    h1: "iPhone・Android・PCでGPS精度を向上させる方法",
+    subtitle: "マルチパス干渉の除去、内蔵コンパスセンサーの校正、デバイスのGNSS性能を最適化するための実践的な手順。",
+
+    inShort: "要点：ブラウザとOSの権限で「正確な位置情報」を有効にし、Assisted GPS (A-GPS) 用にWi-Fiをオンに保ち、8の字動作でコンパスを校正し、ガラス張りの高層ビルから離れることで、GPS精度を50メートル以上から3メートル未満へ改善できます。",
+
+    takeawaysTitle: "重要なポイント",
+    takeaways: [
+      "Wi-FiスキャンはAssisted GPS (A-GPS) に不可欠です。無効にすると2秒で完了する測位が、数分かかるコールドスタートになります。",
+      "OSはプライバシー保護のためデフォルトで「おおよその位置情報」に設定されていることが多く、意図的に1〜5 kmの誤差が生じます。",
+      "高層ビル街（アーバンキャニオン）では電波がコンクリートに反射するマルチパスが発生し、ピンが50〜200メートルずれます。",
+      "8の字動作により、マグネット付き手帳型ケースなどの干渉を受けた内蔵磁気センサーを再校正できます。",
+      "ブラウザベースの精度モニターを使えば、実際の誤差円をリアルタイムで確認できます。"
+    ],
+
+    pIntro1: "ドライブのナビゲーションやジオキャッシング、あるいは<a href='/gps/'>自分のGPS位置情報ページ</a>でのアンテナ確認において、不正確な測位結果はストレスの原因になります。最新のスマートフォンは3メートル未満の精度を出せるマルチGNSSチップセットを搭載していますが、実際には50〜500メートルの誤差に悩まされることも少なくありません。",
+    pIntro2: "背後にある物理的な仕組みを理解することが重要です。<a href='/guides/how-gps-location-works/'>GPS位置情報の仕組み</a>ガイドで解説しているように、衛星信号は大気圏を通過して20,200 kmを移動します。座標が大きくぶれる場合は、<a href='/tools/gps-accuracy/'>GPS精度モニター</a>でクロスチェックするか、<a href='/guides/wrong-location/'>位置情報が間違うエラーの対処法</a>の手順に従ってください。",
+
+    calloutBadge: "🎯 ライブ診断",
+    calloutTitle: "現在のGPS精度をリアルタイムでテスト",
+    calloutDesc: "デバイスの水平精度低下率（HDOP）、方位の不確かさ、座標ロック半径を即座に測定します。",
+    calloutBtn: "精度モニターを開く →",
+
+    h2Wifi: "1. Wi-FiとBluetoothスキャンを有効にする（Assisted GPS / A-GPS）",
+    pWifi1: "Wi-Fiをオフにすると測位精度を落とさずにバッテリーを節約できるというのはよくある誤解です。実際には、モバイルOSは<a href='/glossary/#a-gps'>Assisted GPS (A-GPS)</a>とWi-Fi測位に大きく依存しています：",
+    wifiBullet1: "初回測位時間（TTFF）の高速化：Wi-Fiやモバイル通信が有効だと、スマートフォンはインターネット経由で最新の衛星軌道データを1.5秒未満でダウンロードでき、数分かかる衛星のコールドスタートを待たずに済みます。",
+    wifiBullet2: "BSSID環境フィンガープリンティング：近くのWi-Fiビーコンを検出することで、衛星信号が届かない屋内でも位置を10〜25メートルに絞り込めます。",
+
+    h2Precise: "2. ブラウザとOSの権限で「正確な位置情報」を有効にする",
+    pPrecise: "最新のモバイルOSには、Webブラウザを「おおよその位置情報」（1〜5 kmの概算半径）に制限するプライバシー設定があります。別の地区に表示される場合は、<a href='/glossary/#hdop'>水平精度低下率 (HDOP)</a> を確認し、正確な位置情報モードがオンになっているか確かめてください。",
+    iosTitle: "Apple iPhone・iPad（iOS 16 / 17 / 18）",
+    iosDesc: "「設定」>「プライバシーとセキュリティ」>「位置情報サービス」を開きます。「SafariのWebサイト」（またはChrome）を選び、位置情報の利用を「このAppの使用中」にして、「正確な位置情報」をオンにします。",
+    androidTitle: "Androidデバイス（Samsung、Pixel、Xiaomi）",
+    androidDesc: "「設定」>「位置情報」>「アプリの権限」を開きます。「Chrome」をタップし、「アプリの使用中のみ許可」を選択して「正確な位置情報を使用」をオンにします。あわせて「Googleの位置情報の精度」も有効にしてください。",
+    macTitle: "macOS（Safari・Chrome）",
+    macDesc: "「システム設定」>「プライバシーとセキュリティ」>「位置情報サービス」へ移動し、使用しているブラウザの位置情報サービスにチェックが入っていることを確認します。",
+    winTitle: "Windows 10 / 11 PC",
+    winDesc: "「設定」>「プライバシーとセキュリティ」>「位置情報」へ移動し、「位置情報サービス」と「デスクトップアプリが位置情報にアクセスできるようにする」をオンにします。",
+
+    h2Compass: "3. 磁気センサー（デバイスコンパス）を校正する",
+    pCompass: "地図アプリの位置インジケーターの方位ビームが不規則に揺れたり予測不能に回転したりする場合、内蔵磁気センサーに磁気ドリフトが生じています。金属製ケースやマグネット付きケースが主な原因です。",
+    h3Fig8: "8の字再校正の手順：",
+    figStep1: "1. 地図アプリまたはブラウザの精度ツールを開きます。",
+    figStep2: "2. 腕を伸ばしてスマートフォンをしっかりと持ちます。",
+    figStep3: "3. 空中で大きく8の字を描くように、3〜5回なめらかに動かします。",
+    figStep4: "4. 青い位置情報の扇形ビームが、即座に正確な方向へ細く収束することを確認します。",
+
+    h2Multipath: "4. マルチパス反射と高層ビル街の影響を軽減する",
+    pMultipath1: "高層ビルが立ち並ぶ都心部では、衛星信号が建物に反射してからスマートフォンに届きます（アーバンキャニオン）。受信機は遅れて届いた反射波を余分な距離と誤認し、計算上の位置が歪んでしまいます。",
+    pMultipath2: "対処法：受信機が空を遮られずに見渡せる広い交差点や公園へ移動してください。金属製のひさしや生い茂った木々の真下に立つのは避けましょう。",
+
+    workedExampleTitle: "実例トラブルシューティング：アーバンキャニオンでの測位",
+    workedExampleIntro: "シナリオ：マンハッタン中心部を歩く歩行者が、Googleマップ上で道路向かいのオフィスビル内（85メートルずれ）に表示されています。",
+    workedExampleStep1: "ステップ1：水平精度半径を確認。ブラウザ診断では精度 = ±92メートル、HDOP = 4.2と表示されています。",
+    workedExampleStep2: "ステップ2：原因診断。高いHDOP値は、通りの両側の高層ビルによって衛星の配置が遮られていることを示しています。",
+    workedExampleStep3: "ステップ3：改善対応。歩行者は交差点方向へ20メートル移動し、Wi-Fiスキャンをオンにしました。",
+    workedExampleStep4: "ステップ4：結果。デバイスが14基のマルチコンステレーション衛星と3つのWi-Fi BSSIDビーコンをロックし、精度は即座に±3.2メートルまで改善しました。",
+
+    commonMistakesTitle: "GPS精度を悪化させるよくある間違い",
+    commonMistakes: [
+      { mistake: "機内モードでWi-Fiをオフにしたままにする", explanation: "Wi-Fiを無効にするとA-GPSの軌道暦ダウンロードが妨げられ、微弱な電波から軌道表を計算するために2〜5分も待つことになります。" },
+      { mistake: "厚手のマグネット付き・金属製スマホケースを使う", explanation: "手帳型ケースの磁石や車載ホルダー用の金属プレートがホール効果磁気センサーを直接歪ませ、コンパスの方位やナビの向きを狂わせます。" },
+      { mistake: "屋内で衛星GPSの受信を期待する", explanation: "衛星のマイクロ波信号はコンクリート、鉄筋、Low-Eガラスを通過できません。屋内の測位はWi-Fiと携帯電話ネットワークに依存します。" }
+    ],
+
+    faqs: [
+      { question: "なぜ正確な位置ではなく50メートルの円が表示されるのですか？", answer: "青い半透明の円はデバイスの68%信頼区間（誤差半径）を表しています。円が大きい場合は、衛星信号のS/N比が低い、空が遮られている、またはブラウザに「おおよその位置情報」しか許可されていない可能性があります。" },
+      { question: "大雨や雪などの天候でGPS精度は低下しますか？", answer: "はい。厚い積乱雲や激しい豪雨は対流圏でのわずかな遅延と信号減衰を引き起こし、通常1〜3メートルほど精度が低下しますが、完全に受信不能になることはまれです。" },
+      { question: "なぜ最新スマホは旧モデルよりGPS精度が高いのですか？", answer: "最新のスマートフォンはデュアル周波数GNSS（L1 + L5帯）を搭載し、複数の衛星コンステレーション（GPS、Galileo、GLONASS、BeiDou）を同時受信することで電離層による誤差を補正できるためです。" }
+    ],
+
+    nextStepsTitle: "次のステップ",
+    nextSteps: [
+      { title: "GPS精度をライブでテスト", href: "/tools/gps-accuracy/", desc: "リアルタイムのハードウェアテストを実行し、水平精度半径と誤差範囲を測定します。" },
+      { title: "GPS位置情報の仕組み", href: "/guides/how-gps-location-works/", desc: "原子時計の時刻パルスと衛星三辺測量の軌道物理を学びます。" },
+      { title: "位置情報の誤りを解決", href: "/guides/wrong-location/", desc: "ISPのルーティングやキャッシュされたWi-Fiルーターが原因のずれを修正します。" }
+    ],
+
+    h2Checklist: "5. トラブルシューティング・チェックリスト",
+    thAction: "対処手順",
+    thBenefit: "主な効果",
+    thTime: "所要時間",
+    row1: ["Wi-Fi / Bluetoothスキャンを有効化", "衛星ロック時間を数分から2秒未満に短縮", "10秒"],
+    row2: ["ブラウザで「正確な位置情報」をオン", "精度を約3 kmから3メートル未満に改善", "30秒"],
+    row3: ["8の字コンパス校正を実行", "方位のずれやドリフトを解消", "15秒"],
+    row4: ["マグネット付きケースを外す", "内蔵磁気センサーの歪みを防止", "即座"],
+    row5: ["開けた空・交差点へ移動", "ビル街のマルチパス反射を解消", "1〜2分"],
+
+    connectedGuides: "🔗 関連ガイドと診断ツール",
+    tool1Title: "位置情報の誤りを修正",
+    tool1Desc: "ネットワーク不一致の解決",
+    tool2Title: "GPSの仕組み",
+    tool2Desc: "衛星三辺測量の物理",
+    tool3Title: "GPS vs IP位置情報",
+    tool3Desc: "精度の違いを解説",
+    tool4Title: "現在の住所を検索",
+    tool4Desc: "GPS座標を住所に変換"
+  },
+  ru: {
+    title: "Как повысить точность GPS на любом устройстве | MyLocationLab",
+    description: "Коротко: повысьте точность GPS до менее 3 метров — включите «Точное местоположение», оставьте сканирование Wi-Fi активным для A-GPS и избегайте отражений в городской застройке.",
+    h1: "Как повысить точность GPS на iPhone, Android и ПК",
+    subtitle: "Практические шаги для устранения многолучевых помех, калибровки компаса и оптимизации работы модуля GNSS.",
+
+    inShort: "Коротко: вы можете улучшить точность GPS с 50+ метров до менее 3 метров, включив «Точное местоположение» в разрешениях браузера и ОС, оставив Wi-Fi активным для Assisted GPS (A-GPS), откалибровав компас движением «восьмёркой» и отойдя от отражающих стеклянных высоток.",
+
+    takeawaysTitle: "Ключевые выводы",
+    takeaways: [
+      "Сканирование Wi-Fi критически важно для Assisted GPS (A-GPS): его отключение вынуждает модуль выполнять долгий холодный старт вместо фиксации сигнала за 2 секунды.",
+      "Операционные системы часто по умолчанию выбирают «Приблизительное местоположение» ради приватности, создавая намеренное смещение на 1–5 км.",
+      "В «городских каньонах» возникает многолучевое отражение: радиоволны отскакивают от бетона и стекла, сдвигая метку на 50–200 метров.",
+      "Движение «восьмёркой» повторно калибрует встроенный магнитометр и устраняет искажения от магнитных чехлов-книжек.",
+      "Вы можете в реальном времени проверить свой истинный круг погрешности в нашем браузерном мониторе точности."
+    ],
+
+    pIntro1: "Независимо от того, едете ли вы по навигатору, занимаетесь геокешингом или проверяете антенну на странице <a href='/gps/'>Моё местоположение GPS</a>, неточные координаты мешают работе. Современные смартфоны оснащены мультисистемными чипами GNSS с точностью менее 3 метров, но пользователи часто сталкиваются с ошибками в 50–500 метров.",
+    pIntro2: "Важно понимать физику процесса: как подробно описано в руководстве <a href='/guides/how-gps-location-works/'>как работает определение местоположения по GPS</a>, сигнал спутников проходит 20 200 км через атмосферу. Если координаты заметно плавают, перепроверьте их через наш <a href='/tools/gps-accuracy/'>Монитор точности GPS</a> или воспользуйтесь инструкцией по устранению <a href='/guides/wrong-location/'>ошибок неверного местоположения</a>.",
+
+    calloutBadge: "🎯 Живая диагностика",
+    calloutTitle: "Проверьте текущую точность GPS в реальном времени",
+    calloutDesc: "Мгновенно измерьте горизонтальное снижение точности (HDOP), погрешность направления и радиус фиксации координат вашего устройства.",
+    calloutBtn: "Открыть монитор точности →",
+
+    h2Wifi: "1. Включите сканирование Wi-Fi и Bluetooth (Assisted GPS / A-GPS)",
+    pWifi1: "Распространённый миф гласит, что отключение Wi-Fi экономит заряд без ущерба для навигации. На деле мобильные ОС активно опираются на <a href='/glossary/#a-gps'>Assisted GPS (A-GPS)</a> и позиционирование по сетям Wi-Fi:",
+    wifiBullet1: "Быстрое первое определение координат (TTFF): при активном Wi-Fi или мобильной сети смартфон скачивает актуальные эфемериды спутников менее чем за 1,5 секунды вместо многоминутного холодного старта.",
+    wifiBullet2: "Определение по маякам BSSID: обнаружение ближайших точек Wi-Fi сужает погрешность до 10–25 метров в помещениях, куда не проникает спутниковый сигнал.",
+
+    h2Precise: "2. Включите «Точное местоположение» в разрешениях браузера и ОС",
+    pPrecise: "В современных мобильных ОС есть настройки приватности, ограничивающие браузеры «Приблизительным местоположением» (радиус от 1 до 5 километров). Если метка оказывается в другом районе, проверьте значение <a href='/glossary/#hdop'>горизонтального снижения точности (HDOP)</a> и убедитесь, что включён точный режим.",
+    iosTitle: "Apple iPhone и iPad (iOS 16 / 17 / 18)",
+    iosDesc: "Откройте «Настройки» > «Конфиденциальность и безопасность» > «Службы геолокации». Выберите «Сайты Safari» (или Chrome). Установите доступ «При использовании» и включите «Точная геопозиция».",
+    androidTitle: "Устройства Android (Samsung, Pixel, Xiaomi)",
+    androidDesc: "Откройте «Настройки» > «Местоположение» > «Разрешения приложений». Нажмите Chrome. Выберите «Разрешить только во время использования» и включите «Точное местоположение». Также активируйте «Повышение точности геолокации Google».",
+    macTitle: "macOS (Safari и Chrome)",
+    macDesc: "Перейдите в «Системные настройки» > «Конфиденциальность и безопасность» > «Службы геолокации» и убедитесь, что доступ разрешён для вашего браузера.",
+    winTitle: "ПК с Windows 10 / 11",
+    winDesc: "Откройте «Параметры» > «Конфиденциальность и защита» > «Местоположение». Включите службы определения местоположения и параметр «Разрешить классическим приложениям доступ к местоположению».",
+
+    h2Compass: "3. Откалибруйте магнитометр (компас устройства)",
+    pCompass: "Если луч направления в картографическом приложении дёргается или хаотично вращается, встроенный магнитометр получил магнитное смещение. Частые причины — металлические чехлы и магнитные крепления.",
+    h3Fig8: "Техника калибровки «восьмёркой»:",
+    figStep1: "1. Откройте приложение карт или браузерный инструмент проверки точности.",
+    figStep2: "2. Крепко возьмите смартфон в вытянутую руку.",
+    figStep3: "3. Плавно опишите устройством в воздухе большую цифру 8 от трёх до пяти раз.",
+    figStep4: "4. Посмотрите на синий сектор направления: он мгновенно сузится в чёткий луч.",
+
+    h2Multipath: "4. Снизьте многолучевые отражения в «городских каньонах»",
+    pMultipath1: "В деловых кварталах с небоскрёбами спутниковые сигналы отражаются от зданий до попадания в телефон (эффект городского каньона). Приёмник воспринимает задержку отражённой волны как лишнее расстояние, искажая координаты.",
+    pMultipath2: "Как исправить: перейдите к открытому перекрёстку или в парк, где приёмник видит чистое небо. Не стойте прямо под металлическими навесами или густыми кронами деревьев.",
+
+    workedExampleTitle: "Пример из практики: фиксация координат в городском каньоне",
+    workedExampleIntro: "Сценарий: пешеход в центре Манхэттена замечает, что Google Карты показывают его на 85 метров в стороне — внутри офисного здания через дорогу.",
+    workedExampleStep1: "Шаг 1: проверка радиуса точности. Диагностика в браузере показывает погрешность = ±92 метра при HDOP = 4.2.",
+    workedExampleStep2: "Шаг 2: диагноз. Высокий HDOP подтверждает, что геометрия созвездия перекрыта небоскрёбами с обеих сторон проспекта.",
+    workedExampleStep3: "Шаг 3: корректирующее действие. Пешеход проходит 20 метров к перекрёстку и включает сканирование Wi-Fi.",
+    workedExampleStep4: "Шаг 4: результат. Устройство фиксирует 14 спутников разных систем и 3 маяка Wi-Fi BSSID. Погрешность сразу падает до ±3,2 метра.",
+
+    commonMistakesTitle: "Частые ошибки, ухудшающие точность GPS",
+    commonMistakes: [
+      { mistake: "Отключение Wi-Fi в авиарежиме", explanation: "Блокирует загрузку эфемерид A-GPS, вынуждая приёмник тратить 2–5 минут на расчёт орбитальных таблиц по слабому радиосигналу." },
+      { mistake: "Толстые магнитные или металлические чехлы", explanation: "Магниты в чехлах-книжках и пластины автодержателей напрямую искажают показания магнитометра на эффекте Холла, сбивая курс и ориентацию." },
+      { mistake: "Ожидание спутникового GPS в помещении", explanation: "Микроволновые сигналы спутников не проходят сквозь бетон, арматуру и энергосберегающие стёкла. Внутри зданий позиционирование работает по Wi-Fi и сотовым сетям." }
+    ],
+
+    faqs: [
+      { question: "Почему GPS показывает круг радиусом 50 метров вместо точной точки?", answer: "Синий круг отражает 68-процентный доверительный радиус устройства. Большой круг означает слабое соотношение сигнал/шум, перекрытый обзор неба или то, что браузеру выдано лишь разрешение «Приблизительное местоположение»." },
+      { question: "Снижает ли непогода (сильный дождь или снег) точность GPS?", answer: "Да, плотные грозовые тучи и ливни вызывают небольшую тропосферную задержку и ослабление сигнала — обычно точность падает на 1–3 метра, но полная потеря сигнала происходит редко." },
+      { question: "Почему точность GPS в современных смартфонах выше, чем в старых моделях?", answer: "Новые смартфоны оснащаются двухчастотным GNSS (диапазоны L1 + L5) и принимают сигналы сразу от нескольких спутниковых группировок (GPS, Galileo, GLONASS, BeiDou), отфильтровывая ионосферные искажения." }
+    ],
+
+    nextStepsTitle: "Следующие шаги",
+    nextSteps: [
+      { title: "Проверить точность GPS онлайн", href: "/tools/gps-accuracy/", desc: "Запустите аппаратный тест в реальном времени и измерьте горизонтальный радиус погрешности." },
+      { title: "Как работает GPS-локация", href: "/guides/how-gps-location-works/", desc: "Узнайте физику атомных импульсов времени и спутниковой трилатерации." },
+      { title: "Исправить неверное местоположение", href: "/guides/wrong-location/", desc: "Устраните устойчивые несоответствия из-за маршрутизации провайдера или кэшированных роутеров Wi-Fi." }
+    ],
+
+    h2Checklist: "5. Итоговый чек-лист диагностики",
+    thAction: "Действие",
+    thBenefit: "Основной эффект",
+    thTime: "Время",
+    row1: ["Включить сканирование Wi-Fi / Bluetooth", "Сокращает поиск спутников с минут до < 2 секунд", "10 секунд"],
+    row2: ["Включить «Точное местоположение» в браузере", "Повышает точность с ~3 км до < 3 метров", "30 секунд"],
+    row3: ["Выполнить калибровку «восьмёркой»", "Устраняет дрейф и ошибки направления", "15 секунд"],
+    row4: ["Снять магнитный чехол", "Предотвращает искажение датчика магнитометра", "Мгновенно"],
+    row5: ["Выйти на открытое место / перекрёсток", "Убирает многолучевые отражения в застройке", "1–2 минуты"],
+
+    connectedGuides: "🔗 Связанные руководства и диагностика",
+    tool1Title: "Исправить неверную локацию",
+    tool1Desc: "Диагностика сбоев сети",
+    tool2Title: "Как работает GPS",
+    tool2Desc: "Физика спутниковой трилатерации",
+    tool3Title: "GPS против геолокации по IP",
+    tool3Desc: "Сравнение точности методов",
+    tool4Title: "Мой адрес по GPS",
+    tool4Desc: "Перевод координат в улицу и дом"
   }
 };
 
@@ -725,7 +1025,7 @@ const c = translations[lang] || translations.en;
   h1={c.h1}
   subtitle={c.subtitle}
   section="guides"
-  sectionLabel={lang === 'es' ? 'Guías Prácticas' : lang === 'fr' ? 'Guides Pratiques' : lang === 'de' ? 'Praxis-Leitfäden' : lang === 'pt' ? 'Guias Práticos' : lang === 'hi' ? 'मार्गदर्शिका' : lang === 'id' ? 'Panduan Praktis' : 'Practical Guides'}
+  sectionLabel={lang === 'es' ? 'Guías Prácticas' : lang === 'fr' ? 'Guides Pratiques' : lang === 'de' ? 'Praxis-Leitfäden' : lang === 'pt' ? 'Guias Práticos' : lang === 'hi' ? 'मार्गदर्शिका' : lang === 'id' ? 'Panduan Praktis' : lang === 'it' ? 'Guide Pratiche' : lang === 'ja' ? '実践ガイド' : lang === 'ru' ? 'Практические руководства' : 'Practical Guides'}
   readTime="7 min"
   publishDate="2026-09-15"
   modifiedDate="2026-09-22"

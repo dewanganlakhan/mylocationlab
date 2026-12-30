@@ -657,6 +657,282 @@ const translations: Record<string, any> = {
     tool3Desc: "Uji coba DevTools",
     tool4Title: "Kebijakan Privasi",
     tool4Desc: "Jaminan sisi klien"
+  },
+  it: {
+    title: "Privacy e Sicurezza GPS: Chi ti Traccia e Come Proteggerti | MyLocationLab",
+    description: "In breve: i satelliti GPS non ti tracciano, ma le app, le antenne cellulari e le reti Wi-Fi sì. Scopri come verificare e proteggere i permessi di posizione.",
+    h1: "Privacy e Sicurezza GPS: La Guida Definitiva alla Protezione della Posizione",
+    subtitle: "Un'analisi approfondita sui vettori di tracciamento mobile, i geotag EXIF nelle foto, la triangolazione delle celle telefoniche e i passaggi pratici per verificare la tua privacy.",
+
+    inShort: "In breve: i satelliti GPS in orbita sono trasmettitori radio rigorosamente passivi che diffondono segnali di temporizzazione; non hanno alcuna capacità di monitorare, registrare o tracciare il tuo ricevitore. Tuttavia, i sistemi operativi mobili, gli SDK pubblicitari, le antenne cellulari e i beacon Wi-Fi registrano costantemente la posizione calcolata dal dispositivo se i permessi non vengono limitati adeguatamente.",
+
+    takeawaysTitle: "Punti Chiave",
+    takeaways: [
+      "I satelliti GPS sono puramente passivi: non possono vedere il tuo dispositivo né registrare i tuoi spostamenti fisici.",
+      "Il tracciamento avviene a terra tramite SDK in background nelle app, triangolazione delle antenne cellulari e scansione Wi-Fi.",
+      "Le fotografie scattate con smartphone contengono spesso latitudine e longitudine esatte nei metadati EXIF.",
+      "Revocare il permesso di posizione 'Sempre' impedisce ai broker di dati di costruire profili persistenti delle tue abitudini quotidiane.",
+      "Puoi controllare la tua impronta di localizzazione in tempo reale e verificare la privacy lato client direttamente nel browser."
+    ],
+
+    p1: "La cronologia della tua posizione fisica è uno dei dati personali più sensibili che generi. Rivela dove dormi, gli appuntamenti medici, le reti sociali e la routine quotidiana. Quando devi trasmettere le coordinate in sicurezza a familiari o servizi di emergenza, segui il nostro protocollo su <a href='/guides/how-to-share-location/'>come condividere la posizione in sicurezza</a>.",
+    p2: "Poiché il tuo dispositivo calcola la propria posizione localmente, gli strumenti web devono rispettare i confini lato client. Su MyLocationLab, la nostra <a href='/privacy/'>informativa sulla privacy lato client</a> garantisce che le coordinate vengano elaborate nel browser senza archiviazione su database server. Per capire come le applicazioni web richiedono i sensori hardware in modo sicuro, leggi la nostra <a href='/guides/browser-geolocation-api-guide/'>guida all'API HTML5 Geolocation</a>. Per testare servizi geofenced senza esporre la tua abitazione, gli sviluppatori possono consultare la guida su <a href='/guides/how-to-fake-or-mock-location/'>come simulare o falsificare la posizione</a> oppure controllare la telemetria attiva dei sensori nella dashboard <a href='/location/'>La Mia Posizione</a>.",
+
+    calloutBadge: "🔒 Privacy Lato Client",
+    calloutTitle: "Architettura Privacy Zero-Storage di MyLocationLab",
+    calloutDesc: "I nostri strumenti diagnostici funzionano esclusivamente all'interno del tuo browser web. Non registriamo, profiliamo né archiviamo mai le tue coordinate in alcun database.",
+    calloutBtn: "Leggi l'Informativa sulla Privacy →",
+
+    h2Vectors: "1. I Quattro Principali Vettori di Tracciamento della Posizione",
+    step1Title: "SDK in Background delle App e Broker di Dati Commerciali",
+    step1Desc: "Le app gratuite di utilità (meteo, giochi, buoni sconto) integrano spesso SDK di monetizzazione che raccolgono silenziosamente le coordinate GPS in background, aggregando i tuoi spostamenti in dataset venduti a broker pubblicitari.",
+    step2Title: "Triangolazione delle Antenne dell'Operatore Cellulare",
+    step2Desc: "Gli operatori di telefonia mobile misurano l'intensità del segnale e il timing advance del telefono rispetto alle celle vicine per instradare le chiamate vocali, conservando i record di localizzazione delle celle (CSLI) per scopi normativi e operativi.",
+    step3Title: "Metadati EXIF Integrati nelle Fotografie",
+    step3Desc: "Le fotocamere degli smartphone inseriscono automaticamente coordinate GPS ad alta precisione nell'intestazione EXIF di ogni scatto. Condividere online foto originali non compresse espone involontariamente la posizione esatta di casa o ufficio.",
+    step4Title: "Richieste Probe Wi-Fi e Beacon Bluetooth",
+    step4Desc: "Luoghi commerciali, centri commerciali e aeroporti utilizzano beacon Bluetooth Low Energy (BLE) e sniffer Wi-Fi che rilevano le richieste di sondaggio del telefono mentre cammini davanti ai negozi.",
+
+    h2Audit: "2. Come Verificare e Bloccare i Permessi di Posizione",
+    h3Ios: "Su Apple iPhone e iPad (iOS 17 / 18)",
+    ios1: "Vai su Impostazioni > Privacy e sicurezza > Localizzazione.",
+    ios2: "Controlla le app installate: imposta qualsiasi app configurata su 'Sempre' su 'Mentre usi l'app' o 'Mai'.",
+    ios3: "Disattiva 'Posizione esatta' per le app che necessitano solo di un contesto regionale generale (ad es. meteo o negozi).",
+    ios4: "Apri Servizi di sistema > disattiva 'Luoghi frequenti' per impedire a iOS di conservare registri locali crittografati delle destinazioni visitate spesso.",
+    h3Android: "Su Dispositivi Android (Android 14 / 15)",
+    and1: "Apri Impostazioni > Privacy > Gestione autorizzazioni > Posizione.",
+    and2: "Controlla le app in 'Consenti sempre' e riduci il permesso a 'Consenti solo mentre l'app è in uso'.",
+    and3: "Vai su Impostazioni > Posizione > Servizi di posizione > disattiva 'Scansione Wi-Fi' e 'Scansione Bluetooth' per eliminare il rilevamento beacon in background.",
+
+    h2Exif: "3. Rimuovere i Geotag GPS dalle Foto Prima di Condividerle",
+    pExif: "Prima di pubblicare foto su forum, piattaforme social o app di messaggistica che non ricodificano le immagini:",
+    exifIos: "iOS: Apri Foto > seleziona la foto > tocca Condividi > tocca 'Opzioni' in alto > disattiva 'Posizione' prima dell'invio.",
+    exifAndroid: "Android: Apri l'app Fotocamera > icona Impostazioni > disattiva 'Salva posizione' o 'Tag posizione'.",
+
+    workedExampleTitle: "Esempio Pratico: Controllare l'Accesso alla Posizione nel Browser",
+    workedExampleIntro: "Per vedere e controllare quali siti web hanno il permesso di accedere alle tue coordinate su Google Chrome o Apple Safari:",
+    workedExampleStep1: "1. Fai clic sull'icona delle impostazioni del sito (lucchetto o cursori) nella barra degli indirizzi del browser.",
+    workedExampleStep2: "2. Individua la voce 'Posizione' nell'elenco dei permessi del sito.",
+    workedExampleStep3: "3. Modifica l'impostazione da 'Consenti' a 'Chiedi' o 'Blocca'.",
+    workedExampleStep4: "4. Ricarica la pagina: il sito web non potrà più interrogare il chip GPS o l'hardware di posizionamento Wi-Fi.",
+
+    commonMistakesTitle: "Errori Comuni sulla Privacy della Posizione",
+    commonMistakes: [
+      { mistake: "Pensare che la Modalità Aereo blocchi tutto il tracciamento", explanation: "La modalità aereo disattiva le radio cellulari e Wi-Fi, ma il ricevitore GPS interno resta in grado di ricevere i segnali satellitari e le app possono registrare le coordinate offline." },
+      { mistake: "Credere che i satelliti ti osservino o registrino", explanation: "I satelliti GPS sono trasmettitori radio unidirezionali. Non hanno telecamere né ricevitori radar e non possono sapere se una persona o un miliardo di persone stanno ricevendo il segnale." },
+      { mistake: "Concedere 'Consenti sempre' alle app di utilità", explanation: "Le app con accesso alla posizione in background possono interrogare le tue coordinate 24 ore su 24, anche quando l'app è chiusa e lo schermo è bloccato." }
+    ],
+
+    faqs: [
+      { question: "Qualcuno può tracciare la mia posizione in tempo reale tramite i satelliti GPS?", answer: "No. I satelliti GPS non ricevono segnali dai telefoni o dai dispositivi consumer. Il tracciamento in tempo reale avviene esclusivamente tramite software connesso a Internet installato sul dispositivo o l'infrastruttura di rete dell'operatore mobile." },
+      { question: "Disattivare il Wi-Fi impedisce ai negozi di tracciarmi?", answer: "Disattivare il Wi-Fi dal centro di controllo rapido spesso lascia attiva la scansione in background. Per bloccare completamente il rilevamento dei beacon, devi disattivare 'Scansione Wi-Fi' nelle impostazioni avanzate di Posizione del sistema operativo." },
+      { question: "Come protegge la mia privacy MyLocationLab?", answer: "Il nostro sito elabora le coordinate interamente sul tuo dispositivo usando JavaScript. Le coordinate non vengono mai salvate in database, mai trasmesse a broker pubblicitari e le richieste di geocodifica inversa a OpenStreetMap non contengono identificatori personali." }
+    ],
+
+    nextStepsTitle: "Prossimi Passi e Risorse per la Sicurezza",
+    nextSteps: [
+      { title: "Condividi la Posizione in Sicurezza", href: "/guides/how-to-share-location/", desc: "Scopri metodi sicuri e a tempo limitato per condividere la posizione con contatti fidati." },
+      { title: "API HTML5 Geolocation", href: "/guides/browser-geolocation-api-guide/", desc: "Scopri come i browser web richiedono e isolano l'hardware di posizionamento del dispositivo." },
+      { title: "Test con Posizione Simulata", href: "/guides/how-to-fake-or-mock-location/", desc: "Testa in sicurezza applicazioni basate sulla posizione utilizzando coordinate simulate." }
+    ],
+
+    callout2Badge: "🛰️ Esposizione di Rete",
+    callout2Title: "Controlla la Tua Esposizione Pubblica tramite IP",
+    callout2Desc: "Scopri cosa rivela il tuo indirizzo IP pubblico ai siti web sulla tua posizione geografica, sull'ISP e sul routing di rete senza concedere permessi GPS al browser.",
+    callout2Btn: "Verifica Posizione IP Pubblico →",
+    connectedTitle: "🔗 Guide Collegate e Riferimenti di Sicurezza",
+    tool1Title: "Condividi in Sicurezza",
+    tool1Desc: "Buone pratiche a tempo",
+    tool2Title: "Precisione IP",
+    tool2Desc: "VPN e limiti tracciamento IP",
+    tool3Title: "Posizioni Simulate",
+    tool3Desc: "Simulazione sensori DevTools",
+    tool4Title: "Informativa Privacy",
+    tool4Desc: "Garanzia lato client"
+  },
+  ja: {
+    title: "GPSプライバシーとセキュリティ：誰が追跡しているかと保護ガイド | MyLocationLab",
+    description: "結論：GPS衛星はあなたを追跡しませんが、スマホアプリ、携帯基地局、Wi-Fiネットワークは追跡します。位置情報の権限を確認・保護する方法を解説します。",
+    h1: "GPSプライバシーとセキュリティ：完全な位置情報保護ガイド",
+    subtitle: "モバイル追跡の仕組み、写真のEXIFジオタグ、携帯電話基地局による三角測量、プライバシーを監査するための実践的な手順を詳しく解説します。",
+
+    inShort: "結論：軌道上のGPS衛星は時刻信号を送信するだけの完全な受動型無線送信機であり、受信機を監視・記録・追跡する能力は一切ありません。しかし、権限を適切に制限しない限り、モバイルOS、広告SDK、携帯基地局、Wi-Fiビーコンはデバイスが算出した位置情報を常に記録し続けます。",
+
+    takeawaysTitle: "重要なポイント",
+    takeaways: [
+      "GPS衛星は完全に受動的であり、あなたのデバイスを認識したり移動履歴を記録したりすることはできません。",
+      "追跡は地上で行われ、バックグラウンドのアプリSDK、携帯基地局の三角測量、Wi-Fiスキャンが原因です。",
+      "スマートフォンで撮影した写真には、EXIFヘッダーに正確な緯度と経度が埋め込まれていることがよくあります。",
+      "位置情報権限の「常に許可」を取り消すことで、データブローカーによる日常の移動プロファイル作成を防げます。",
+      "ブラウザ上で直接、自分の位置情報の露出状況とクライアントサイドのプライバシーを確認できます。"
+    ],
+
+    p1: "あなたの物理的な移動履歴は、最も機密性の高い個人データのひとつです。自宅、通院先、人間関係、日々の生活パターンが明らかになります。家族や緊急通報先に座標を安全に送る必要がある場合は、<a href='/guides/how-to-share-location/'>位置情報を安全に共有する方法</a>の手順に従ってください。",
+    p2: "デバイスは位置情報をローカルで計算するため、Webツールもクライアントサイドの境界を尊重すべきです。MyLocationLabの<a href='/privacy/'>クライアントサイド・プライバシーポリシー</a>では、座標をサーバーのデータベースに保存せずブラウザ内で処理することを保証しています。Webアプリがハードウェアセンサーに安全にアクセスする仕組みについては、<a href='/guides/browser-geolocation-api-guide/'>HTML5 Geolocation APIガイド</a>をご覧ください。自宅を晒さずにジオフェンス対応サービスをテストしたい開発者は、<a href='/guides/how-to-fake-or-mock-location/'>位置情報を偽装・シミュレートする方法</a>を参照するか、<a href='/location/'>現在地ダッシュボード</a>でアクティブなセンサー情報を確認できます。",
+
+    calloutBadge: "🔒 クライアントサイド・プライバシー",
+    calloutTitle: "MyLocationLabのゼロストレージ設計",
+    calloutDesc: "当社の診断ツールは完全にWebブラウザ内でのみ動作します。お客様の座標をデータベースに記録・プロファイリング・保存することは一切ありません。",
+    calloutBtn: "プライバシーポリシーを読む →",
+
+    h2Vectors: "1. 位置情報追跡の4つの主な経路",
+    step1Title: "バックグラウンドのアプリSDKとデータブローカー",
+    step1Desc: "無料のユーティリティアプリ（天気、ゲーム、クーポンアプリなど）には収益化SDKが組み込まれていることが多く、バックグラウンドでGPS座標を密かに収集して広告ブローカー向けのデータセットとして販売します。",
+    step2Title: "携帯電話会社の基地局三角測量",
+    step2Desc: "携帯電話事業者は通話をルーティングするために周辺基地局との信号強度とタイミングアドバンスを測定し、法令および運用目的で基地局位置情報記録（CSLI）を保持しています。",
+    step3Title: "写真に埋め込まれたEXIFメタデータ",
+    step3Desc: "スマートフォンのカメラは、すべての写真のEXIFヘッダーに高精度なGPS座標を自動的に記録します。非圧縮の元画像をオンラインで共有すると、自宅や職場の正確な位置が意図せず公開されてしまいます。",
+    step4Title: "Wi-Fiプローブ要求とBluetoothビーコン",
+    step4Desc: "商業施設、ショッピングモール、空港ではBluetooth Low Energy（BLE）ビーコンやWi-Fiスニファーが運用されており、店舗前を通過する際のスマートフォンのプローブ要求を検出します。",
+
+    h2Audit: "2. 位置情報権限の監査とロックダウン方法",
+    h3Ios: "Apple iPhone / iPad の場合（iOS 17 / 18）",
+    ios1: "「設定」>「プライバシーとセキュリティ」>「位置情報サービス」を開きます。",
+    ios2: "インストール済みアプリを確認し、「常に」に設定されているアプリを「このAppの使用中」または「しない」に変更します。",
+    ios3: "大まかな地域情報だけでよいアプリ（天気や小売店など）では「正確な位置情報」をオフにします。",
+    ios4: "「システムサービス」を開き、「利用頻度の高い場所」をオフにして、よく訪れる場所の暗号化ローカル記録を停止します。",
+    h3Android: "Android デバイスの場合（Android 14 / 15）",
+    and1: "「設定」>「プライバシー」>「権限マネージャ」>「位置情報」を開きます。",
+    and2: "「常に許可」になっているアプリを見直し、「アプリの使用中のみ許可」に引き下げます。",
+    and3: "「設定」>「位置情報」>「位置情報サービス」で、「Wi-Fiスキャン」と「Bluetoothスキャン」をオフにし、バックグラウンドでのビーコン検出を防ぎます。",
+
+    h2Exif: "3. 共有前に写真からGPSジオタグを削除する",
+    pExif: "画像を再エンコードしない掲示板、SNS、メッセージアプリに写真を投稿する前に：",
+    exifIos: "iOS：「写真」を開く > 写真を選択 > 共有をタップ > 上部の「オプション」をタップ > 送信前に「位置情報」をオフにします。",
+    exifAndroid: "Android：「カメラ」アプリを開く > 設定アイコン > 「位置情報を保存」または「ジオタグ」をオフにします。",
+
+    workedExampleTitle: "実践例：ブラウザの位置情報アクセス権限を確認する",
+    workedExampleIntro: "Google ChromeやApple SafariでどのWebサイトに座標へのアクセスを許可しているか確認・制御する方法：",
+    workedExampleStep1: "1. ブラウザのアドレスバーにあるサイト設定アイコン（鍵またはスライダー）をクリックします。",
+    workedExampleStep2: "2. サイト権限の一覧から「位置情報」を探します。",
+    workedExampleStep3: "3. 設定を「許可」から「確認」または「ブロック」に変更します。",
+    workedExampleStep4: "4. ページを再読み込みします。以降、そのWebサイトはGPSチップやWi-Fi測位機能に問い合わせできなくなります。",
+
+    commonMistakesTitle: "位置情報プライバシーに関するよくある誤解",
+    commonMistakes: [
+      { mistake: "機内モードにすればすべての追跡が止まると思うこと", explanation: "機内モードは携帯通信とWi-Fiをオフにしますが、内蔵GPS受信機は衛星信号を受信でき、アプリがオフラインで座標を記録できる場合があります。" },
+      { mistake: "衛星があなたを見たり記録したりしていると信じること", explanation: "GPS衛星は一方向の無線放送装置です。カメラもレーダー受信機もなく、1人が受信しているのか10億人が受信しているのかすら判別できません。" },
+      { mistake: "便利アプリに「常に許可」を与えること", explanation: "バックグラウンド位置情報権限を与えられたアプリは、アプリが閉じて画面がロックされていても24時間座標を取得できます。" }
+    ],
+
+    faqs: [
+      { question: "GPS衛星を通じて誰かが私の現在地をリアルタイムで追跡できますか？", answer: "いいえ。GPS衛星はスマートフォンなどの一般機器からの信号を受信しません。リアルタイム追跡は、デバイスにインストールされたインターネット接続アプリまたは携帯事業者のネットワークインフラを通じてのみ行われます。" },
+      { question: "Wi-Fiをオフにすれば店舗からの追跡を防げますか？", answer: "クイック設定でWi-Fiをオフにしても、バックグラウンドでのスキャンが有効のままになっていることがよくあります。ビーコン検出を完全に止めるには、OSの位置情報詳細設定で「Wi-Fiスキャン」をオフにする必要があります。" },
+      { question: "MyLocationLabはどのように位置情報プライバシーを保護しますか？", answer: "当サイトはJavaScriptを使用し、座標をお使いのデバイス上でのみ処理します。座標がデータベースに保存されたり広告ブローカーへ送信されたりすることは一切なく、OpenStreetMapへの逆ジオコーディング要求にも個人識別子は含まれません。" }
+    ],
+
+    nextStepsTitle: "次のステップとセキュリティリソース",
+    nextSteps: [
+      { title: "位置情報を安全に共有", href: "/guides/how-to-share-location/", desc: "信頼できる相手に期間限定で安全に位置情報を共有する方法を学びます。" },
+      { title: "HTML5 Geolocation API", href: "/guides/browser-geolocation-api-guide/", desc: "Webブラウザがデバイスの測位ハードウェアを要求・隔離する仕組みを解説します。" },
+      { title: "モック位置情報のテスト", href: "/guides/how-to-fake-or-mock-location/", desc: "シミュレートされた座標を使って位置情報アプリを安全にテストします。" }
+    ],
+
+    callout2Badge: "🛰️ ネットワーク露出",
+    callout2Title: "公開IPによる位置情報の露出を確認",
+    callout2Desc: "ブラウザのGPS権限を許可せずに、公開IPアドレスが地理的位置、ISP、ネットワーク経路についてWebサイトに何を公開しているか確認できます。",
+    callout2Btn: "公開IPの位置を確認 →",
+    connectedTitle: "🔗 関連ガイドとセキュリティ参考情報",
+    tool1Title: "安全に共有",
+    tool1Desc: "期間限定共有のベストプラクティス",
+    tool2Title: "IP位置情報の精度",
+    tool2Desc: "VPNとIP追跡の限界",
+    tool3Title: "位置情報シミュレート",
+    tool3Desc: "開発者向けセンサー擬似テスト",
+    tool4Title: "プライバシーポリシー",
+    tool4Desc: "クライアントサイド保証"
+  },
+  ru: {
+    title: "Конфиденциальность и безопасность GPS: кто отслеживает вас и как защититься | MyLocationLab",
+    description: "Коротко: спутники GPS никогда не отслеживают вас, но это делают приложения, вышки сотовой связи и сети Wi-Fi. Узнайте, как проверить и защитить разрешения на геолокацию.",
+    h1: "Конфиденциальность и безопасность GPS: полное руководство по защите местоположения",
+    subtitle: "Подробный разбор векторов мобильного отслеживания, EXIF-геотегов в фотографиях, триангуляции по вышкам связи и практических шагов по аудиту приватности.",
+
+    inShort: "Коротко: спутники GPS на орбите — это строго пассивные радиопередатчики сигналов точного времени; они не имеют никакой возможности наблюдать, записывать или отслеживать ваш приёмник. Однако мобильные операционные системы, рекламные SDK, вышки сотовой связи и маяки Wi-Fi постоянно регистрируют вычисленное местоположение устройства, если разрешения не ограничены.",
+
+    takeawaysTitle: "Ключевые выводы",
+    takeaways: [
+      "Спутники GPS полностью пассивны: они не видят ваше устройство и не записывают ваши перемещения.",
+      "Отслеживание происходит на земле через фоновые SDK приложений, триангуляцию по вышкам связи и сканирование Wi-Fi.",
+      "Фотографии со смартфонов часто содержат точные широту и долготу в заголовках EXIF.",
+      "Отзыв разрешения 'Всегда' не даёт брокерам данных строить постоянные профили ваших ежедневных маршрутов.",
+      "Вы можете проверить свой цифровой след местоположения и убедиться в локальной обработке данных прямо в браузере."
+    ],
+
+    p1: "История ваших физических перемещений — одни из самых чувствительных персональных данных. Она раскрывает место жительства, визиты к врачам, круг общения и распорядок дня. Когда нужно безопасно передать координаты семье или экстренным службам, следуйте нашему руководству о том, <a href='/guides/how-to-share-location/'>как безопасно делиться местоположением</a>.",
+    p2: "Поскольку устройство вычисляет координаты локально, веб-сервисы должны уважать границы на стороне клиента. В MyLocationLab наша <a href='/privacy/'>политика конфиденциальности на стороне клиента</a> гарантирует обработку координат в браузере без сохранения в базах данных на сервере. Чтобы понять, как веб-приложения безопасно запрашивают датчики устройства, прочитайте наше <a href='/guides/browser-geolocation-api-guide/'>руководство по HTML5 Geolocation API</a>. Для тестирования геосервисов без раскрытия домашнего адреса разработчики могут изучить инструкцию о том, <a href='/guides/how-to-fake-or-mock-location/'>как подменить или эмулировать местоположение</a>, или проверить активные датчики на панели <a href='/location/'>Моё местоположение</a>.",
+
+    calloutBadge: "🔒 Приватность на стороне клиента",
+    calloutTitle: "Архитектура нулевого хранения MyLocationLab",
+    calloutDesc: "Наши диагностические инструменты работают строго внутри вашего браузера. Мы никогда не записываем, не профилируем и не храним ваши координаты ни в какой базе данных.",
+    calloutBtn: "Читать политику конфиденциальности →",
+
+    h2Vectors: "1. Четыре основных вектора отслеживания местоположения",
+    step1Title: "Фоновые SDK в приложениях и коммерческие брокеры данных",
+    step1Desc: "Бесплатные утилиты (погода, игры, купоны) часто содержат рекламные SDK, которые скрытно собирают координаты GPS в фоновом режиме и продают наборы ваших маршрутов рекламным брокерам.",
+    step2Title: "Триангуляция по вышкам сотовых операторов",
+    step2Desc: "Операторы связи измеряют уровень сигнала и задержку распространения до ближайших вышек для маршрутизации звонков, сохраняя записи о расположении базовых станций (CSLI) в регуляторных и рабочих целях.",
+    step3Title: "Встроенные метаданные EXIF в фотографиях",
+    step3Desc: "Камеры смартфонов автоматически записывают точные GPS-координаты в заголовок EXIF каждого снимка. Публикация несжатых оригиналов в интернете непреднамеренно раскрывает адрес дома или офиса.",
+    step4Title: "Запросы Wi-Fi и маяки Bluetooth",
+    step4Desc: "Торговые центры, магазины и аэропорты используют маяки Bluetooth Low Energy (BLE) и снифферы Wi-Fi, которые фиксируют зондирующие запросы вашего телефона, когда вы проходите мимо витрин.",
+
+    h2Audit: "2. Как проверить и ограничить разрешения на геолокацию",
+    h3Ios: "На Apple iPhone и iPad (iOS 17 / 18)",
+    ios1: "Откройте Настройки > Конфиденциальность и безопасность > Службы геолокации.",
+    ios2: "Проверьте установленные приложения: переведите все разрешения 'Всегда' в режим 'При использовании приложения' или 'Никогда'.",
+    ios3: "Отключите 'Точная геопозиция' для приложений, которым нужен лишь общий регион (например, погода или магазины).",
+    ios4: "Откройте Системные службы > отключите 'Важные геопозиции', чтобы запретить iOS хранить зашифрованный локальный журнал часто посещаемых мест.",
+    h3Android: "На устройствах Android (Android 14 / 15)",
+    and1: "Откройте Настройки > Конфиденциальность > Диспетчер разрешений > Геолокация.",
+    and2: "Проверьте приложения в разделе 'Разрешено в любом режиме' и измените настройку на 'Разрешить только во время использования'.",
+    and3: "Перейдите в Настройки > Геолокация > Сервисы геолокации > отключите 'Поиск сетей Wi-Fi' и 'Поиск устройств Bluetooth', чтобы исключить фоновое отслеживание маяками.",
+
+    h2Exif: "3. Удаление GPS-геотегов из фотографий перед отправкой",
+    pExif: "Перед публикацией фотографий на форумах, в соцсетях или мессенджерах, которые не перекодируют изображения:",
+    exifIos: "iOS: откройте Фото > выберите снимок > нажмите 'Поделиться' > нажмите 'Параметры' вверху > выключите 'Геопозиция' перед отправкой.",
+    exifAndroid: "Android: откройте приложение Камера > Настройки > выключите 'Сохранять местоположение' или 'Геотеги'.",
+
+    workedExampleTitle: "Практический пример: проверка доступа к геолокации в браузере",
+    workedExampleIntro: "Чтобы увидеть и настроить список сайтов, которым разрешён доступ к вашим координатам в Google Chrome или Apple Safari:",
+    workedExampleStep1: "1. Нажмите значок настроек сайта (замок или ползунки) в адресной строке браузера.",
+    workedExampleStep2: "2. Найдите пункт 'Местоположение' или 'Геоданные' в списке разрешений сайта.",
+    workedExampleStep3: "3. Измените значение с 'Разрешить' на 'Спрашивать' или 'Блокировать'.",
+    workedExampleStep4: "4. Обновите страницу: сайт больше не сможет запрашивать данные GPS-чипа или Wi-Fi-позиционирования.",
+
+    commonMistakesTitle: "Распространённые ошибки в защите геолокации",
+    commonMistakes: [
+      { mistake: "Считать, что авиарежим полностью останавливает отслеживание", explanation: "Авиарежим отключает сотовую связь и Wi-Fi, однако встроенный GPS-приёмник всё равно принимает сигналы спутников, и приложения могут записывать координаты офлайн." },
+      { mistake: "Верить, что спутники наблюдают за вами или ведут запись", explanation: "Спутники GPS — это односторонние радиопередатчики. На них нет камер и радаров, и они не знают, принимает ли сигнал один человек или миллиард." },
+      { mistake: "Выдавать разрешение 'Всегда' обычным утилитам", explanation: "Приложения с фоновым доступом к геолокации могут запрашивать ваши координаты круглосуточно, даже когда закрыты и экран заблокирован." }
+    ],
+
+    faqs: [
+      { question: "Может ли кто-то отслеживать меня в реальном времени через спутники GPS?", answer: "Нет. Спутники GPS не принимают сигналы от телефонов или бытовых устройств. Отслеживание в реальном времени возможно только через подключённое к интернету ПО на устройстве или инфраструктуру мобильного оператора." },
+      { question: "Остановит ли отключение Wi-Fi слежку в магазинах?", answer: "Выключение Wi-Fi через быстрый пункт управления часто оставляет фоновое сканирование активным. Чтобы полностью остановить перехват сигналов маяками, необходимо отключить 'Поиск сетей Wi-Fi' в расширенных настройках геолокации ОС." },
+      { question: "Как MyLocationLab защищает мою конфиденциальность?", answer: "Наш сайт обрабатывает координаты исключительно на вашем устройстве с помощью JavaScript. Они никогда не сохраняются в базах данных и не передаются рекламным брокерам, а запросы обратного геокодирования к OpenStreetMap не содержат личных идентификаторов." }
+    ],
+
+    nextStepsTitle: "Следующие шаги и ресурсы по безопасности",
+    nextSteps: [
+      { title: "Безопасная отправка геопозиции", href: "/guides/how-to-share-location/", desc: "Изучите надёжные способы временной передачи координат доверенным контактам." },
+      { title: "HTML5 Geolocation API", href: "/guides/browser-geolocation-api-guide/", desc: "Узнайте, как браузеры запрашивают и изолируют аппаратные датчики позиционирования." },
+      { title: "Тестирование с подменой координат", href: "/guides/how-to-fake-or-mock-location/", desc: "Безопасно проверяйте приложения с геолокацией с помощью симулированных координат." }
+    ],
+
+    callout2Badge: "🛰️ Сетевая экспозиция",
+    callout2Title: "Проверьте публичную видимость вашего IP",
+    callout2Desc: "Узнайте, что ваш публичный IP-адрес раскрывает сайтам о регионе, интернет-провайдере (ISP) и маршрутизации сети без выдачи разрешений GPS в браузере.",
+    callout2Btn: "Проверить местоположение по IP →",
+    connectedTitle: "🔗 Связанные руководства и материалы по безопасности",
+    tool1Title: "Безопасная передача",
+    tool1Desc: "Советы по временному доступу",
+    tool2Title: "Точность IP-геолокации",
+    tool2Desc: "VPN и ограничения отслеживания IP",
+    tool3Title: "Эмуляция геопозиции",
+    tool3Desc: "Симуляция датчиков в DevTools",
+    tool4Title: "Политика конфиденциальности",
+    tool4Desc: "Гарантия работы на клиенте"
   }
 };
 
@@ -670,7 +946,7 @@ const c = translations[lang] || translations.en;
   h1={c.h1}
   subtitle={c.subtitle}
   section="guides"
-  sectionLabel={lang === 'es' ? 'Guías Prácticas' : lang === 'fr' ? 'Guides Pratiques' : lang === 'de' ? 'Praxis-Leitfäden' : lang === 'pt' ? 'Guias Práticos' : lang === 'hi' ? 'मार्गदर्शिका' : lang === 'id' ? 'Panduan Praktis' : 'Practical Guides'}
+  sectionLabel={lang === 'es' ? 'Guías Prácticas' : lang === 'fr' ? 'Guides Pratiques' : lang === 'de' ? 'Praxis-Leitfäden' : lang === 'pt' ? 'Guias Práticos' : lang === 'hi' ? 'मार्गदर्शिका' : lang === 'id' ? 'Panduan Praktis' : lang === 'it' ? 'Guide Pratiche' : lang === 'ja' ? '実践ガイド' : lang === 'ru' ? 'Практические руководства' : 'Practical Guides'}
   readTime="9 min"
   publishDate="2026-09-15"
   modifiedDate="2026-09-22"

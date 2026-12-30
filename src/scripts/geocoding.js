@@ -6,6 +6,11 @@
 const NOMINATIM_BASE = 'https://nominatim.openstreetmap.org';
 const cache = new Map();
 
+function isLocalDev() {
+  if (typeof window === 'undefined') return false;
+  return window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+}
+
 const Geocoding = {
   /**
    * Check if third-party address lookup is enabled by user.
@@ -54,12 +59,13 @@ const Geocoding = {
       };
     }
 
-    const key = `reverse:${lat.toFixed(6)},${lng.toFixed(6)}`;
+    const docLang = (typeof document !== 'undefined' && document.documentElement.lang ? document.documentElement.lang : 'en').slice(0, 2).toLowerCase();
+    const key = `reverse:${docLang}:${lat.toFixed(6)},${lng.toFixed(6)}`;
     if (cache.has(key)) return cache.get(key);
 
     let data;
     try {
-      const edgeRes = await fetch(`/api/geocode?lat=${lat}&lng=${lng}`);
+      const edgeRes = await fetch(`/api/geocode?lat=${encodeURIComponent(lat)}&lng=${encodeURIComponent(lng)}&lang=${encodeURIComponent(docLang)}`);
       if (edgeRes.ok) {
         data = await edgeRes.json();
       }
@@ -67,14 +73,16 @@ const Geocoding = {
       // Fallback to direct Nominatim fetch
     }
 
-    if (!data) {
-      const url = `${NOMINATIM_BASE}/reverse?format=jsonv2&lat=${lat}&lon=${lng}&addressdetails=1&zoom=18`;
+    if (!data && isLocalDev()) {
+      const url = `${NOMINATIM_BASE}/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}&addressdetails=1&zoom=18`;
       const res = await fetch(url, {
-        headers: { 'Accept-Language': 'en', 'User-Agent': 'MyLocationLab/1.0 (https://mylocationlab.com)' },
+        headers: { 'Accept-Language': docLang },
       });
       if (!res.ok) throw new Error('Geocoding request failed');
       data = await res.json();
     }
+
+    if (!data) throw new Error('Geocoding request failed');
 
     const result = {
       displayName: data.display_name || '',
@@ -105,27 +113,34 @@ const Geocoding = {
    * @returns {Promise<Array>}
    */
   async forwardGeocode(query) {
-    const key = `forward:${query.toLowerCase().trim()}`;
+    if (!this.isLookupEnabled()) {
+      return [];
+    }
+
+    const docLang = (typeof document !== 'undefined' && document.documentElement.lang ? document.documentElement.lang : 'en').slice(0, 2).toLowerCase();
+    const key = `forward:${docLang}:${query.toLowerCase().trim()}`;
     if (cache.has(key)) return cache.get(key);
 
     let data;
     try {
-      const edgeRes = await fetch(`/api/geocode?q=${encodeURIComponent(query)}`);
+      const edgeRes = await fetch(`/api/geocode?q=${encodeURIComponent(query)}&lang=${encodeURIComponent(docLang)}`);
       if (edgeRes.ok) {
         data = await edgeRes.json();
       }
     } catch {
-      // Fallback
+      // Fallback only in local development
     }
 
-    if (!data) {
+    if (!data && isLocalDev()) {
       const url = `${NOMINATIM_BASE}/search?format=jsonv2&q=${encodeURIComponent(query)}&addressdetails=1&limit=5`;
       const res = await fetch(url, {
-        headers: { 'Accept-Language': 'en', 'User-Agent': 'MyLocationLab/1.0 (https://mylocationlab.com)' },
+        headers: { 'Accept-Language': docLang },
       });
       if (!res.ok) throw new Error('Geocoding request failed');
       data = await res.json();
     }
+
+    if (!data) throw new Error('Geocoding request failed');
 
     const results = data.map(item => ({
       displayName: item.display_name,

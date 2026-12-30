@@ -116,6 +116,54 @@ const intlSections = [
       { label: 'Glosarium Geodesi', href: '/id/glossary/' },
     ],
   },
+  {
+    code: 'ja',
+    name: '日本語 (Japanese)',
+    badge: 'JA',
+    links: [
+      { label: 'トップページ (GPS現在地)', href: '/ja/' },
+      { label: '現在の場所', href: '/ja/location/' },
+      { label: '位置情報ツール', href: '/ja/tools/' },
+      { label: 'ガイド・ナレッジベース', href: '/ja/guides/' },
+      { label: '技術比較', href: '/ja/comparisons/' },
+      { label: 'よくある質問 (FAQ)', href: '/ja/faq/' },
+      { label: '現在地を共有', href: '/ja/share-location/' },
+      { label: 'インタラクティブマップ', href: '/ja/maps/' },
+      { label: '測地学用語集', href: '/ja/glossary/' },
+    ],
+  },
+  {
+    code: 'it',
+    name: 'Italiano (Italian)',
+    badge: 'IT',
+    links: [
+      { label: 'Pagina Principale (GPS)', href: '/it/' },
+      { label: 'La Mia Posizione Attuale', href: '/it/location/' },
+      { label: 'Strumenti Geospaziali', href: '/it/tools/' },
+      { label: 'Guide e Knowledge Base', href: '/it/guides/' },
+      { label: 'Confronti Tecnici', href: '/it/comparisons/' },
+      { label: 'Domande Frequenti (FAQ)', href: '/it/faq/' },
+      { label: 'Condividi Posizione', href: '/it/share-location/' },
+      { label: 'Mappa Interattiva', href: '/it/maps/' },
+      { label: 'Glossario Geodetico', href: '/it/glossary/' },
+    ],
+  },
+  {
+    code: 'ru',
+    name: 'Русский (Russian)',
+    badge: 'RU',
+    links: [
+      { label: 'Главная (Поиск GPS)', href: '/ru/' },
+      { label: 'Моё текущее местоположение', href: '/ru/location/' },
+      { label: 'Геопространственные инструменты', href: '/ru/tools/' },
+      { label: 'Руководства и база знаний', href: '/ru/guides/' },
+      { label: 'Технические сравнения', href: '/ru/comparisons/' },
+      { label: 'Частые вопросы (FAQ)', href: '/ru/faq/' },
+      { label: 'Поделиться местоположением', href: '/ru/share-location/' },
+      { label: 'Интерактивная карта', href: '/ru/maps/' },
+      { label: 'Глоссарий геодезии', href: '/ru/glossary/' },
+    ],
+  },
 ];
 ---
 
@@ -140,7 +188,7 @@ const intlSections = [
       <div style="font-size: var(--text-sm); color: var(--color-text-secondary);">
         Developer and search engine feeds:
       </div>
-      <a href="/sitemap-index.xml" class="btn btn-secondary btn-sm" target="_blank" style="display: inline-flex; align-items: center; gap: 6px;">
+      <a href="/sitemap-index.xml" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 6px;">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4 11a9 9 0 0 1 9 9"/>
           <path d="M4 4a16 16 0 0 1 16 16"/>
@@ -189,7 +237,8 @@ const intlSections = [
                 {sec.links.map((link) => (
                   <li>
                     <a
-                      href={getLocalizedPath(link.href, lang)}
+                      href={link.href}
+                      hreflang={sec.code === 'pt' ? 'pt-BR' : sec.code}
                       style="color: var(--color-text-secondary); text-decoration: none; font-size: 0.825rem; transition: color var(--transition-fast);"
                     >
                       › {link.label}

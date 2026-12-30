@@ -572,6 +572,246 @@ const translations: Record<string, any> = {
     tool3Desc: "Perbandingan format",
     tool4Title: "Kalkulator Jarak",
     tool4Desc: "Jarak Haversine"
+  },
+  it: {
+    title: "Coordinate UTM e Datum Spiegati: Guida Completa | MyLocationLab",
+    description: "In breve: la proiezione Universal Transverse Mercator (UTM) proietta la superficie curva della Terra su 60 fusi metrici planari, utilizzando coordinate di falsa nord e falsa est.",
+    h1: "Coordinate UTM e Datum Geodetici Spiegati",
+    subtitle: "Una guida completa alle proiezioni su griglia metrica, alla numerazione dei fusi, alle false est e ai datum ellissoidici come WGS 84 e NAD83.",
+
+    inShort: "In breve: il sistema Universal Transverse Mercator (UTM) proietta la superficie sferica della Terra su una griglia metrica bidimensionale divisa in 60 fusi longitudinali di 6 gradi ciascuno. Invece dei gradi, l'UTM misura le posizioni in metri utilizzando coordinate Est (X) e Nord (Y) rispetto a un meridiano centrale e a una falsa origine.",
+
+    takeawaysTitle: "Punti Chiave",
+    takeaways: [
+      "L'UTM divide il mondo in 60 fusi di 6° di longitudine ciascuno, dal fuso 1 (180°W a 174°W) al fuso 60 (174°E a 180°E).",
+      "Le coordinate sono strettamente metriche: una falsa est di 500.000 metri evita valori negativi a ovest del meridiano centrale.",
+      "Un datum geodetico (come WGS 84 o NAD83) definisce il modello dell'ellissoide di riferimento; datum incompatibili possono spostare le coordinate di centinaia di metri.",
+      "La distorsione UTM rimane inferiore allo 0,1% all'interno di ciascun fuso, rendendolo la scelta principale per rilievi militari, edili e ingegneristici.",
+      "È possibile convertire senza problemi tra coordinate metriche UTM e coordinate angolari sferiche."
+    ],
+
+    pIntro1: "Quando ingegneri civili, unità militari e topografi misurano il territorio, i gradi di latitudine e longitudine pongono notevoli difficoltà di calcolo. Poiché i meridiani convergono verso i poli, le distanze angolari non corrispondono a metri fisici uniformi.",
+    pIntro2: "Per eliminare questo problema, la proiezione Universal Transverse Mercator (UTM) mappa l'ellissoide curvo della Terra su piani metrici piatti. Come dettagliato nella nostra guida su <a href='/guides/latitude-and-longitude-explained/'>latitudine e longitudine spiegate</a>, le coordinate sferiche richiedono equazioni trigonometriche, mentre l'UTM consente calcoli metrici pitagorici. Puoi convertire le griglie UTM in gradi decimali usando il nostro <a href='/tools/coordinate-converter/'>Convertitore di Coordinate</a>, oppure consultare il nostro confronto tra <a href='/comparisons/decimal-degrees-vs-dms/'>Gradi Decimali e DMS</a>. Per le basi della geodesia, consulta le voci del glossario per <a href='/glossary/#datum'>datum</a> e <a href='/glossary/#wgs-84'>WGS 84</a>.",
+
+    calloutBadge: "📐 Convertitore Istantaneo",
+    calloutTitle: "Converti UTM in Latitudine e Longitudine",
+    calloutDesc: "Traduci qualsiasi fuso UTM, coordinata est e nord in Gradi Decimali, DMS o MGRS.",
+    calloutBtn: "Apri il Convertitore di Coordinate →",
+
+    h2Zones: "1. I 60 Fusi UTM: Come È Suddivisa la Terra",
+    pZones1: "L'UTM divide il globo tra 80° Sud e 84° Nord di latitudine in 60 fusi longitudinali, ciascuno ampio 6 gradi. I fusi sono numerati da 1 a 60 a partire dalla Linea Internazionale del Cambio di Data (180° Ovest) procedendo verso est.",
+    zoneBullet1: "Larghezza del Fuso: 6 gradi di longitudine (~668 km di larghezza all'equatore, restringendosi verso i poli).",
+    zoneBullet2: "Meridiano Centrale: ciascun fuso è centrato su un meridiano con fattore di scala 0,9996 per ridurre al minimo la distorsione ai bordi.",
+    zoneBullet3: "Fasce di Latitudine: 20 fasce di latitudine da 8° ciascuna (indicate dalle lettere da C a X, omettendo I e O) identificano le zone nord-sud.",
+
+    h2EastingNorthing: "2. Capire Est, Nord e False Origini",
+    pEasting1: "A differenza di latitudine e longitudine, che usano segni negativi per gli emisferi meridionale e occidentale, le coordinate UTM utilizzano esclusivamente valori positivi in metri grazie alle false origini:",
+    eastBullet1: "Falsa Est (500.000 m): al meridiano centrale di ogni fuso viene assegnata arbitrariamente una coordinata Est di 500.000 metri. I punti a ovest hanno Est < 500.000 m; i punti a est hanno Est > 500.000 m.",
+    eastBullet2: "Nord nell'Emisfero Settentrionale: l'Equatore corrisponde a 0 metri Nord e cresce verso nord fino a circa 9.300.000 metri vicino all'Artico.",
+    eastBullet3: "Falsa Nord nell'Emisfero Meridionale (10.000.000 m): per evitare numeri negativi a sud, all'Equatore viene assegnata una falsa nord di 10.000.000 di metri, che decresce verso sud in direzione dell'Antartide.",
+
+    h2Datums: "3. Che Cos'è un Datum Geodetico? (WGS 84 vs NAD83 vs ETRS89)",
+    pDatums1: "Una coordinata priva di un datum geodetico definito è priva di significato. Un datum specifica il modello matematico dell'ellissoide che rappresenta la forma della Terra, insieme a un punto di origine e a un orientamento:",
+    datumWgs: "WGS 84 (World Geodetic System 1984): lo standard globale utilizzato dai satelliti GPS e dai motori di mappatura web (EPSG:4326).",
+    datumNad: "NAD83 (North American Datum 1983): ottimizzato per la placca tettonica nordamericana. In alcune regioni, le coordinate NAD83 differiscono dal WGS 84 di 1-2 metri a causa della deriva dei continenti.",
+    datumEtrs: "ETRS89 (European Terrestrial Reference System 1989): legato alla placca eurasiatica stabile per i rilievi catastali europei.",
+
+    workedExampleTitle: "Esempio Pratico: Leggere una Coordinata UTM",
+    workedExampleIntro: "Coordinata di esempio: 10S 551412m E 4180421m N (San Francisco, CA)",
+    workedExampleStep1: "Fuso '10': indica il fuso longitudinale 10 (esteso da 126°W a 120°W).",
+    workedExampleStep2: "Fascia 'S': indica la fascia di latitudine compresa tra 32°N e 40°N.",
+    workedExampleStep3: "Est '551,412m E': 51.412 metri a est del meridiano centrale del fuso 10 (123°W).",
+    workedExampleStep4: "Nord '4,180,421m N': esattamente 4.180.421 metri a nord dell'Equatore.",
+
+    commonMistakesTitle: "Errori Comuni con UTM e Datum",
+    commonMistakes: [
+      { mistake: "Omettere il numero del fuso UTM", explanation: "Poiché ogni fuso riutilizza la falsa est di 500.000 m, una coppia Est e Nord priva del numero di fuso potrebbe indicare 60 luoghi diversi sulla Terra." },
+      { mistake: "Confondere WGS 84 e datum storici locali", explanation: "Riportare coordinate GPS WGS 84 su una vecchia mappa ED50 o Tokyo Datum può introdurre errori da 100 a 500 metri." },
+      { mistake: "Tentare di misurare distanze attraverso i confini dei fusi", explanation: "Le coordinate UTM di fusi adiacenti non possono essere sottratte direttamente con la distanza euclidea; vanno prima convertite in latitudine/longitudine geodetiche o riproiettate in un fuso comune." }
+    ],
+
+    faqs: [
+      { question: "Perché topografi e militari usano l'UTM invece della latitudine/longitudine GPS?", answer: "Le coordinate UTM sono misurate in metri standard su un piano cartesiano piatto. Topografi e militari possono calcolare distanze e aree usando la geometria di base senza complessa trigonometria sferica." },
+      { question: "Cosa succede all'UTM ai Poli Nord e Sud?", answer: "L'UTM si ferma a 80° Sud e 84° Nord di latitudine perché la convergenza longitudinale causa una distorsione estrema. Le regioni polari utilizzano invece la proiezione Universal Polar Stereographic (UPS)." },
+      { question: "Che relazione c'è tra MGRS e UTM?", answer: "Il Military Grid Reference System (MGRS) è un'estensione alfanumerica dell'UTM. Suddivide ogni fuso UTM di 6° × 8° in quadrati di 100.000 metri identificati da due lettere, seguite da coordinate numeriche di griglia." }
+    ],
+
+    nextStepsTitle: "Prossimi Passi",
+    nextSteps: [
+      { title: "Converti Coordinate Ora", href: "/tools/coordinate-converter/", desc: "Traduci le coordinate tra fusi della griglia UTM, Gradi Decimali e DMS." },
+      { title: "Guida a Latitudine e Longitudine", href: "/guides/latitude-and-longitude-explained/", desc: "Padroneggia il sistema di coordinate angolari sferiche alla base di tutti i datum." },
+      { title: "Confronto Gradi Decimali vs DMS", href: "/comparisons/decimal-degrees-vs-dms/", desc: "Scopri come le coordinate sessagesimali si confrontano con i moderni standard decimali." }
+    ],
+
+    connectedGuides: "🔗 Guide Collegate e Strumenti Pratici",
+    tool1Title: "Convertitore di Coordinate",
+    tool1Desc: "Converti UTM, DD e DMS",
+    tool2Title: "Latitudine e Longitudine",
+    tool2Desc: "Guida base alle coordinate geodetiche",
+    tool3Title: "Decimali vs DMS",
+    tool3Desc: "Confronto tra formati",
+    tool4Title: "Calcolatore di Distanza",
+    tool4Desc: "Risolutore geodetico Haversine"
+  },
+  ja: {
+    title: "UTM座標と測地系（データム）の完全解説 | MyLocationLab",
+    description: "要約：ユニバーサル横メルカトル図法（UTM）は、地球の曲面を60の平面メートル座標ゾーンに投影し、偽東距（False Easting）と偽北距（False Northing）を使用します。",
+    h1: "UTM座標と測地系（データム）の解説",
+    subtitle: "メートル法のグリッド投影、ゾーン番号、偽東距、および WGS 84 や NAD83 などの楕円体データムに関する包括的なガイド。",
+
+    inShort: "要約：ユニバーサル横メルカトル（UTM）座標系は、地球の球面を経度6度ごとの60ゾーンに分割した2次元メートル法グリッドへ投影します。角度（度）の代わりに、中央子午線と偽原点を基準にした東距（Easting / X）と北距（Northing / Y）のメートル値で位置を表します。",
+
+    takeawaysTitle: "重要なポイント",
+    takeaways: [
+      "UTMは世界を経度6°ごとの60ゾーンに分割します（ゾーン1：180°W〜174°W から ゾーン60：174°E〜180°E）。",
+      "座標は厳密なメートル法で、500,000メートルの偽東距により中央子午線より西側でも負の値を回避します。",
+      "測地系（WGS 84 や NAD83 など）は基準楕円体モデルを定義し、データムの不一致は数百メートルの位置ずれを引き起こします。",
+      "各ゾーン内のUTMの歪みは0.1%未満に抑えられるため、軍事、建設、工学測量で広く採用されています。",
+      "メートル法のUTM座標と球面角度座標（緯度・経度）の間でスムーズに変換できます。"
+    ],
+
+    pIntro1: "土木技術者、軍隊、地形測量士が土地を計測する際、緯度・経度の度数法では計算が極めて煩雑になります。子午線は両極に向かって収束するため、同じ角度差でも場所によって実際のメートル距離が異なるからです。",
+    pIntro2: "この問題を解決するため、ユニバーサル横メルカトル図法（UTM）は地球の湾曲した楕円体を平面のメートル法座標系に投影します。<a href='/guides/latitude-and-longitude-explained/'>緯度と経度の解説</a>ガイドで詳しく説明しているように、球面座標には三角関数が必要ですが、UTMではピタゴラスの定理による直線距離計算が可能です。<a href='/tools/coordinate-converter/'>座標変換ツール</a>を使えばUTMグリッドを10進度へ変換でき、<a href='/comparisons/decimal-degrees-vs-dms/'>10進度 vs DMS</a>の比較も確認できます。測地学の基礎については、用語集の<a href='/glossary/#datum'>データム</a>および<a href='/glossary/#wgs-84'>WGS 84</a>の項目を参照してください。",
+
+    calloutBadge: "📐 即時変換ツール",
+    calloutTitle: "UTMを緯度・経度に変換",
+    calloutDesc: "任意のUTMゾーン、東距（Easting）、北距（Northing）を10進度、DMS、または MGRS へ変換できます。",
+    calloutBtn: "座標変換ツールを開く →",
+
+    h2Zones: "1. 60のUTMゾーン：地球の分割方法",
+    pZones1: "UTMは南緯80°から北緯84°までの地球を経度6度幅の60ゾーンに分割します。ゾーン番号は日付変更線（西経180°）から東に向かって1から60まで割り当てられています。",
+    zoneBullet1: "ゾーン幅：経度6度（赤道付近で約668 km、極に向かうにつれて狭くなります）。",
+    zoneBullet2: "中央子午線：各ゾーン端の歪みを最小限に抑えるため、中央子午線には縮尺係数 0.9996 が適用されます。",
+    zoneBullet3: "緯度帯：8°ごとの20の緯度帯（I と O を除く C から X までのアルファベット）で南北の帯を識別します。",
+
+    h2EastingNorthing: "2. 東距（Easting）・北距（Northing）と偽原点",
+    pEasting1: "南半球や西半球でマイナス符号を使う緯度・経度とは異なり、UTM座標は偽原点によって常に正のメートル値で表されます。",
+    eastBullet1: "偽東距（500,000 m）：各ゾーンの中央子午線に 500,000 メートルを割り当てます。中央子午線より西は 500,000m 未満、東は 500,000m 超となります。",
+    eastBullet2: "北半球の北距（Northing）：赤道を 0 メートルとし、北極付近に向かって約 9,300,000 メートルまで増加します。",
+    eastBullet3: "南半球の偽北距（10,000,000 m）：南半球で負の数を避けるため、赤道を 10,000,000 メートルと定め、南極に向かって減少します。",
+
+    h2Datums: "3. 測地系（データム）とは？（WGS 84 vs NAD83 vs ETRS89）",
+    pDatums1: "定義された測地系のない座標に意味はありません。データムは地球の形状を表す数学的な楕円体モデルと、その原点および向きを指定します。",
+    datumWgs: "WGS 84（世界測地系1984）：GPS衛星やWeb地図エンジンで採用されている世界標準です（EPSG:4326）。",
+    datumNad: "NAD83（北米測地系1983）：北米プレートに最適化された測地系です。地殻変動の影響により、地域によっては WGS 84 と 1〜2 メートル程度の差が生じます。",
+    datumEtrs: "ETRS89（欧州地球基準系1989）：欧州の地籍測量のために安定したユーラシアプレートへ固定された測地系です。",
+
+    workedExampleTitle: "実例：UTM座標の読み方",
+    workedExampleIntro: "座標例：10S 551412m E 4180421m N（アメリカ・サンフランシスコ）",
+    workedExampleStep1: "ゾーン '10'：経度ゾーン10（126°W〜120°W）を示します。",
+    workedExampleStep2: "緯度帯 'S'：北緯32°〜40°の緯度帯を示します。",
+    workedExampleStep3: "東距 '551,412m E'：ゾーン10の中央子午線（123°W）より東に 51,412 メートル。",
+    workedExampleStep4: "北距 '4,180,421m N'：赤道からちょうど 4,180,421 メートル北。",
+
+    commonMistakesTitle: "UTMとデータムでよくある間違い",
+    commonMistakes: [
+      { mistake: "UTMゾーン番号を省略してしまう", explanation: "すべてのゾーンで 500,000m の偽東距が再利用されるため、ゾーン番号のない東距・北距は地球上の60か所の別々の場所を指し得ます。" },
+      { mistake: "WGS 84 と古い地域測地系を混同する", explanation: "WGS 84 のGPS座標を古い ED50 や旧日本測地系（Tokyo Datum）の地図にそのままプロットすると、100〜500メートルの誤差が生じます。" },
+      { mistake: "ゾーン境界をまたいで距離を測定しようとする", explanation: "隣接する異なるゾーンのUTM座標をそのままユークリッド距離で引き算することはできません。先に緯度・経度へ変換するか、共通のゾーンへ再投影する必要があります。" }
+    ],
+
+    faqs: [
+      { question: "なぜ測量士や軍はGPSの緯度・経度ではなくUTMを使うのですか？", answer: "UTM座標は平面の直交座標上で標準的なメートル単位で表されるため、複雑な球面三角法を使わずに基本的な幾何学だけで距離や面積を計算できるからです。" },
+      { question: "北極と南極ではUTMはどうなりますか？", answer: "子午線の収束による極端な歪みのため、UTMは南緯80°・北緯84°までで終了します。極地では代わりにユニバーサル極ステレオ図法（UPS）が使用されます。" },
+      { question: "MGRSとUTMの関係は何ですか？", answer: "軍事グリッド参照システム（MGRS）はUTMの英数字拡張版です。各6° × 8°のUTMゾーンを2文字の英字で識別される100,000メートル四方の区画に細分化し、その後に数値グリッド座標を続けます。" }
+    ],
+
+    nextStepsTitle: "次のステップ",
+    nextSteps: [
+      { title: "今すぐ座標を変換", href: "/tools/coordinate-converter/", desc: "UTMグリッドゾーン、10進度、DMSの間で座標を相互変換できます。" },
+      { title: "緯度と経度のガイド", href: "/guides/latitude-and-longitude-explained/", desc: "すべてのデータムの基盤となる球面角度座標系を習得しましょう。" },
+      { title: "10進度 vs DMS の比較", href: "/comparisons/decimal-degrees-vs-dms/", desc: "60進法表記と現代の10進法標準の違いを学べます。" }
+    ],
+
+    connectedGuides: "🔗 関連ガイドと実用ツール",
+    tool1Title: "座標変換ツール",
+    tool1Desc: "UTM、DD、DMS を変換",
+    tool2Title: "緯度と経度",
+    tool2Desc: "測地座標の入門ガイド",
+    tool3Title: "10進度 vs DMS",
+    tool3Desc: "形式の比較",
+    tool4Title: "距離計算ツール",
+    tool4Desc: "ハバーサイン測地線計算"
+  },
+  ru: {
+    title: "Координаты UTM и датумы: полное руководство | MyLocationLab",
+    description: "Кратко: универсальная поперечная проекция Меркатора (UTM) проецирует кривую поверхность Земли на 60 плоских метрических зон с использованием ложного смещения на север и восток.",
+    h1: "Координаты UTM и геодезические датумы: подробное объяснение",
+    subtitle: "Полное руководство по метрическим сеточным проекциям, нумерации зон, ложному смещению на восток и эллипсоидальным датумам вроде WGS 84 и NAD83.",
+
+    inShort: "Кратко: система Universal Transverse Mercator (UTM) проецирует сферическую поверхность Земли на двумерную метрическую сетку, разделенную на 60 долготных зон по 6 градусов каждая. Вместо градусов UTM измеряет положение в метрах с помощью координат Easting (X) и Northing (Y) относительно осевого меридиана и ложного начала координат.",
+
+    takeawaysTitle: "Ключевые выводы",
+    takeaways: [
+      "UTM делит мир на 60 зон по 6° долготы: от зоны 1 (180°W до 174°W) до зоны 60 (174°E до 180°E).",
+      "Координаты строго метрические: ложное смещение на восток (False Easting) в 500 000 метров исключает отрицательные значения к западу от осевого меридиана.",
+      "Геодезический датум (например, WGS 84 или NAD83) задает модель опорного эллипсоида; несовпадение датумов может сместить координаты на сотни метров.",
+      "Искажения UTM внутри каждой зоны остаются менее 0,1%, что делает систему основным выбором для военных, строительных и инженерных съемок.",
+      "Вы можете свободно конвертировать метрические координаты UTM в сферические угловые координаты и обратно."
+    ],
+
+    pIntro1: "Когда инженеры-строители, военные подразделения и топографы выполняют съемку местности, градусы широты и долготы создают серьезные вычислительные трудности. Поскольку меридианы сходятся к полюсам, угловые расстояния не соответствуют одинаковому числу физических метров.",
+    pIntro2: "Чтобы устранить эту проблему, проекция Universal Transverse Mercator (UTM) переносит изогнутый эллипсоид Земли на плоские метрические зоны. Как подробно описано в нашем руководстве <a href='/guides/latitude-and-longitude-explained/'>о широте и долготе</a>, сферические координаты требуют тригонометрических формул, тогда как UTM позволяет использовать теорему Пифагора в метрах. Перевести сетку UTM обратно в десятичные градусы можно с помощью нашего <a href='/tools/coordinate-converter/'>Конвертера координат</a>, а также изучить сравнение <a href='/comparisons/decimal-degrees-vs-dms/'>десятичных градусов и DMS</a>. Базовые понятия геодезии доступны в глоссарии: <a href='/glossary/#datum'>датум</a> и <a href='/glossary/#wgs-84'>WGS 84</a>.",
+
+    calloutBadge: "📐 Мгновенный конвертер",
+    calloutTitle: "Конвертировать UTM в широту и долготу",
+    calloutDesc: "Переведите любую зону UTM, восточное и северное смещение в десятичные градусы, DMS или MGRS.",
+    calloutBtn: "Открыть конвертер координат →",
+
+    h2Zones: "1. 60 зон UTM: как разделена Земля",
+    pZones1: "UTM делит земной шар между 80° южной и 84° северной широты на 60 долготных зон шириной по 6 градусов. Зоны нумеруются от 1 до 60, начиная с линии перемены дат (180° западной долготы) и двигаясь на восток.",
+    zoneBullet1: "Ширина зоны: 6 градусов долготы (~668 км на экваторе с сужением к полюсам).",
+    zoneBullet2: "Осевой меридиан: каждая зона центрируется по меридиану с масштабным коэффициентом 0,9996 для минимизации искажений на краях.",
+    zoneBullet3: "Полосы широты: 20 полос по 8° (обозначаются буквами от C до X, исключая I и O) определяют положение с юга на север.",
+
+    h2EastingNorthing: "2. Easting, Northing и ложные начала координат",
+    pEasting1: "В отличие от широты и долготы, где для южного и западного полушарий используются отрицательные знаки, координаты UTM применяют только положительные метрические значения за счет ложных начал:",
+    eastBullet1: "Ложное восточное смещение (500 000 м): осевому меридиану каждой зоны условно присваивается значение Easting 500 000 метров. Точки к западу имеют Easting < 500 000 м; точки к востоку — Easting > 500 000 м.",
+    eastBullet2: "Северное смещение в Северном полушарии (Northing): экватор равен 0 метров и возрастает к северу примерно до 9 300 000 метров у Арктики.",
+    eastBullet3: "Ложное северное смещение в Южном полушарии (10 000 000 м): чтобы избежать отрицательных чисел на юге, экватору присваивается значение 10 000 000 метров, уменьшающееся к Антарктиде.",
+
+    h2Datums: "3. Что такое геодезический датум? (WGS 84 vs NAD83 vs ETRS89)",
+    pDatums1: "Координата без указания геодезического датума лишена смысла. Датум задает математическую модель эллипсоида, описывающего форму Земли, а также точку отсчета и ориентацию:",
+    datumWgs: "WGS 84 (World Geodetic System 1984): глобальный стандарт, используемый спутниками GPS и веб-картами (EPSG:4326).",
+    datumNad: "NAD83 (North American Datum 1983): оптимизирован для Североамериканской тектонической плиты. В некоторых регионах координаты NAD83 отличаются от WGS 84 на 1–2 метра из-за дрейфа континентов.",
+    datumEtrs: "ETRS89 (European Terrestrial Reference System 1989): привязан к стабильной Евразийской плите для европейской кадастровой съемки.",
+
+    workedExampleTitle: "Практический пример: чтение координаты UTM",
+    workedExampleIntro: "Пример координаты: 10S 551412m E 4180421m N (Сан-Франциско, США)",
+    workedExampleStep1: "Зона '10': обозначает долготную зону 10 (от 126°W до 120°W).",
+    workedExampleStep2: "Полоса 'S': обозначает широтную полосу между 32°N и 40°N.",
+    workedExampleStep3: "Easting '551,412m E': на 51 412 метров восточнее осевого меридиана зоны 10 (123°W).",
+    workedExampleStep4: "Northing '4,180,421m N': ровно на 4 180 421 метр севернее экватора.",
+
+    commonMistakesTitle: "Частые ошибки при работе с UTM и датумами",
+    commonMistakes: [
+      { mistake: "Пропуск номера зоны UTM", explanation: "Поскольку каждая зона повторно использует ложное смещение 500 000 м, пара Easting и Northing без номера зоны может указывать на 60 разных мест на Земле." },
+      { mistake: "Смешивание WGS 84 и старых локальных датумов", explanation: "Нанесение GPS-координат WGS 84 на старую карту в ED50 или Tokyo Datum способно привести к погрешности от 100 до 500 метров." },
+      { mistake: "Попытка измерять расстояния через границы зон", explanation: "Координаты UTM из соседних зон нельзя вычитать напрямую по евклидовой формуле; сначала их необходимо перевести в геодезическую широту/долготу или перепроецировать в общую зону." }
+    ],
+
+    faqs: [
+      { question: "Почему геодезисты и военные используют UTM вместо GPS-широты и долготы?", answer: "Координаты UTM измеряются в стандартных метрах на плоской декартовой сетке. Это позволяет вычислять расстояния и площади с помощью базовой геометрии без сложной сферической тригонометрии." },
+      { question: "Что происходит с UTM на Северном и Южном полюсах?", answer: "Действие UTM прекращается на 80° южной и 84° северной широты из-за сильного схождения меридианов и искажений. Для полярных регионов применяется универсальная полярная стереографическая проекция (UPS)." },
+      { question: "Как MGRS связана с UTM?", answer: "Военная система координат MGRS (Military Grid Reference System) — это буквенно-цифровое расширение UTM. Она делит каждую зону UTM размером 6° × 8° на квадраты 100 000 × 100 000 метров, обозначаемые двумя буквами, за которыми следуют числовые координаты сетки." }
+    ],
+
+    nextStepsTitle: "Следующие шаги",
+    nextSteps: [
+      { title: "Конвертировать координаты сейчас", href: "/tools/coordinate-converter/", desc: "Переводите координаты между зонами сетки UTM, десятичными градусами и DMS." },
+      { title: "Руководство по широте и долготе", href: "/guides/latitude-and-longitude-explained/", desc: "Освойте сферическую угловую систему координат, лежащую в основе всех датумов." },
+      { title: "Сравнение десятичных градусов и DMS", href: "/comparisons/decimal-degrees-vs-dms/", desc: "Узнайте, чем шестидесятеричные координаты отличаются от современных десятичных стандартов." }
+    ],
+
+    connectedGuides: "🔗 Связанные руководства и практические инструменты",
+    tool1Title: "Конвертер координат",
+    tool1Desc: "Перевод UTM, DD и DMS",
+    tool2Title: "Широта и долгота",
+    tool2Desc: "Основы геодезических координат",
+    tool3Title: "Десятичные vs DMS",
+    tool3Desc: "Сравнение форматов",
+    tool4Title: "Калькулятор расстояний",
+    tool4Desc: "Геодезический расчет (гаверсинус)"
   }
 };
 
@@ -585,7 +825,7 @@ const c = translations[lang] || translations.en;
   h1={c.h1}
   subtitle={c.subtitle}
   section="guides"
-  sectionLabel={lang === 'es' ? 'Guías Prácticas' : lang === 'fr' ? 'Guides Pratiques' : lang === 'de' ? 'Praxis-Leitfäden' : lang === 'pt' ? 'Guias Práticos' : lang === 'hi' ? 'मार्गदर्शिका' : lang === 'id' ? 'Panduan Praktis' : 'Practical Guides'}
+  sectionLabel={lang === 'es' ? 'Guías Prácticas' : lang === 'fr' ? 'Guides Pratiques' : lang === 'de' ? 'Praxis-Leitfäden' : lang === 'pt' ? 'Guias Práticos' : lang === 'hi' ? 'मार्गदर्शिका' : lang === 'id' ? 'Panduan Praktis' : lang === 'it' ? 'Guide Pratiche' : lang === 'ja' ? '実践ガイド' : lang === 'ru' ? 'Практические руководства' : 'Practical Guides'}
   readTime="9 min"
   publishDate="2026-09-15"
   modifiedDate="2026-09-22"

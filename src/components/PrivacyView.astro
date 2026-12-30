@@ -58,6 +58,9 @@ const pageUrl = getLocalizedPath('/privacy/', lang);
       <ul>
         <li><strong>{c.tp1Title}</strong> {c.tp1Desc}</li>
         <li><strong>{c.tp2Title}</strong> {c.tp2Desc}</li>
+        {c.tpExtra?.map((item) => (
+          <li><strong>{item.title}</strong> {item.desc}</li>
+        ))}
       </ul>
       <p>{c.pThirdParty2}</p>
 

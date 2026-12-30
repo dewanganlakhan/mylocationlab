@@ -5,7 +5,6 @@
    ============================================================ */
 @import url("./tokens.css");
 @import url("./base.css");
-@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600;700&display=swap');
 
 :root {
   /* Bazzly Light Theme Color System */
@@ -196,47 +195,25 @@ html.theme-transition *::after {
   transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out) !important;
 }
 
-/* ---------- Reset & Base ---------- */
+/* ---------- Reset & Base Overrides (shared base rules live in base.css) ---------- */
 *,
 *::before,
 *::after {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-html, body {
-  overflow-x: clip;
-}
-
 html {
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-height) + var(--space-8));
 }
 
 body {
-  font-family: var(--font-body);
-  font-size: var(--text-md);
   font-weight: 400;
-  line-height: 1.75;
   color: var(--color-text-primary);
   background-color: var(--color-bg-primary);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
   min-height: 100dvh;
-  caret-color: var(--color-accent);
-}
-
-::selection {
-  background: rgba(14, 165, 233, 0.25);
-  color: var(--color-ink);
-}
-
-:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
 }
 
 button:active, a:active {
@@ -508,13 +485,4 @@ button, input, select, textarea {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-ink-rule);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *:not(.keep-motion), *:not(.keep-motion)::before, *:not(.keep-motion)::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
 }

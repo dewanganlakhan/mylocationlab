@@ -269,6 +269,114 @@ const translations: Record<string, any> = {
       { question: "Mengapa lokasi IP saya menunjukkan kota yang berbeda?", answer: "IP Anda ditetapkan oleh ISP Anda, dan lokasi terdaftarnya mungkin merupakan kantor regional atau pusat routing mereka, bukan alamat fisik Anda." },
       { question: "Apakah orang lain bisa melacak saya melalui alamat IP?", answer: "Alamat IP mengungkap perkiraan kota dan ISP Anda, tetapi TIDAK nama, alamat jalan, atau lokasi tepat Anda." }
     ]
+  },
+  it: {
+    title: "La Mia Posizione IP — Controlla il Tuo Indirizzo IP | MyLocationLab",
+    description: "Scopri la tua posizione attuale in base al tuo indirizzo IP. Visualizza il tuo IP pubblico, ISP, città, regione, paese e coordinate approssimative.",
+    h1: "La Mia Posizione",
+    h1Accent: "IP",
+    subtitle: "Visualizza la tua posizione determinata dal tuo indirizzo IP. Non serve il GPS: ecco dove Internet pensa che tu sia.",
+    cardTitle: "La Tua Posizione IP",
+    loadingText: "Rilevamento della tua posizione IP...",
+    lblIp: "Indirizzo IP",
+    lblLat: "Latitudine",
+    lblLng: "Longitudine",
+    lblCity: "Città",
+    lblRegion: "Regione",
+    lblCountry: "Paese",
+    lblTz: "Fuso Orario",
+    lblIsp: "ISP",
+    btnCopy: "📋 Copia IP",
+    btnMaps: "🗺️ Apri in Mappe",
+    h2What: "Cos'è la Geolocalizzazione IP?",
+    pWhat1: "La geolocalizzazione IP determina la tua posizione approssimativa in base al tuo indirizzo IP pubblico, l'etichetta di instradamento assegnata alla tua connessione Internet dal tuo fornitore di servizi Internet (ISP). Per capire in che modo l'instradamento di rete differisce dalla triangolazione satellitare, confronta <a href='/comparisons/gps-vs-ip-location/'>GPS vs posizione IP</a> o leggi la nostra <a href='/guides/ip-geolocation-accuracy/'>guida sulla precisione della geolocalizzazione IP</a>.",
+    pWhat2: "Mentre i sensori hardware forniscono coordinate esatte nella nostra pagina dedicata alla <a href='/gps/'>posizione GPS satellitare</a>, le ricerche IP interrogano database cartografici commerciali senza richiedere autorizzazioni per i sensori del dispositivo. Se la città segnalata appare errata a causa dell'instradamento dell'operatore, consulta la nostra <a href='/guides/wrong-location/'>guida alla risoluzione della posizione errata</a> oppure leggi la voce sulla <a href='/glossary/#ip-geolocation'>geolocalizzazione IP nel glossario</a> per i dettagli sul protocollo.",
+    h2Limit: "Limiti della Geolocalizzazione IP",
+    bullets: [
+      "Precisione — Tipicamente tra 5 e 50 km a seconda dell'instradamento dell'ISP e dell'infrastruttura regionale",
+      "Impatto di VPN / Proxy — Mostra la posizione del server di uscita, non la tua abitazione fisica",
+      "Reti mobili CGNAT — Può mostrare il gateway regionale dell'operatore invece della tua città locale",
+      "Reti aziendali — Riflette la sede centrale o i gateway proxy centralizzati"
+    ],
+    h3Related: "Strumenti di Localizzazione Correlati",
+    faq: [
+      { question: "Cos'è un indirizzo IP?", answer: "Un indirizzo IP (Internet Protocol) è un identificatore numerico univoco assegnato al tuo dispositivo quando è connesso a Internet. Funziona come un indirizzo del mittente digitale per il traffico web." },
+      { question: "Quanto è precisa la posizione basata su IP?", answer: "La posizione IP è generalmente precisa a livello di città o regione (10-50 km). Non può individuare il tuo indirizzo civico esatto. Per una posizione precisa, usa i nostri strumenti GPS." },
+      { question: "Perché la mia posizione IP mostra una città diversa?", answer: "Il tuo IP viene assegnato dal tuo ISP e la sua posizione registrata potrebbe essere la sua sede regionale o il centro di instradamento, non il tuo indirizzo fisico." },
+      { question: "Qualcuno può rintracciarmi tramite il mio indirizzo IP?", answer: "Un indirizzo IP rivela la tua città approssimativa e il tuo ISP, ma NON il tuo nome, il tuo indirizzo stradale o la tua posizione esatta." }
+    ]
+  },
+  ja: {
+    title: "自分のIP位置情報 — IPアドレスを確認 | MyLocationLab",
+    description: "IPアドレスに基づいて現在のおおよその位置を確認できます。パブリックIP、ISP、市区町村、地域、国、おおよその座標を表示します。",
+    h1: "自分のIP",
+    h1Accent: "位置情報",
+    subtitle: "IPアドレスから判定されるあなたの位置を確認できます。GPSは不要で、インターネット上であなたがどこにいると認識されているかを表示します。",
+    cardTitle: "あなたのIP位置情報",
+    loadingText: "IP位置情報を検出しています...",
+    lblIp: "IPアドレス",
+    lblLat: "緯度",
+    lblLng: "経度",
+    lblCity: "市区町村",
+    lblRegion: "地域 / 都道府県",
+    lblCountry: "国",
+    lblTz: "タイムゾーン",
+    lblIsp: "ISP",
+    btnCopy: "📋 IPをコピー",
+    btnMaps: "🗺️ マップで開く",
+    h2What: "IPジオロケーションとは？",
+    pWhat1: "IPジオロケーションは、インターネットサービスプロバイダー（ISP）から割り当てられたパブリックIPアドレス（インターネット接続のルーティング識別子）に基づいておおよその位置を特定する仕組みです。ネットワークルーティングと衛星測位の違いについては、<a href='/comparisons/gps-vs-ip-location/'>GPSとIP位置情報の比較</a>や<a href='/guides/ip-geolocation-accuracy/'>IPジオロケーション精度ガイド</a>をご覧ください。",
+    pWhat2: "<a href='/gps/'>衛星GPS位置情報</a>ページではデバイスのセンサーで正確な座標を取得できますが、IPルックアップはセンサーの許可を必要とせず商用マッピングデータベースを参照します。通信事業者のルーティングにより表示される都市が実際と異なる場合は、<a href='/guides/wrong-location/'>位置情報が正しく表示されない場合の対処ガイド</a>や、プロトコルの詳細をまとめた<a href='/glossary/#ip-geolocation'>IPジオロケーションの用語解説</a>をご参照ください。",
+    h2Limit: "IPジオロケーションの制限",
+    bullets: [
+      "精度 — ISPのルーティングや地域インフラにより、通常5〜50km程度の誤差があります",
+      "VPN / プロキシの影響 — 実際の自宅ではなく、出口サーバーの位置が表示されます",
+      "モバイルCGNATネットワーク — 実際の市区町村ではなく、通信事業者の地域ゲートウェイが表示されることがあります",
+      "企業ネットワーク — 本社拠点や集中管理されたプロキシゲートウェイの位置が反映されます"
+    ],
+    h3Related: "関連する位置情報ツール",
+    faq: [
+      { question: "IPアドレスとは何ですか？", answer: "IP（Internet Protocol）アドレスとは、インターネットに接続した際にデバイスへ割り当てられる固有の数値識別子です。Web通信におけるデジタルの差出人住所のように機能します。" },
+      { question: "IPベースの位置情報はどれくらい正確ですか？", answer: "IP位置情報は通常、都市または地域レベル（10〜50km）の精度です。正確な番地までは特定できません。高精度な位置情報が必要な場合は、GPSツールをご利用ください。" },
+      { question: "IP位置情報で別の都市が表示されるのはなぜですか？", answer: "IPアドレスはISPによって割り当てられており、登録されている所在地が実際の住所ではなく、ISPの地域拠点やルーティングセンターになっている場合があるためです。" },
+      { question: "IPアドレスから誰かに追跡されることはありますか？", answer: "IPアドレスから分かるのはおおよその都市とISPまでであり、氏名、住所、正確な現在地が特定されることはありません。" }
+    ]
+  },
+  ru: {
+    title: "Моё местоположение по IP — Проверить IP-адрес | MyLocationLab",
+    description: "Определите своё текущее местоположение по IP-адресу. Просмотрите публичный IP, провайдера (ISP), город, регион, страну и примерные координаты.",
+    h1: "Моё местоположение",
+    h1Accent: "по IP",
+    subtitle: "Узнайте своё местоположение, определяемое по IP-адресу. GPS не требуется — здесь показано, где интернет считает, что вы находитесь.",
+    cardTitle: "Ваше местоположение по IP",
+    loadingText: "Определение вашего местоположения по IP...",
+    lblIp: "IP-адрес",
+    lblLat: "Широта",
+    lblLng: "Долгота",
+    lblCity: "Город",
+    lblRegion: "Регион",
+    lblCountry: "Страна",
+    lblTz: "Часовой пояс",
+    lblIsp: "ISP",
+    btnCopy: "📋 Копировать IP",
+    btnMaps: "🗺️ Открыть на картах",
+    h2What: "Что такое IP-геолокация?",
+    pWhat1: "IP-геолокация определяет ваше примерное местоположение по публичному IP-адресу — сетевому идентификатору маршрутизации, который интернет-провайдер (ISP) назначает вашему подключению. Чтобы понять, чем сетевая маршрутизация отличается от спутниковой триангуляции, сравните <a href='/comparisons/gps-vs-ip-location/'>GPS и определение по IP</a> или прочитайте наше <a href='/guides/ip-geolocation-accuracy/'>руководство по точности IP-геолокации</a>.",
+    pWhat2: "В то время как аппаратные датчики выдают точные координаты на странице <a href='/gps/'>спутникового GPS-позиционирования</a>, поиск по IP обращается к коммерческим картографическим базам данных без запроса разрешений на доступ к датчикам устройства. Если указанный город неверен из-за маршрутизации оператора, ознакомьтесь с <a href='/guides/wrong-location/'>руководством по исправлению неверного местоположения</a> или загляните в <a href='/glossary/#ip-geolocation'>глоссарий по IP-геолокации</a> для технических подробностей.",
+    h2Limit: "Ограничения IP-геолокации",
+    bullets: [
+      "Точность — обычно в пределах 5–50 км в зависимости от маршрутизации ISP и региональной инфраструктуры",
+      "Влияние VPN / прокси — показывает местоположение выходного сервера, а не ваш физический адрес",
+      "Мобильные сети CGNAT — могут отображать региональный шлюз оператора вместо вашего города",
+      "Корпоративные сети — отражают центральный офис или шлюз корпоративного прокси"
+    ],
+    h3Related: "Похожие инструменты",
+    faq: [
+      { question: "Что такое IP-адрес?", answer: "IP-адрес (Internet Protocol) — это уникальный числовой идентификатор, который присваивается вашему устройству при подключении к интернету. Он работает как цифровой обратный адрес для веб-трафика." },
+      { question: "Насколько точно определение местоположения по IP?", answer: "Местоположение по IP обычно определяется с точностью до города или региона (10–50 км). Оно не может показать точный уличный адрес. Для точных координат используйте наши инструменты GPS." },
+      { question: "Почему по IP показывается другой город?", answer: "Ваш IP-адрес назначается провайдером (ISP), и зарегистрированное местоположение может относиться к его региональному офису или узлу маршрутизации, а не к вашему физическому адресу." },
+      { question: "Может ли кто-то отследить меня по IP-адресу?", answer: "IP-адрес раскрывает только примерный город и ISP, но НЕ ваше имя, улицу, дом или точное местоположение." }
+    ]
   }
 };
 
@@ -281,7 +389,10 @@ const locateTitle = ({
   de: "Auf meinen aktuellen Standort zoomen",
   pt: "Aproximar da minha localização atual",
   hi: "मेरी वर्तमान लोकेशन पर ज़ूम करें",
-  id: "Perbesar ke lokasi saya saat ini"
+  id: "Perbesar ke lokasi saya saat ini",
+  it: "Ingrandisci sulla mia posizione attuale",
+  ja: "現在地にズーム",
+  ru: "Приблизить к моему текущему местоположению"
 })[lang] || "Zoom to my current location";
 
 const breadcrumbs = [
@@ -419,7 +530,10 @@ const faqSchema = {
       de: "Auf meinen aktuellen Standort zoomen",
       pt: "Aproximar da minha localização atual",
       hi: "मेरी वर्तमान लोकेशन पर ज़ूम करें",
-      id: "Perbesar ke lokasi saya saat ini"
+      id: "Perbesar ke lokasi saya saat ini",
+      it: "Ingrandisci sulla mia posizione attuale",
+      ja: "現在地にズーム",
+      ru: "Приблизить к моему текущему местоположению"
     };
     const currentDocLang = document.documentElement.lang || 'en';
     const locateTitle = document.getElementById('ip-map')?.getAttribute('data-locate-title') || locateTitles[currentDocLang] || locateTitles.en;

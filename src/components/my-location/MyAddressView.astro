@@ -1829,6 +1829,774 @@ const contentData: Record<SupportedLang, AddressPageData> = {
       },
     ],
   },
+  ja: {
+    title: "現在地の住所 — 今いる場所の住所は？ | MyLocationLab",
+    description:
+      "GPSを使って現在地の正確な住所を今すぐ確認。番地、通り名、市区町村、都道府県、郵便番号、国名をワンクリックでコピーできます。無料・登録不要。",
+    h1Prefix: "現在地の",
+    h1Accent: "住所は？",
+    subtitle:
+      "GPS衛星とリバースジオコーディングにより、今いる場所の完全な住所（番地、通り名、町域、市区町村、都道府県、郵便番号、国名）を瞬時に表示します。",
+    siloTitle: "位置情報ツール",
+    breadcrumbLabel: "現在地の住所",
+    h2Steps: "スマホ・PCで現在地の住所を調べる方法",
+    pStepsIntro:
+      "アプリのインストールやアカウント登録は不要です。以下の4つの簡単なステップで、ブラウザ上から現在地の正確な住所を特定できます:",
+    steps: [
+      {
+        badge: "ステップ 1",
+        title: "「現在地を取得」をクリック",
+        desc: "端末に内蔵されたGNSS測位センサーとネットワークアンテナを起動します。",
+      },
+      {
+        badge: "ステップ 2",
+        title: "位置情報の許可を与える",
+        desc: "ブラウザの確認画面で「許可」（または「アプリの使用中は許可」）を選択します。",
+      },
+      {
+        badge: "ステップ 3",
+        title: "衛星測位とジオコーディング",
+        desc: "GPS衛星で座標を確定し、最も近い通りの住所へと変換します。",
+      },
+      {
+        badge: "ステップ 4",
+        title: "住所をコピーまたは共有",
+        desc: "フォーム入力用にワンクリックでコピーしたり、整形された住所をそのまま共有できます。",
+      },
+    ],
+    tipAccuracy:
+      "精度を最大化するコツ: 屋外で空が開けている場所では、GPSの精度は3〜5メートルに達します。建物内や地下駐車場では、窓際に移動すると衛星からの電波を受信しやすくなります。",
+    h2Anatomy: "住所の構成: 結果に含まれる情報",
+    pAnatomyIntro:
+      "郵便住所の形式は国によって異なります。当サイトのリバースジオコーディングエンジンは、生の緯度・経度座標を公式の行政区分に分解して表示します:",
+    anatomyHeaders: ["項目名", "例", "住所における役割"],
+    anatomyRows: [
+      [
+        "通り名・番地",
+        "神宮前 1-14-30",
+        "道路名や具体的な住宅・商業建物を特定します。",
+      ],
+      [
+        "地区・町域",
+        "神宮前",
+        "宅配業者や配達員、緊急車両のルート案内に重要です。",
+      ],
+      [
+        "市区町村",
+        "渋谷区",
+        "該当エリアを管轄する基礎自治体です。",
+      ],
+      [
+        "都道府県・州",
+        "東京都",
+        "最上位の行政区分（都道府県・州）です。",
+      ],
+      [
+        "郵便番号",
+        "150-0001",
+        "郵便・配送の仕分けに使われる標準コードです。",
+      ],
+      [
+        "国名",
+        "日本 (JP)",
+        "主権国家名と公式のISO 3166-1 alpha-2国コードです。",
+      ],
+      [
+        "座標",
+        "35.6690, 139.7020",
+        "地図表示やナビゲーションで正確な地点を示す緯度・経度です。",
+      ],
+    ],
+    pPostcodeNote:
+      "郵便番号について: 人口の少ない地方の自治体では1つの郵便番号が広範囲をカバーする場合がありますが、都市部では町域や大規模ビルごとに個別の郵便番号が割り当てられています。",
+    h2How: "住所が検出される仕組み（リバースジオコーディング）",
+    pHowIntro:
+      "スマートフォンは実際の道路標識を読み取っているわけではありません。測位は2段階で行われます。まず端末がGPS座標を取得し、次に<a href='/tools/reverse-geocoding/' class='text-link'>リバースジオコーディング</a>がOpenStreetMapデータベースを参照して最も近い建物や道路を特定します。逆に住所から座標を調べたい場合は、<a href='/tools/geocoding/' class='text-link'>ジオコーダー</a>をお試しください:",
+    techHeaders: ["測位技術", "一般的な精度", "使用される場面", "住所の詳細度"],
+    techRows: [
+      [
+        "衛星GPS（GNSS）",
+        "3〜10メートル",
+        "GPSが有効な屋外のスマートフォン",
+        "正確な通り名と番地",
+      ],
+      [
+        "Wi-Fi・携帯基地局",
+        "15〜50メートル",
+        "屋内オフィス、商業施設、ノートPC",
+        "道路区間またはおおよその街区",
+      ],
+      [
+        "IPアドレス位置推定",
+        "5〜30キロメートル",
+        "有線回線のデスクトップPCやVPN利用時",
+        "市区町村またはISPの接続拠点のみ",
+      ],
+    ],
+    pTechSummary:
+      "衛星電波とインターネットの経路情報の違いを比較したい場合は、<a href='/comparisons/gps-vs-ip-location/' class='text-link'>GPS vs IP位置情報</a>の比較記事や、<a href='/guides/how-gps-location-works/' class='text-link'>GPSの仕組み</a>の解説をご覧ください。",
+    h2UseCases: "現在地の住所確認が役立つ実用シーン",
+    useCases: [
+      {
+        title: "フードデリバリー・宅配注文",
+        desc: "初めての場所でUber Eats、出前館、Amazonなどを注文する前に、正確な住所と番地を確認できます。",
+      },
+      {
+        title: "配車アプリの乗車地点指定",
+        desc: "建物の番号が見えにくい場所で、GOやUberの運転手に正確な住所と近くの交差点を伝えられます。",
+      },
+      {
+        title: "オンラインフォーム・決済入力",
+        desc: "会員登録や請求先入力の際に、住所・町域・郵便番号をミスなく入力できます。",
+      },
+      {
+        title: "友人・家族への共有",
+        desc: "整形された完全な住所を送信したり、<a href='/tools/location-qr-code/' class='text-link'>位置情報QRコード</a>を即座に生成したり、<a href='/share-location/' class='text-link'>現在地を共有</a>からライブリンクを作成して、ゲストを玄関先まで案内できます。",
+      },
+      {
+        title: "緊急通報（110 / 119 / 112）",
+        desc: "一刻を争う緊急時に、正確な通り名・地区・座標を救急や警察へ迅速に伝達できます。",
+      },
+    ],
+    h2Troubleshoot: "住所が正確に表示されない場合のトラブルシューティング",
+    pTroubleshootIntro:
+      "隣の通りが表示されたり、番地が抜けていたり、別の地域が表示される場合の原因と対処法は以下の通りです:",
+    troubleshootList: [
+      "隣の通りへのスナップ: 一般向けGPSには±5〜15メートルの誤差があります。<a href='/tools/gps-accuracy/' class='text-link'>GPS精度チェッカー</a>で受信機の精度を確認してください。高層ビルが並ぶ場所では電波が反射（マルチパス）するため、数歩移動してから更新を押してください。",
+      "番地が表示されない: OpenStreetMapはオープンなコミュニティデータに基づいています。郊外や新築エリアでは建物ごとのポリゴンが未登録の場合があります。<a href='/tools/address-finder/' class='text-link'>住所ファインダー</a>で周辺座標を確認したり、<a href='/tools/distance-calculator/' class='text-link'>距離計算ツール</a>で距離を測ったりできます。",
+      "別の都市や都道府県が表示される: 社内VPNやプロキシに接続していると、通信が外部拠点経由になります。VPNを無効にし、端末のGPSがオンになっていることを確認してください。",
+      "精度半径が広い: <a href='/guides/improve-gps-accuracy/' class='text-link'>GPS精度を改善する方法</a>や<a href='/guides/wrong-location/' class='text-link'>位置情報がずれる場合の対処法</a>の手順をお試しください。",
+    ],
+    h2Permissions: "ブラウザで位置情報の許可を有効にする方法",
+    pPermissionsIntro:
+      "検出ボタンが動作しない場合やアクセス拒否のエラーが出る場合は、ブラウザのプライバシー設定を調整してください:",
+    permissions: [
+      {
+        browser: "Google Chrome（Android・PC）",
+        steps:
+          "URL横の設定／鍵アイコンをタップ > 権限 > 位置情報 > 「許可」を選択してページを再読み込みします。",
+      },
+      {
+        browser: "Apple Safari（iPhone・iPad・Mac）",
+        steps:
+          "設定 > プライバシーとセキュリティ > 位置情報サービス > Safari > 「このAppの使用中」を選択し、「正確な位置情報」をオンにします。",
+      },
+      {
+        browser: "Mozilla Firefox・Microsoft Edge",
+        steps:
+          "アドレスバーの鍵アイコンをクリック > ブロック中の権限を消去 > ページを再読み込みし、確認画面で「許可」をクリックします。",
+      },
+    ],
+    h2Privacy: "プライバシーとデータ保護（ログ保存なし）",
+    pPrivacyIntro:
+      "MyLocationLabでは、お客様のプライバシー保護を設計上の絶対的な原則としています:",
+    privacyBullets: [
+      "位置情報の保存なし: 当社サーバーに座標や住所を保存・蓄積・販売することは一切ありません。照会は通りの名前を特定する目的のみでOpenStreetMapへ送信され、追跡は行いません。",
+      "個人識別情報の収集なし: 氏名、メールアドレス、電話番号、決済情報の入力を求めることはありません。",
+      "暗号化された通信: すべてのジオコーディングAPIリクエストはTLS 1.3で暗号化されたHTTPS経由で送信されます。",
+      "いつでも許可を解除可能: ブラウザの設定から、いつでも位置情報へのアクセス権限を取り消せます。",
+    ],
+    h2Faq: "現在地の住所に関するよくある質問",
+    faqs: [
+      {
+        question: "スマホで現在地の住所を調べるにはどうすればいいですか？",
+        answer:
+          "スマホのブラウザでこのページを開き、「現在地を取得」をタップして権限を許可してください。端末のGPSが座標を算出し、リバースジオコーディングエンジンが通り名、番地、町域、市区町村、都道府県、郵便番号を表示します。",
+      },
+      {
+        question: "正確な郵便番号も調べられますか？",
+        answer:
+          "はい。座標に紐づけられた郵便番号が表示されます。都市部ではエリア単位の郵便番号、小規模な自治体では自治体共通の郵便番号が返されます。",
+      },
+      {
+        question: "結果に番地が表示されないのはなぜですか？",
+        answer:
+          "OpenStreetMapは世界中のユーザーが構築するオープンな地図データを利用しているため、一部の住宅街では建物単位のポリゴンデータが未登録の場合があります。その場合は通り名、地区、座標が表示されます。",
+      },
+      {
+        question: "別の場所の住所も調べられますか？",
+        answer:
+          "はい。<a href='/tools/address-finder/' class='text-link'>住所ファインダー</a>または<a href='/tools/reverse-geocoding/' class='text-link'>リバースジオコーダー</a>で任意の緯度・経度を入力するか、地図上の任意の場所をクリックして住所を取得できます。座標形式の変換には<a href='/tools/coordinate-converter/' class='text-link'>座標コンバーター</a>もご利用いただけます。",
+      },
+      {
+        question: "GPSのないデスクトップPCでも使えますか？",
+        answer:
+          "はい。PCではWi-Fi測位とIP位置推定を利用します。スマートフォンのGPSチップほど精密ではありませんが、通常は近隣の地区、市区町村、郵便番号のエリアを特定できます。",
+      },
+      {
+        question: "この結果を公的な住所証明として使用できますか？",
+        answer:
+          "いいえ。本ツールはナビゲーションや配達の目安として位置情報を推定するサービスです。銀行や行政機関の手続きには、公共料金の請求書や住民票などの公的書類が必要です。",
+      },
+    ],
+    h3Related: "関連する位置情報ツールとガイド",
+    relatedTools: [
+      {
+        icon: "🏠",
+        title: "住所ファインダー",
+        sub: "任意の座標や地図のピンから正確な住所を取得",
+        path: "/tools/address-finder/",
+      },
+      {
+        icon: "🔄",
+        title: "リバースジオコーダー",
+        sub: "GPS座標を読みやすい住所テキストに変換",
+        path: "/tools/reverse-geocoding/",
+      },
+      {
+        icon: "🎯",
+        title: "ジオコーダー",
+        sub: "地名や住所から正確な緯度・経度を取得",
+        path: "/tools/geocoding/",
+      },
+      {
+        icon: "📱",
+        title: "位置情報QRコード",
+        sub: "住所と地図をスキャンできるQRコードを即座に作成",
+        path: "/tools/location-qr-code/",
+      },
+      {
+        icon: "📏",
+        title: "距離計算ツール",
+        sub: "2つの住所や座標の正確な距離を測定",
+        path: "/tools/distance-calculator/",
+      },
+      {
+        icon: "🛰️",
+        title: "現在地のGPS座標",
+        sub: "緯度・経度・高度のリアルタイム計測値を表示",
+        path: "/gps/",
+      },
+      {
+        icon: "🎯",
+        title: "GPS精度チェッカー",
+        sub: "端末の現在の誤差半径と衛星精度をテスト",
+        path: "/tools/gps-accuracy/",
+      },
+      {
+        icon: "⚖️",
+        title: "GPS vs IP位置情報",
+        sub: "IP位置推定で建物番号を特定できない理由",
+        path: "/comparisons/gps-vs-ip-location/",
+      },
+    ],
+  },
+  it: {
+    title:
+      "Il Mio Indirizzo Attuale — Qual È il Mio Indirizzo Ora? | MyLocationLab",
+    description:
+      "Trova subito il tuo indirizzo esatto tramite GPS. Visualizza via, numero civico, città, provincia, CAP e paese con copia rapida in 1 clic. Gratis e senza registrazione.",
+    h1Prefix: "Qual È il Mio",
+    h1Accent: "Indirizzo Attuale?",
+    subtitle:
+      "Scopri all'istante il tuo indirizzo completo grazie ai satelliti GPS e al reverse geocoding: via, numero civico, quartiere, città, provincia, CAP e paese.",
+    siloTitle: "Strumenti di Posizione",
+    breadcrumbLabel: "Il Mio Indirizzo Attuale",
+    h2Steps: "Come Trovare il Tuo Indirizzo Attuale da Smartphone o PC",
+    pStepsIntro:
+      "Non devi installare app né creare un account. Il tuo indirizzo stradale viene calcolato direttamente nel browser in 4 semplici passaggi:",
+    steps: [
+      {
+        badge: "Passaggio 1",
+        title: 'Clicca su "Ottieni la Mia Posizione"',
+        desc: "Attiva i sensori GNSS integrati e le antenne di rete del tuo dispositivo.",
+      },
+      {
+        badge: "Passaggio 2",
+        title: "Consenti l'Accesso alla Posizione",
+        desc: 'Seleziona "Consenti" (o "Mentre usi l\'app") quando richiesto dal browser.',
+      },
+      {
+        badge: "Passaggio 3",
+        title: "Aggancio Satellitare e Geocoding",
+        desc: "Le coordinate vengono fissate tramite GPS e tradotte nell'indirizzo più vicino.",
+      },
+      {
+        badge: "Passaggio 4",
+        title: "Copia o Condividi l'Indirizzo",
+        desc: "Usa il pulsante di copia rapida per i moduli o invia l'indirizzo formattato via WhatsApp.",
+      },
+    ],
+    tipAccuracy:
+      "Consiglio per la massima precisione: All'aperto e con cielo sereno, la precisione GPS raggiunge i 3–5 metri. Al chiuso o in garage sotterranei, avvicinati a una finestra per ricevere il segnale satellitare diretto.",
+    h2Anatomy: "Struttura dell'Indirizzo: Cosa Include il Risultato",
+    pAnatomyIntro:
+      "Gli standard postali cambiano da paese a paese. Il nostro motore di reverse geocoding scompone le coordinate grezze nei componenti amministrativi ufficiali:",
+    anatomyHeaders: ["Campo", "Esempio", "Funzione nell'Indirizzo Postale"],
+    anatomyRows: [
+      [
+        "Via e Numero Civico",
+        "Via del Corso, 126",
+        "Identifica la strada e l'edificio residenziale o commerciale specifico.",
+      ],
+      [
+        "Quartiere / Zona",
+        "Campo Marzio",
+        "Utile per corrieri, fattorini e instradamento dei mezzi di soccorso.",
+      ],
+      [
+        "Città / Comune",
+        "Roma",
+        "Il comune o la municipalità di riferimento.",
+      ],
+      [
+        "Provincia / Regione",
+        "Lazio (RM)",
+        "La suddivisione amministrativa regionale o provinciale.",
+      ],
+      [
+        "Codice Postale (CAP)",
+        "00186",
+        "Codice alfanumerico standardizzato per lo smistamento postale.",
+      ],
+      [
+        "Paese",
+        "Italia (IT)",
+        "Territorio sovrano e codice ufficiale ISO 3166-1 alpha-2.",
+      ],
+      [
+        "Coordinate",
+        "41.9028, 12.4800",
+        "Latitudine e longitudine esatte per mappe e navigazione satellitare.",
+      ],
+    ],
+    pPostcodeNote:
+      "Sul CAP e sui codici postali: Nei piccoli comuni un solo codice postale può coprire l'intero territorio. Nelle grandi città il CAP cambia di quartiere in quartiere o persino per singolo isolato.",
+    h2How: "Come Viene Rilevato il Tuo Indirizzo (Reverse Geocoding)",
+    pHowIntro:
+      "Lo smartphone non legge fisicamente i cartelli stradali. Il rilevamento avviene in due fasi: prima il dispositivo ottiene le coordinate GPS; poi il <a href='/tools/reverse-geocoding/' class='text-link'>reverse geocoding</a> interroga il database OpenStreetMap per individuare l'edificio e la via più vicini. Per fare l'operazione inversa e trovare le coordinate da un indirizzo, prova il nostro <a href='/tools/geocoding/' class='text-link'>Geocoder</a>:",
+    techHeaders: [
+      "Tecnologia",
+      "Precisione Tipica",
+      "Quando Viene Usata",
+      "Dettaglio dell'Indirizzo",
+    ],
+    techRows: [
+      [
+        "GPS Satellitare (GNSS)",
+        "da 3 a 10 metri",
+        "Smartphone all'aperto con GPS attivo",
+        "Nome esatto della via e numero civico",
+      ],
+      [
+        "Wi-Fi e Celle Telefoniche",
+        "da 15 a 50 metri",
+        "Uffici al chiuso, centri commerciali, portatili",
+        "Tratto stradale o isolato approssimativo",
+      ],
+      [
+        "Geolocalizzazione IP",
+        "da 5 a 30 chilometri",
+        "PC fissi su rete cablata o con VPN",
+        "Solo città o nodo di instradamento dell'ISP",
+      ],
+    ],
+    pTechSummary:
+      "Vuoi confrontare come differiscono le onde satellitari dal routing Internet? Leggi il nostro confronto tra <a href='/comparisons/gps-vs-ip-location/' class='text-link'>GPS e Posizione IP</a> e scopri nel dettaglio <a href='/guides/how-gps-location-works/' class='text-link'>come funziona il GPS</a>.",
+    h2UseCases: "Casi Pratici per Controllare il Tuo Indirizzo Attuale",
+    useCases: [
+      {
+        title: "Consegna Cibo e Ordini Online",
+        desc: "Verifica la via e il numero civico esatti quando ordini su Glovo, Deliveroo, Just Eat o Amazon in un nuovo luogo.",
+      },
+      {
+        title: "Punti di Prelievo per Taxi e NCC",
+        desc: "Conferma la tua posizione precisa e gli incroci vicini per autisti Uber o Free Now quando i civici non sono visibili.",
+      },
+      {
+        title: "Moduli Digitali e Checkout",
+        desc: "Compila correttamente indirizzo di fatturazione, quartiere e CAP durante le registrazioni online.",
+      },
+      {
+        title: "Condivisione con Amici e Familiari",
+        desc: "Invia il tuo indirizzo formattato, genera subito un <a href='/tools/location-qr-code/' class='text-link'>Codice QR Posizione</a> oppure crea un link in tempo reale con <a href='/share-location/' class='text-link'>Condividi la Mia Posizione</a> per guidare i tuoi ospiti fino alla porta.",
+      },
+      {
+        title: "Chiamate di Emergenza (112 / 113 / 118)",
+        desc: "Comunica rapidamente via, zona e coordinate esatte ai soccorsi quando ogni secondo conta.",
+      },
+    ],
+    h2Troubleshoot:
+      "Il Mio Indirizzo Sembra Impreciso: Risoluzione dei Problemi Comuni",
+    pTroubleshootIntro:
+      "Se il risultato indica una strada adiacente, manca il civico o mostra una località errata, ecco perché accade e come rimediare:",
+    troubleshootList: [
+      "Aggancio alla via vicina: Il GPS consumer ha un margine d'errore di ±5–15 metri. Verifica la precisione in tempo reale con il nostro <a href='/tools/gps-accuracy/' class='text-link'>Test Precisione GPS</a>. Tra edifici alti in vetro il segnale rimbalza (multipath): fai qualche passo e clicca su Aggiorna.",
+      "Numero civico mancante: OpenStreetMap si basa su dati aperti dei collaboratori. Le aree rurali o di nuova costruzione possono avere la strada mappata ma non i singoli edifici. Usa lo strumento <a href='/tools/address-finder/' class='text-link'>Trova Indirizzo</a> per esplorare i dintorni o il <a href='/tools/distance-calculator/' class='text-link'>Calcolatore Distanza</a>.",
+      "Compare un'altra città o regione: Se usi una VPN aziendale o un proxy, il traffico passa da un server remoto. Disattiva la VPN e assicurati che il GPS del dispositivo sia attivo.",
+      "Raggio di precisione ampio: Segui le nostre guide su <a href='/guides/improve-gps-accuracy/' class='text-link'>come migliorare la precisione GPS</a> e su come <a href='/guides/wrong-location/' class='text-link'>correggere una posizione errata</a>.",
+    ],
+    h2Permissions: "Come Attivare i Permessi di Posizione nel Browser",
+    pPermissionsIntro:
+      "Se il pulsante non funziona o appare un errore di permesso negato, aggiorna le impostazioni di privacy del browser:",
+    permissions: [
+      {
+        browser: "Google Chrome (Android e Desktop)",
+        steps:
+          "Tocca l'icona impostazioni/lucchetto accanto all'URL > Autorizzazioni > Posizione > Seleziona 'Consenti' e ricarica la pagina.",
+      },
+      {
+        browser: "Apple Safari (iPhone, iPad e Mac)",
+        steps:
+          "Vai su Impostazioni > Privacy e sicurezza > Localizzazione > Safari > Scegli 'Mentre usi l'app' e attiva 'Posizione esatta'.",
+      },
+      {
+        browser: "Mozilla Firefox e Microsoft Edge",
+        steps:
+          "Clicca sull'icona del lucchetto nella barra degli indirizzi > Rimuovi i permessi bloccati > Ricarica la pagina e clicca 'Consenti'.",
+      },
+    ],
+    h2Privacy: "Privacy e Protezione dei Dati (Nessun Log)",
+    pPrivacyIntro:
+      "Su MyLocationLab la tutela della privacy è una garanzia architetturale assoluta:",
+    privacyBullets: [
+      "Nessun archivio delle posizioni: Non memorizziamo, salviamo né vendiamo mai le tue coordinate o il tuo indirizzo sui nostri server. La richiesta viene inviata a OpenStreetMap al solo scopo di ricavare la via, senza alcun tracciamento.",
+      "Nessun dato personale: Non chiediamo mai nome, email, numero di telefono o dati di pagamento.",
+      "Trasmissione crittografata: Tutte le chiamate alle API di geocoding viaggiano su canali HTTPS protetti con TLS 1.3.",
+      "Revocabile in qualsiasi momento: Mantieni il pieno controllo e puoi revocare i permessi di posizione in ogni momento dalle impostazioni del browser.",
+    ],
+    h2Faq: "Domande Frequenti sull'Indirizzo Attuale",
+    faqs: [
+      {
+        question: "Come posso trovare il mio indirizzo attuale dal telefono?",
+        answer:
+          "Apri questa pagina dal browser mobile, tocca 'Ottieni la Mia Posizione' e concedi il permesso. Il GPS del dispositivo calcolerà le coordinate e il motore di reverse geocoding mostrerà via, numero, quartiere, città, provincia e CAP.",
+      },
+      {
+        question: "Questo strumento trova il mio CAP esatto?",
+        answer:
+          "Sì. Il risultato mostra il codice postale associato alle tue coordinate. Nelle città indica il CAP specifico della zona; nei piccoli comuni restituisce il codice postale municipale.",
+      },
+      {
+        question: "Perché manca il numero civico nel risultato?",
+        answer:
+          "OpenStreetMap si appoggia a cartografia aperta collaborativa. Alcune strade residenziali non dispongono ancora dei poligoni dei singoli edifici; in tal caso vengono mostrati via, quartiere e coordinate.",
+      },
+      {
+        question: "Posso cercare l'indirizzo stradale di un altro luogo?",
+        answer:
+          "Sì. Usa il nostro strumento <a href='/tools/address-finder/' class='text-link'>Trova Indirizzo</a> o <a href='/tools/reverse-geocoding/' class='text-link'>Reverse Geocoder</a> per inserire latitudine e longitudine qualsiasi oppure cliccare sulla mappa interattiva. Puoi anche riformattare le coordinate con il <a href='/tools/coordinate-converter/' class='text-link'>Convertitore di Coordinate</a>.",
+      },
+      {
+        question: "Funziona anche su computer fissi senza GPS?",
+        answer:
+          "Sì. I PC desktop usano il posizionamento Wi-Fi e la geolocalizzazione IP. Pur essendo meno puntuale del chip GPS di uno smartphone, di solito identifica correttamente quartiere, città e zona postale.",
+      },
+      {
+        question: "Posso usare questo risultato come prova ufficiale di residenza?",
+        answer:
+          "No. Questo strumento fornisce una stima digitale utile per navigazione e consegne. Banche ed enti pubblici richiedono bollette ufficiali o certificati anagrafici come prova di residenza.",
+      },
+    ],
+    h3Related: "Strumenti di Geolocalizzazione e Guide Correlate",
+    relatedTools: [
+      {
+        icon: "🏠",
+        title: "Trova Indirizzo",
+        sub: "Ricava l'indirizzo completo da coordinate o pin sulla mappa",
+        path: "/tools/address-finder/",
+      },
+      {
+        icon: "🔄",
+        title: "Reverse Geocoder",
+        sub: "Converti le coordinate GPS in un indirizzo stradale leggibile",
+        path: "/tools/reverse-geocoding/",
+      },
+      {
+        icon: "🎯",
+        title: "Geocoder",
+        sub: "Trasforma nomi di luoghi e indirizzi in coordinate precise",
+        path: "/tools/geocoding/",
+      },
+      {
+        icon: "📱",
+        title: "Codice QR Posizione",
+        sub: "Genera subito codici QR scansionabili per indirizzo e mappa",
+        path: "/tools/location-qr-code/",
+      },
+      {
+        icon: "📏",
+        title: "Calcolatore Distanza",
+        sub: "Misura la distanza esatta tra due indirizzi o coordinate",
+        path: "/tools/distance-calculator/",
+      },
+      {
+        icon: "🛰️",
+        title: "Le Mie Coordinate GPS",
+        sub: "Visualizza latitudine, longitudine e altitudine in tempo reale",
+        path: "/gps/",
+      },
+      {
+        icon: "🎯",
+        title: "Test Precisione GPS",
+        sub: "Verifica il raggio d'errore del dispositivo e la precisione satellitare",
+        path: "/tools/gps-accuracy/",
+      },
+      {
+        icon: "⚖️",
+        title: "GPS vs Posizione IP",
+        sub: "Perché la geolocalizzazione IP non trova i numeri civici",
+        path: "/comparisons/gps-vs-ip-location/",
+      },
+    ],
+  },
+  ru: {
+    title: "Мой текущий адрес — какой у меня адрес сейчас? | MyLocationLab",
+    description:
+      "Узнайте свой точный текущий адрес по GPS прямо сейчас: улица, номер дома, район, город, регион, индекс и страна с копированием в 1 клик. Бесплатно и без регистрации.",
+    h1Prefix: "Какой у меня",
+    h1Accent: "текущий адрес?",
+    subtitle:
+      "Мгновенно определите полный почтовый адрес с помощью спутников GPS и обратного геокодирования: улица, номер дома, район, город, регион, почтовый индекс и страна.",
+    siloTitle: "Инструменты геолокации",
+    breadcrumbLabel: "Мой текущий адрес",
+    h2Steps: "Как узнать свой текущий адрес на телефоне или компьютере",
+    pStepsIntro:
+      "Вам не нужно устанавливать приложение или создавать аккаунт. Точный адрес определяется прямо в браузере за 4 простых шага:",
+    steps: [
+      {
+        badge: "Шаг 1",
+        title: "Нажмите «Определить моё местоположение»",
+        desc: "Запустите встроенные датчики GNSS и сетевые антенны вашего устройства.",
+      },
+      {
+        badge: "Шаг 2",
+        title: "Разрешите доступ к геолокации",
+        desc: "Выберите «Разрешить» (или «При использовании приложения») в запросе браузера.",
+      },
+      {
+        badge: "Шаг 3",
+        title: "Спутниковая фиксация и геокодирование",
+        desc: "Координаты определяются через спутники GPS и переводятся в ближайший адрес.",
+      },
+      {
+        badge: "Шаг 4",
+        title: "Скопируйте или поделитесь адресом",
+        desc: "Скопируйте адрес в один клик для форм или отправьте его напрямую в мессенджере.",
+      },
+    ],
+    tipAccuracy:
+      "Совет для максимальной точности: На открытой местности под чистым небом точность GPS достигает 3–5 метров. Внутри зданий или на подземных парковках подойдите ближе к окну, чтобы поймать прямой сигнал спутников.",
+    h2Anatomy: "Структура адреса: какие данные входят в результат",
+    pAnatomyIntro:
+      "Почтовые стандарты различаются в разных странах. Наш движок обратного геокодирования преобразует географические координаты в официальные административные поля:",
+    anatomyHeaders: ["Поле", "Пример", "Назначение в почтовом адресе"],
+    anatomyRows: [
+      [
+        "Улица и номер дома",
+        "ул. Тверская, д. 12",
+        "Обозначает проезжую часть и конкретное жилое или коммерческое здание.",
+      ],
+      [
+        "Район / Квартал",
+        "Тверской район",
+        "Важно для курьеров, служб доставки и экстренных служб.",
+      ],
+      [
+        "Город / Населённый пункт",
+        "Москва",
+        "Официальное название города или муниципального образования.",
+      ],
+      [
+        "Регион / Область",
+        "г. Москва",
+        "Основная административная единица или субъект страны.",
+      ],
+      [
+        "Почтовый индекс",
+        "125009",
+        "Стандартизированный код для сортировки и доставки почты.",
+      ],
+      [
+        "Страна",
+        "Россия (RU)",
+        "Государство и официальный код ISO 3166-1 alpha-2.",
+      ],
+      [
+        "Координаты",
+        "55.7647, 37.6066",
+        "Точные широта и долгота для карт и навигации.",
+      ],
+    ],
+    pPostcodeNote:
+      "О почтовых индексах: В небольших населённых пунктах один индекс может относиться ко всему муниципалитету. В крупных мегаполисах индексы меняются от квартала к кварталу или даже по группам зданий.",
+    h2How: "Как определяется ваш адрес (обратное геокодирование)",
+    pHowIntro:
+      "Ваш смартфон не считывает физические таблички с названиями улиц. Определение проходит в два этапа: сначала устройство фиксирует GPS-координаты; затем <a href='/tools/reverse-geocoding/' class='text-link'>обратное геокодирование</a> обращается к базе OpenStreetMap, чтобы найти ближайшие здание и дорогу. Чтобы выполнить обратную операцию и получить координаты по адресу, воспользуйтесь нашим <a href='/tools/geocoding/' class='text-link'>геокодером</a>:",
+    techHeaders: [
+      "Технология",
+      "Типичная точность",
+      "Когда используется",
+      "Детализация адреса",
+    ],
+    techRows: [
+      [
+        "Спутниковый GPS (GNSS)",
+        "от 3 до 10 метров",
+        "Смартфоны на улице с включённым GPS",
+        "Точное название улицы и номер дома",
+      ],
+      [
+        "Wi-Fi и вышки связи",
+        "от 15 до 50 метров",
+        "Офисы, торговые центры, ноутбуки",
+        "Участок улицы или примерный квартал",
+      ],
+      [
+        "Геолокация по IP-адресу",
+        "от 5 до 30 километров",
+        "Стационарные ПК на проводном интернете или VPN",
+        "Только город или узел провайдера",
+      ],
+    ],
+    pTechSummary:
+      "Хотите узнать, чем спутниковые сигналы отличаются от маршрутизации интернета? Посмотрите наше сравнение <a href='/comparisons/gps-vs-ip-location/' class='text-link'>GPS и геолокации по IP</a> и изучите подробнее, <a href='/guides/how-gps-location-works/' class='text-link'>как работает GPS</a>.",
+    h2UseCases: "Практические ситуации для проверки текущего адреса",
+    useCases: [
+      {
+        title: "Доставка еды и заказы в интернет-магазинах",
+        desc: "Проверьте точную улицу и номер дома при заказе в Яндекс Еде, Delivery Club, Ozon или Wildberries в незнакомом месте.",
+      },
+      {
+        title: "Точка подачи такси",
+        desc: "Подтвердите точный адрес и ближайшие перекрёстки для водителя Яндекс Go или Uber, если номера домов плохо видны.",
+      },
+      {
+        title: "Онлайн-формы и оформление заказов",
+        desc: "Без ошибок заполните адрес, район и почтовый индекс при регистрации или оплате онлайн.",
+      },
+      {
+        title: "Отправка друзьям и близким",
+        desc: "Отправьте готовый адрес, создайте мгновенный <a href='/tools/location-qr-code/' class='text-link'>QR-код местоположения</a> или ссылку в реальном времени через <a href='/share-location/' class='text-link'>Поделиться местоположением</a>, чтобы гости добрались прямо к двери.",
+      },
+      {
+        title: "Экстренные службы (112 / 102 / 103)",
+        desc: "Быстро сообщите точную улицу, район и координаты диспетчеру, когда важна каждая секунда.",
+      },
+    ],
+    h2Troubleshoot: "Адрес кажется неточным: решение частых проблем",
+    pTroubleshootIntro:
+      "Если сервис показывает соседнюю улицу, не находит номер дома или выдаёт другой город, вот причины и способы исправления:",
+    troubleshootList: [
+      "Привязка к соседней улице: У бытового GPS есть погрешность ±5–15 метров. Проверьте реальную точность приёмника в инструменте <a href='/tools/gps-accuracy/' class='text-link'>Проверка точности GPS</a>. Среди высоких стеклянных зданий сигнал отражается (многолучёвость) — сделайте несколько шагов и нажмите «Обновить».",
+      "Отсутствует номер дома: OpenStreetMap основан на открытых данных участников. В сельской местности или новостройках улица может быть нанесена без контуров домов. Используйте <a href='/tools/address-finder/' class='text-link'>Поиск адреса</a> для просмотра окрестностей или <a href='/tools/distance-calculator/' class='text-link'>Калькулятор расстояний</a>.",
+      "Показывается другой город или регион: Если включён корпоративный VPN или прокси, трафик идёт через удалённый сервер. Отключите VPN и убедитесь, что GPS на устройстве включён.",
+      "Большой радиус погрешности: Следуйте нашим инструкциям о том, <a href='/guides/improve-gps-accuracy/' class='text-link'>как улучшить точность GPS</a> и <a href='/guides/wrong-location/' class='text-link'>исправить неверное местоположение</a>.",
+    ],
+    h2Permissions: "Как включить разрешение на геолокацию в браузере",
+    pPermissionsIntro:
+      "Если кнопка определения не срабатывает или появляется ошибка доступа, измените настройки конфиденциальности браузера:",
+    permissions: [
+      {
+        browser: "Google Chrome (Android и ПК)",
+        steps:
+          "Нажмите значок настроек/замка рядом с адресной строкой > Разрешения > Геоданные > Выберите «Разрешить» и обновите страницу.",
+      },
+      {
+        browser: "Apple Safari (iPhone, iPad и Mac)",
+        steps:
+          "Откройте Настройки > Конфиденциальность и безопасность > Службы геолокации > Safari > Выберите «При использовании программы» и включите «Точная геопозиция».",
+      },
+      {
+        browser: "Mozilla Firefox и Microsoft Edge",
+        steps:
+          "Нажмите значок замка в адресной строке > Сбросьте заблокированные разрешения > Перезагрузите страницу и нажмите «Разрешить».",
+      },
+    ],
+    h2Privacy: "Конфиденциальность и защита данных (без логов)",
+    pPrivacyIntro:
+      "В MyLocationLab ваша конфиденциальность гарантирована самой архитектурой сервиса:",
+    privacyBullets: [
+      "Нет хранения местоположения: Мы никогда не сохраняем, не накапливаем и не продаём ваши координаты или адрес на своих серверах. Запрос отправляется в OpenStreetMap исключительно для определения улицы, без отслеживания.",
+      "Нет персональных данных: Мы не запрашиваем имя, электронную почту, номер телефона или платёжные данные.",
+      "Шифрование передачи данных: Все запросы к API геокодирования проходят по защищённому каналу HTTPS с TLS 1.3.",
+      "Полный контроль пользователя: Вы можете в любой момент отозвать разрешение на доступ к геолокации в настройках браузера.",
+    ],
+    h2Faq: "Часто задаваемые вопросы о текущем адресе",
+    faqs: [
+      {
+        question: "Как узнать свой текущий адрес на телефоне?",
+        answer:
+          "Откройте эту страницу в мобильном браузере, нажмите «Определить моё местоположение» и разрешите доступ. GPS вычислит координаты, а движок обратного геокодирования покажет улицу, номер дома, район, город, регион и почтовый индекс.",
+      },
+      {
+        question: "Этот инструмент определит мой точный почтовый индекс?",
+        answer:
+          "Да. В результате отображается почтовый индекс, привязанный к вашим координатам. В городах определяется локальный индекс района или улицы, а в небольших населённых пунктах — общий муниципальный индекс.",
+      },
+      {
+        question: "Почему в результате нет номера дома?",
+        answer:
+          "OpenStreetMap использует открытую картографию. Для части жилых улиц пока отсутствуют полигоны отдельных зданий — в таких случаях отображаются название улицы, район и координаты.",
+      },
+      {
+        question: "Можно ли узнать адрес другого места?",
+        answer:
+          "Да. Используйте <a href='/tools/address-finder/' class='text-link'>Поиск адреса</a> или <a href='/tools/reverse-geocoding/' class='text-link'>Обратный геокодер</a>, чтобы ввести любые широту и долготу или кликнуть по интерактивной карте. Перевести формат координат можно в <a href='/tools/coordinate-converter/' class='text-link'>Конвертере координат</a>.",
+      },
+      {
+        question: "Сервис работает на компьютере без GPS?",
+        answer:
+          "Да. Настольные компьютеры используют позиционирование по Wi-Fi и геолокацию по IP. Это менее точно, чем спутниковый чип смартфона, но обычно позволяет определить район, город и почтовую зону.",
+      },
+      {
+        question: "Можно ли использовать этот результат как официальное подтверждение адреса?",
+        answer:
+          "Нет. Инструмент даёт цифровую оценку местоположения для навигации и доставки. Банкам и государственным органам требуются официальные квитанции или документы о регистрации.",
+      },
+    ],
+    h3Related: "Связанные инструменты геолокации и руководства",
+    relatedTools: [
+      {
+        icon: "🏠",
+        title: "Поиск адреса",
+        sub: "Определение полного адреса по любым координатам или точке на карте",
+        path: "/tools/address-finder/",
+      },
+      {
+        icon: "🔄",
+        title: "Обратный геокодер",
+        sub: "Преобразование GPS-координат в удобный для чтения адрес",
+        path: "/tools/reverse-geocoding/",
+      },
+      {
+        icon: "🎯",
+        title: "Геокодер",
+        sub: "Преобразование названий мест и адресов в точные координаты",
+        path: "/tools/geocoding/",
+      },
+      {
+        icon: "📱",
+        title: "QR-код местоположения",
+        sub: "Мгновенное создание QR-кодов для адреса и карты",
+        path: "/tools/location-qr-code/",
+      },
+      {
+        icon: "📏",
+        title: "Калькулятор расстояний",
+        sub: "Точное измерение расстояния между двумя адресами или координатами",
+        path: "/tools/distance-calculator/",
+      },
+      {
+        icon: "🛰️",
+        title: "Мои GPS-координаты",
+        sub: "Точные значения широты, долготы и высоты над уровнем моря",
+        path: "/gps/",
+      },
+      {
+        icon: "🎯",
+        title: "Проверка точности GPS",
+        sub: "Тестирование радиуса погрешности и точности спутникового сигнала",
+        path: "/tools/gps-accuracy/",
+      },
+      {
+        icon: "⚖️",
+        title: "GPS и геолокация по IP",
+        sub: "Почему по IP невозможно определить номер дома",
+        path: "/comparisons/gps-vs-ip-location/",
+      },
+    ],
+  },
 };
 
 const c = contentData[lang] || contentData.en;
@@ -1851,7 +2619,13 @@ const breadcrumbs = [
                 ? "Início"
                 : lang === "hi"
                   ? "होम"
-                  : "Beranda",
+                  : lang === "ja"
+                    ? "ホーム"
+                    : lang === "it"
+                      ? "Home"
+                      : lang === "ru"
+                        ? "Главная"
+                        : "Beranda",
     href: homePath,
   },
   {
@@ -1868,7 +2642,13 @@ const breadcrumbs = [
                 ? "Minha Localização"
                 : lang === "hi"
                   ? "मेरी लोकेशन"
-                  : "Lokasi Saya",
+                  : lang === "ja"
+                    ? "現在地"
+                    : lang === "it"
+                      ? "La Mia Posizione"
+                      : lang === "ru"
+                        ? "Моё местоположение"
+                        : "Lokasi Saya",
     href: myLocPath,
   },
   { label: c.breadcrumbLabel },
@@ -1889,13 +2669,17 @@ const webAppSchema = {
     priceCurrency:
       lang === "pt"
         ? "BRL"
-        : lang === "es" || lang === "fr" || lang === "de"
+        : lang === "es" || lang === "fr" || lang === "de" || lang === "it"
           ? "EUR"
           : lang === "hi"
             ? "INR"
             : lang === "id"
               ? "IDR"
-              : "USD",
+              : lang === "ja"
+                ? "JPY"
+                : lang === "ru"
+                  ? "RUB"
+                  : "USD",
   },
   description: c.description,
 };
@@ -2198,6 +2982,129 @@ const siloLinkLabels: Record<
       },
       {
         label: "Konverter Koordinat (DD/DMS/UTM)",
+        href: getLocalizedPath("/tools/coordinate-converter/", lang),
+      },
+    ],
+  },
+  ja: {
+    title: "位置情報の全属性と測地テレメトリー",
+    links: [
+      {
+        label: "現在地のGPS座標",
+        href: getLocalizedPath("/gps/", lang),
+      },
+      {
+        label: "座標ハブ",
+        href: getLocalizedPath("/coordinates/", lang),
+      },
+      {
+        label: "緯度と経度",
+        href: getLocalizedPath("/latitude-longitude/", lang),
+      },
+      {
+        label: "今いる市区町村は？",
+        href: getLocalizedPath("/city/", lang),
+      },
+      {
+        label: "今いる都道府県・州は？",
+        href: getLocalizedPath("/state/", lang),
+      },
+      {
+        label: "今いる国は？",
+        href: getLocalizedPath("/country/", lang),
+      },
+      {
+        label: "IP位置情報チェック",
+        href: getLocalizedPath("/ip/", lang),
+      },
+      {
+        label: "住所ファインダー（任意の座標）",
+        href: getLocalizedPath("/tools/address-finder/", lang),
+      },
+      {
+        label: "座標コンバーター（DD/DMS/UTM）",
+        href: getLocalizedPath("/tools/coordinate-converter/", lang),
+      },
+    ],
+  },
+  it: {
+    title: "Attributi di Posizione e Telemetria Geodetica Completa",
+    links: [
+      {
+        label: "Le Mie Coordinate GPS",
+        href: getLocalizedPath("/gps/", lang),
+      },
+      {
+        label: "Centro Coordinate",
+        href: getLocalizedPath("/coordinates/", lang),
+      },
+      {
+        label: "Latitudine e Longitudine",
+        href: getLocalizedPath("/latitude-longitude/", lang),
+      },
+      {
+        label: "In Che Città Sono?",
+        href: getLocalizedPath("/city/", lang),
+      },
+      {
+        label: "In Che Regione Sono?",
+        href: getLocalizedPath("/state/", lang),
+      },
+      {
+        label: "In Che Paese Sono?",
+        href: getLocalizedPath("/country/", lang),
+      },
+      {
+        label: "Verifica Posizione IP",
+        href: getLocalizedPath("/ip/", lang),
+      },
+      {
+        label: "Trova Indirizzo (qualsiasi coordinata)",
+        href: getLocalizedPath("/tools/address-finder/", lang),
+      },
+      {
+        label: "Convertitore Coordinate (DD/DMS/UTM)",
+        href: getLocalizedPath("/tools/coordinate-converter/", lang),
+      },
+    ],
+  },
+  ru: {
+    title: "Полные атрибуты местоположения и геодезическая телеметрия",
+    links: [
+      {
+        label: "Мои GPS-координаты",
+        href: getLocalizedPath("/gps/", lang),
+      },
+      {
+        label: "Центр координат",
+        href: getLocalizedPath("/coordinates/", lang),
+      },
+      {
+        label: "Широта и долгота",
+        href: getLocalizedPath("/latitude-longitude/", lang),
+      },
+      {
+        label: "В каком я городе?",
+        href: getLocalizedPath("/city/", lang),
+      },
+      {
+        label: "В каком я регионе?",
+        href: getLocalizedPath("/state/", lang),
+      },
+      {
+        label: "В какой я стране?",
+        href: getLocalizedPath("/country/", lang),
+      },
+      {
+        label: "Проверка геолокации по IP",
+        href: getLocalizedPath("/ip/", lang),
+      },
+      {
+        label: "Поиск адреса (любые координаты)",
+        href: getLocalizedPath("/tools/address-finder/", lang),
+      },
+      {
+        label: "Конвертер координат (DD/DMS/UTM)",
         href: getLocalizedPath("/tools/coordinate-converter/", lang),
       },
     ],

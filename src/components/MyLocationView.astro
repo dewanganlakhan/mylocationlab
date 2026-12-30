@@ -29,6 +29,9 @@ const stepBadgePrefix: Record<SupportedLang, string> = {
   pt: 'Passo',
   hi: 'चरण',
   id: 'Langkah',
+  ja: 'ステップ',
+  it: 'Passo',
+  ru: 'Шаг',
 };
 const badgePrefix = stepBadgePrefix[lang] || 'Step';
 
@@ -39,7 +42,10 @@ const locateTitles: Record<string, string> = {
   de: "Auf meinen aktuellen Standort zoomen",
   pt: "Aproximar da minha localização atual",
   hi: "मेरी वर्तमान लोकेशन पर ज़ूम करें",
-  id: "Perbesar ke lokasi saya saat ini"
+  id: "Perbesar ke lokasi saya saat ini",
+  ja: "現在地にズーム",
+  it: "Centra sulla mia posizione attuale",
+  ru: "Приблизить к моему местоположению"
 };
 const locateTitle = locateTitles[lang] || locateTitles.en;
 
@@ -109,6 +115,9 @@ const connectedToolsList = [
       pt: 'Buscador de Coordenadas GPS',
       hi: 'GPS निर्देशांक खोजक',
       id: 'Pencari Koordinat GPS',
+      ja: 'GPS座標ファインダー',
+      it: 'Trova Coordinate GPS',
+      ru: 'Поиск GPS-координат',
     },
     desc: {
       en: 'Find exact latitude, longitude, and elevation with satellite lock.',
@@ -118,6 +127,9 @@ const connectedToolsList = [
       pt: 'Obtenha latitude, longitude e altitude exatas via satélite.',
       hi: 'सैटेलाइट से सटीक अक्षांश, देशांतर और ऊंचाई प्राप्त करें।',
       id: 'Dapatkan lintang, bujur, dan ketinggian akurat via satelit.',
+      ja: '衛星測位で正確な緯度・経度・標高を取得します。',
+      it: 'Ottieni latitudine, longitudine e altitudine esatte via satellite.',
+      ru: 'Точные широта, долгота и высота по спутниковому сигналу.',
     },
   },
   {
@@ -131,6 +143,9 @@ const connectedToolsList = [
       pt: 'Localizador de Latitude e Longitude',
       hi: 'अक्षांश और देशांतर खोजक',
       id: 'Pencari Lintang dan Bujur',
+      ja: '緯度・経度ファインダー',
+      it: 'Trova Latitudine e Longitudine',
+      ru: 'Поиск широты и долготы',
     },
     desc: {
       en: 'Inspect hemispheric parallels and meridians on an interactive map.',
@@ -140,6 +155,9 @@ const connectedToolsList = [
       pt: 'Explore paralelos e meridianos em um mapa interativo.',
       hi: 'इंटरैक्टिव मानचित्र पर अक्षांश और देशांतर रेखाएं देखें।',
       id: 'Jelajahi garis lintang dan bujur di peta interaktif.',
+      ja: 'インタラクティブ地図で緯線と経線を確認できます。',
+      it: 'Esplora paralleli e meridiani su una mappa interattiva.',
+      ru: 'Просматривайте параллели и меридианы на интерактивной карте.',
     },
   },
   {
@@ -153,6 +171,9 @@ const connectedToolsList = [
       pt: 'Localizador de Endereço',
       hi: 'सड़क पता खोजक',
       id: 'Pencari Alamat Jalan',
+      ja: '住所ファインダー',
+      it: 'Trova Indirizzo',
+      ru: 'Поиск адреса',
     },
     desc: {
       en: 'Resolve street name, house number, city, and postcode for any pin.',
@@ -162,6 +183,9 @@ const connectedToolsList = [
       pt: 'Descubra rua, número, cidade e CEP de qualquer ponto.',
       hi: 'किसी भी बिंदु के लिए सड़क, मकान नंबर और पिन कोड जानें।',
       id: 'Ketahui nama jalan, nomor rumah, dan kode pos lokasi mana pun.',
+      ja: '任意の地点の番地・市区町村・郵便番号を特定します。',
+      it: 'Ottieni via, numero civico, città e CAP di qualsiasi punto.',
+      ru: 'Определяйте улицу, дом, город и индекс для любой точки.',
     },
   },
   {
@@ -175,6 +199,9 @@ const connectedToolsList = [
       pt: 'Geocodificador Reverso',
       hi: 'रिवर्स जियोकोडर',
       id: 'Reverse Geocoder',
+      ja: '逆ジオコーダー',
+      it: 'Geocodificatore Inverso',
+      ru: 'Обратный геокодер',
     },
     desc: {
       en: 'Convert geographic latitude and longitude into human postal addresses.',
@@ -184,6 +211,9 @@ const connectedToolsList = [
       pt: 'Converta coordenadas GPS em endereços postais legíveis.',
       hi: 'भौगोलिक निर्देशांकों को पढ़ने योग्य पते में बदलें।',
       id: 'Ubah koordinat GPS menjadi alamat pos yang mudah dibaca.',
+      ja: '緯度経度を人間が読める郵便住所に変換します。',
+      it: 'Converti latitudine e longitudine in indirizzi postali leggibili.',
+      ru: 'Преобразуйте координаты в читаемые почтовые адреса.',
     },
   },
   {
@@ -197,6 +227,9 @@ const connectedToolsList = [
       pt: 'Geocodificador Direto',
       hi: 'फ़ॉरवर्ड जियोकोडर',
       id: 'Forward Geocoder',
+      ja: '正ジオコーダー',
+      it: 'Geocodificatore Diretto',
+      ru: 'Прямой геокодер',
     },
     desc: {
       en: 'Search any landmark, city, or address to retrieve GPS coordinates.',
@@ -206,6 +239,9 @@ const connectedToolsList = [
       pt: 'Pesquise qualquer endereço ou local para obter coordenadas GPS.',
       hi: 'किसी भी पते या स्थान के नाम से GPS निर्देशांक प्राप्त करें।',
       id: 'Cari alamat atau tempat untuk mendapatkan koordinat GPS.',
+      ja: 'ランドマーク・都市・住所からGPS座標を検索します。',
+      it: 'Cerca un luogo, città o indirizzo per ottenere le coordinate GPS.',
+      ru: 'Найдите GPS-координаты любого места, города или адреса.',
     },
   },
   {
@@ -219,6 +255,9 @@ const connectedToolsList = [
       pt: 'Conversor de Coordenadas',
       hi: 'निर्देशांक कनवर्टर',
       id: 'Konverter Koordinat',
+      ja: '座標コンバーター',
+      it: 'Convertitore di Coordinate',
+      ru: 'Конвертер координат',
     },
     desc: {
       en: 'Convert seamlessly between DD, DMS, UTM, MGRS, and Plus Codes.',
@@ -228,6 +267,9 @@ const connectedToolsList = [
       pt: 'Converta entre graus decimais, DMS, UTM, MGRS e Plus Codes.',
       hi: 'दशमलव डिग्री, DMS, UTM, MGRS और Plus Code में बदलें।',
       id: 'Konversi antara derajat desimal, DMS, UTM, MGRS, dan Plus Code.',
+      ja: 'DD・DMS・UTM・MGRS・Plus Codeを相互変換します。',
+      it: 'Converti tra DD, DMS, UTM, MGRS e Plus Code.',
+      ru: 'Конвертируйте между DD, DMS, UTM, MGRS и Plus Code.',
     },
   },
   {
@@ -241,6 +283,9 @@ const connectedToolsList = [
       pt: 'Calculadora de Distância',
       hi: 'दूरी कैलकुलेटर',
       id: 'Kalkulator Jarak',
+      ja: '距離計算ツール',
+      it: 'Calcolatore di Distanza',
+      ru: 'Калькулятор расстояний',
     },
     desc: {
       en: 'Measure exact straight-line and great-circle range between two points.',
@@ -250,6 +295,9 @@ const connectedToolsList = [
       pt: 'Meça a distância ortodrômica exata entre dois pontos do mapa.',
       hi: 'मानचित्र पर दो बिंदुओं के बीच सटीक हवाई दूरी मापें।',
       id: 'Ukur jarak garis lurus lingkaran besar antara dua titik.',
+      ja: '2地点間の正確な直線・大圏距離を計算します。',
+      it: 'Misura la distanza ortodromica esatta tra due punti.',
+      ru: 'Измеряйте точное расстояние по прямой и дуге большого круга.',
     },
   },
   {
@@ -263,6 +311,9 @@ const connectedToolsList = [
       pt: 'Localizador de Altitude e Elevação',
       hi: 'ऊंचाई और एल्टीट्यूड खोजक',
       id: 'Pencari Elevasi & Ketinggian',
+      ja: '標高・高度ファインダー',
+      it: 'Trova Altitudine ed Elevazione',
+      ru: 'Определитель высоты',
     },
     desc: {
       en: 'Query vertical ground elevation above sea level for any coordinate.',
@@ -272,6 +323,9 @@ const connectedToolsList = [
       pt: 'Consulte a elevação do solo acima do nível do mar.',
       hi: 'किसी भी निर्देशांक के लिए समुद्र तल से ऊंचाई जानें।',
       id: 'Ketahui ketinggian tanah di atas permukaan laut untuk lokasi mana pun.',
+      ja: '任意の座標の海抜高度を取得します。',
+      it: 'Scopri l’altitudine sul livello del mare per qualsiasi coordinata.',
+      ru: 'Узнайте высоту над уровнем моря для любых координат.',
     },
   },
   {
@@ -285,6 +339,9 @@ const connectedToolsList = [
       pt: 'Verificador de Precisão GPS',
       hi: 'GPS सटीकता परीक्षक',
       id: 'Pemeriksa Akurasi GPS',
+      ja: 'GPS精度チェッカー',
+      it: 'Verifica Precisione GPS',
+      ru: 'Проверка точности GPS',
     },
     desc: {
       en: 'Monitor live satellite error radius and diagnose reception quality.',
@@ -294,6 +351,9 @@ const connectedToolsList = [
       pt: 'Monitore o raio de erro e avalie a qualidade do sinal GNSS.',
       hi: 'लाइव सैटेलाइट सिग्नल और त्रुटि के दायरे की जांच करें।',
       id: 'Pantau radius margin kesalahan dan kualitas sinyal satelit langsung.',
+      ja: '誤差半径と衛星受信品質をリアルタイムで確認できます。',
+      it: 'Monitora il raggio di errore e la qualità del segnale satellitare.',
+      ru: 'Контролируйте радиус погрешности и качество приёма спутников.',
     },
   },
   {
@@ -307,6 +367,9 @@ const connectedToolsList = [
       pt: 'Gerador de QR Code de Localização',
       hi: 'लोकेशन QR कोड जनरेटर',
       id: 'Generator QR Code Lokasi',
+      ja: '位置情報QRコード作成',
+      it: 'Generatore Codice QR Posizione',
+      ru: 'QR-код местоположения',
     },
     desc: {
       en: 'Create instant scannable QR pins for Apple Maps, Google Maps, or geo URIs.',
@@ -316,6 +379,9 @@ const connectedToolsList = [
       pt: 'Crie códigos QR para abrir pontos no Google Maps ou Apple Maps.',
       hi: 'Google Maps और Apple Maps के लिए स्कैन करने योग्य QR कोड बनाएं।',
       id: 'Buat kode QR instan untuk Google Maps, Apple Maps, atau geo URI.',
+      ja: 'Googleマップ・Appleマップ・geo URI用のQRコードを生成します。',
+      it: 'Crea codici QR scansionabili per Google Maps, Apple Maps o geo URI.',
+      ru: 'Создавайте QR-коды для Google Maps, Apple Maps и geo URI.',
     },
   },
 ];
@@ -328,6 +394,9 @@ const connectedToolsHeading: Record<SupportedLang, { title: string; accent: stri
   pt: { title: 'Ferramentas de Geolocalização', accent: 'Conectadas' },
   hi: { title: 'जुड़े हुए भौगोलिक', accent: 'टूल और उपयोगिताएँ' },
   id: { title: 'Alat & Utilitas', accent: 'Geolokasi Terkait' },
+  ja: { title: '関連する位置情報', accent: 'ツール & ユーティリティ' },
+  it: { title: 'Strumenti di Geolocalizzazione', accent: 'Correlati' },
+  ru: { title: 'Связанные инструменты', accent: 'геолокации' },
 };
 
 ---

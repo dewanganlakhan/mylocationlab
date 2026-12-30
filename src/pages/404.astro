@@ -1,14 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getLangFromUrl, getLocalizedPath, type SupportedLang, defaultLang } from '../i18n/config';
+import { getLangFromUrl, getLocalizedPath, type SupportedLang } from '../i18n/config';
 
 const lang = getLangFromUrl(Astro.url) as SupportedLang;
 
 const quickLinks = [
-  { href: getLocalizedPath('/', lang), label: 'Find My Location', desc: 'Instant GPS coordinates, address, and map' },
-  { href: getLocalizedPath('/tools/', lang), label: 'All Location Tools', desc: 'Geocoding, distance, converters, and more' },
-  { href: getLocalizedPath('/guides/', lang), label: 'GPS Guides', desc: 'Accuracy fixes, privacy, and how GPS works' },
-  { href: getLocalizedPath('/sitemap/', lang), label: 'HTML Sitemap', desc: 'Complete directory of every page' },
+  { key: 'home', path: '/', href: getLocalizedPath('/', lang), label: 'Find My Location', desc: 'Instant GPS coordinates, address, and map' },
+  { key: 'tools', path: '/tools/', href: getLocalizedPath('/tools/', lang), label: 'All Location Tools', desc: 'Geocoding, distance, converters, and more' },
+  { key: 'guides', path: '/guides/', href: getLocalizedPath('/guides/', lang), label: 'GPS Guides', desc: 'Accuracy fixes, privacy, and how GPS works' },
+  { key: 'sitemap', path: '/sitemap/', href: getLocalizedPath('/sitemap/', lang), label: 'HTML Sitemap', desc: 'Complete directory of every page' },
 ];
 ---
 
@@ -21,23 +21,172 @@ const quickLinks = [
   <div class="container" style="min-height: 60vh; display: flex; align-items: center; justify-content: center; padding: var(--space-16) var(--space-4);">
     <div style="max-width: 640px; text-align: center;">
       <div style="font-family: var(--font-display); font-size: clamp(4rem, 12vw, 7rem); font-weight: 800; line-height: 1; color: var(--color-accent); margin-bottom: var(--space-2);">404</div>
-      <h1 style="font-size: var(--text-2xl); margin-bottom: var(--space-3); overflow-wrap: break-word; min-width: 0;">This Coordinate Is Off the Map</h1>
-      <p style="color: var(--color-text-secondary); margin-bottom: var(--space-8);">
+      <h1 id="nf-heading" style="font-size: var(--text-2xl); margin-bottom: var(--space-3); overflow-wrap: break-word; min-width: 0;">This Coordinate Is Off the Map</h1>
+      <p id="nf-desc" style="color: var(--color-text-secondary); margin-bottom: var(--space-8);">
         The page you’re looking for doesn’t exist or may have moved. Here are the most useful places to head next.
       </p>
 
       <div style="display: grid; gap: var(--space-3); text-align: left; margin-bottom: var(--space-8);">
         {quickLinks.map((link) => (
-          <a href={link.href} class="card card-flat" style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) var(--space-5); text-decoration: none; transition: all var(--dur-short) var(--ease-out); border-radius: var(--radius-xl);">
+          <a data-nf-link={link.key} data-nf-path={link.path} href={link.href} class="card card-flat" style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) var(--space-5); text-decoration: none; transition: all var(--dur-short) var(--ease-out); border-radius: var(--radius-xl);">
             <span>
-              <span style="display: block; font-weight: 700; color: var(--color-text-primary);">{link.label}</span>
-              <span style="display: block; font-size: var(--text-sm); color: var(--color-text-tertiary);">{link.desc}</span>
+              <span data-nf-label={link.key} style="display: block; font-weight: 700; color: var(--color-text-primary);">{link.label}</span>
+              <span data-nf-desc={link.key} style="display: block; font-size: var(--text-sm); color: var(--color-text-tertiary);">{link.desc}</span>
             </span>
           </a>
         ))}
       </div>
 
-      <a href={getLocalizedPath('/', lang)} class="btn btn-primary">Back to Home</a>
+      <a id="nf-home-btn" href={getLocalizedPath('/', lang)} class="btn btn-primary">Back to Home</a>
     </div>
   </div>
+
+  <script is:inline>
+    (function () {
+      var locales = {
+        es: {
+          htmlLang: 'es',
+          title: 'Página no encontrada (404) | MyLocationLab',
+          h1: 'Esta coordenada está fuera del mapa',
+          desc: 'La página que buscas no existe o se ha movido. Aquí tienes los enlaces más útiles para continuar.',
+          cta: 'Volver al inicio',
+          links: {
+            home: ['Encontrar mi ubicación', 'Coordenadas GPS, dirección y mapa al instante'],
+            tools: ['Todas las herramientas', 'Geocodificación, distancia, conversores y más'],
+            guides: ['Guías GPS', 'Precisión, privacidad y cómo funciona el GPS'],
+            sitemap: ['Mapa del sitio HTML', 'Directorio completo de todas las páginas'],
+          },
+        },
+        fr: {
+          htmlLang: 'fr',
+          title: 'Page introuvable (404) | MyLocationLab',
+          h1: 'Cette coordonnée est hors de la carte',
+          desc: 'La page que vous recherchez n’existe pas ou a été déplacée. Voici les sections les plus utiles.',
+          cta: 'Retour à l’accueil',
+          links: {
+            home: ['Trouver ma position', 'Coordonnées GPS, adresse et carte instantanément'],
+            tools: ['Tous les outils', 'Géocodage, distance, convertisseurs et plus'],
+            guides: ['Guides GPS', 'Précision, confidentialité et fonctionnement du GPS'],
+            sitemap: ['Plan du site HTML', 'Répertoire complet de toutes les pages'],
+          },
+        },
+        de: {
+          htmlLang: 'de',
+          title: 'Seite nicht gefunden (404) | MyLocationLab',
+          h1: 'Diese Koordinate liegt außerhalb der Karte',
+          desc: 'Die gesuchte Seite existiert nicht oder wurde verschoben. Hier sind die hilfreichsten Bereiche.',
+          cta: 'Zurück zur Startseite',
+          links: {
+            home: ['Meinen Standort finden', 'Sofortige GPS-Koordinaten, Adresse und Karte'],
+            tools: ['Alle Standort-Tools', 'Geokodierung, Distanz, Konverter und mehr'],
+            guides: ['GPS-Ratgeber', 'Genauigkeit, Datenschutz und Funktionsweise'],
+            sitemap: ['HTML-Sitemap', 'Vollständiges Verzeichnis aller Seiten'],
+          },
+        },
+        pt: {
+          htmlLang: 'pt-BR',
+          title: 'Página não encontrada (404) | MyLocationLab',
+          h1: 'Esta coordenada está fora do mapa',
+          desc: 'A página que você procura não existe ou foi movida. Aqui estão os atalhos mais úteis.',
+          cta: 'Voltar ao início',
+          links: {
+            home: ['Encontrar minha localização', 'Coordenadas GPS, endereço e mapa instantaneamente'],
+            tools: ['Todas as ferramentas', 'Geocodificação, distância, conversores e mais'],
+            guides: ['Guias GPS', 'Precisão, privacidade e como o GPS funciona'],
+            sitemap: ['Mapa do site HTML', 'Diretório completo de todas as páginas'],
+          },
+        },
+        hi: {
+          htmlLang: 'hi',
+          title: 'पृष्ठ नहीं मिला (404) | MyLocationLab',
+          h1: 'यह निर्देशांक नक्शे से बाहर है',
+          desc: 'आप जिस पेज की तलाश कर रहे हैं वह मौजूद नहीं है या हटा दिया गया है। नीचे उपयोगी लिंक दिए गए हैं।',
+          cta: 'होम पर वापस जाएं',
+          links: {
+            home: ['मेरी लोकेशन खोजें', 'तुरंत GPS निर्देशांक, पता और मानचित्र'],
+            tools: ['सभी लोकेशन टूल्स', 'जियोकोडिंग, दूरी, कनवर्टर और अधिक'],
+            guides: ['GPS गाइड्स', 'सटीकता, गोपनीयता और GPS कार्यप्रणाली'],
+            sitemap: ['HTML साइटमैप', 'सभी पेजों की पूरी निर्देशिका'],
+          },
+        },
+        id: {
+          htmlLang: 'id',
+          title: 'Halaman tidak ditemukan (404) | MyLocationLab',
+          h1: 'Koordinat ini berada di luar peta',
+          desc: 'Halaman yang Anda cari tidak ada atau telah dipindahkan. Berikut tautan paling berguna.',
+          cta: 'Kembali ke beranda',
+          links: {
+            home: ['Temukan lokasi saya', 'Koordinat GPS, alamat, dan peta instan'],
+            tools: ['Semua alat lokasi', 'Geocoding, jarak, konverter, dan lainnya'],
+            guides: ['Panduan GPS', 'Akurasi, privasi, dan cara kerja GPS'],
+            sitemap: ['Peta situs HTML', 'Direktori lengkap semua halaman'],
+          },
+        },
+        ja: {
+          htmlLang: 'ja',
+          title: 'ページが見つかりません (404) | MyLocationLab',
+          h1: 'この座標は地図の外です',
+          desc: 'お探しのページは存在しないか、移動された可能性があります。以下のリンクをご利用ください。',
+          cta: 'ホームへ戻る',
+          links: {
+            home: ['現在地を確認', 'GPS座標・住所・地図を瞬時に表示'],
+            tools: ['すべての位置情報ツール', 'ジオコーディング、距離計算、座標変換など'],
+            guides: ['GPSガイド', '精度向上、プライバシー、GPSの仕組み'],
+            sitemap: ['HTMLサイトマップ', '全ページのディレクトリ'],
+          },
+        },
+        it: {
+          htmlLang: 'it',
+          title: 'Pagina non trovata (404) | MyLocationLab',
+          h1: 'Questa coordinata è fuori dalla mappa',
+          desc: 'La pagina che cerchi non esiste o è stata spostata. Ecco le sezioni più utili per continuare.',
+          cta: 'Torna alla home',
+          links: {
+            home: ['Trova la mia posizione', 'Coordinate GPS, indirizzo e mappa istantanei'],
+            tools: ['Tutti gli strumenti', 'Geocodifica, distanza, convertitori e altro'],
+            guides: ['Guide GPS', 'Precisione, privacy e funzionamento del GPS'],
+            sitemap: ['Mappa del sito HTML', 'Directory completa di tutte le pagine'],
+          },
+        },
+        ru: {
+          htmlLang: 'ru',
+          title: 'Страница не найдена (404) | MyLocationLab',
+          h1: 'Эти координаты за пределами карты',
+          desc: 'Запрошенная страница не существует или была перемещена. Вот полезные разделы.',
+          cta: 'На главную',
+          links: {
+            home: ['Найти моё местоположение', 'Мгновенные GPS-координаты, адрес и карта'],
+            tools: ['Все инструменты', 'Геокодирование, расстояния, конвертеры и др.'],
+            guides: ['Руководства GPS', 'Точность, конфиденциальность и работа GPS'],
+            sitemap: ['HTML карта сайта', 'Полный каталог всех страниц'],
+          },
+        },
+      };
+      var seg = window.location.pathname.split('/')[1] || '';
+      var t = locales[seg];
+      if (!t) return;
+      document.documentElement.lang = t.htmlLang;
+      document.title = t.title;
+      var h = document.getElementById('nf-heading');
+      if (h) h.textContent = t.h1;
+      var d = document.getElementById('nf-desc');
+      if (d) d.textContent = t.desc;
+      var btn = document.getElementById('nf-home-btn');
+      if (btn) {
+        btn.textContent = t.cta;
+        btn.setAttribute('href', '/' + seg + '/');
+      }
+      document.querySelectorAll('[data-nf-link]').forEach(function (el) {
+        var key = el.getAttribute('data-nf-link');
+        var path = el.getAttribute('data-nf-path') || '/';
+        el.setAttribute('href', '/' + seg + path);
+        var pair = t.links[key];
+        if (!pair) return;
+        var lEl = el.querySelector('[data-nf-label]');
+        var dEl = el.querySelector('[data-nf-desc]');
+        if (lEl) lEl.textContent = pair[0];
+        if (dEl) dEl.textContent = pair[1];
+      });
+    })();
+  </script>
 </BaseLayout>

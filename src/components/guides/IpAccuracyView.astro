@@ -713,6 +713,306 @@ const translations: Record<string, any> = {
     tool3Desc: "Penguncian satelit",
     tool4Title: "Cara Kerja GPS",
     tool4Desc: "Trilaterasi dan jam atom"
+  },
+  it: {
+    title: "Precisione della Geolocalizzazione IP: Come Funziona GeoIP e Limiti | MyLocationLab",
+    description: "In breve: la geolocalizzazione IP mappa le subnet di routing verso i nodi dell'ISP anziché verso il tuo dispositivo, in genere entro 5-50 km a seconda dell'infrastruttura dell'ISP.",
+    h1: "Precisione della Geolocalizzazione IP: Come Funziona GeoIP e Perché Fallisce",
+    subtitle: "Un'analisi approfondita delle tabelle di routing BGP, delle allocazioni di subnet degli ISP, delle reti anycast e dei limiti statistici di precisione del posizionamento IP.",
+
+    inShort: "In breve: la geolocalizzazione IP determina la posizione geografica interrogando database commerciali che mappano le subnet di rete e i numeri di sistema autonomo (ASN) verso le strutture dell'Internet Service Provider (ISP). Poiché i pacchetti di rete trasportano intestazioni di routing anziché segnali satellitari GPS, il posizionamento IP ha in genere una precisione compresa tra 5 e 50 km dalla posizione fisica effettiva.",
+
+    takeawaysTitle: "Punti Chiave",
+    takeaways: [
+      "La geolocalizzazione IP si basa su tabelle di routing logico della rete e data center degli ISP, non su hardware satellitare fisico.",
+      "La precisione a livello di paese supera il 98%, mentre a livello di città oscilla tra il 50% e il 75%—in genere entro 5-50 km.",
+      "Le ricerche IP non possono mai determinare il tuo indirizzo stradale fisico o il numero civico in nessuna circostanza.",
+      "Le connessioni cellulari mobili (4G/5G) instradano il traffico tramite Carrier-Grade NAT (CGNAT), spostando frequentemente la posizione IP di oltre 100 km.",
+      "Puoi verificare istantaneamente l'indirizzo pubblico rilevato con il nostro strumento di ricerca in tempo reale."
+    ],
+
+    p1: "Quando visiti un sito web da un laptop o un computer desktop senza un chip ricevitore GPS attivo, il server stima la tua posizione basandosi interamente sul tuo indirizzo IP pubblico. Per capire come i database mappano questi numeri digitali verso regioni fisiche, consulta la nostra definizione fondamentale di <a href='/glossary/#ip-geolocation'>geolocalizzazione IP</a>.",
+    p2: "A volte questa stima di rete ricade nel tuo quartiere; altre volte ti colloca a 50 km di distanza in un'area metropolitana adiacente. Puoi testare subito le coordinate rilevate e il gateway di routing del tuo ISP con il nostro strumento <a href='/ip/'>La Mia Posizione IP</a>. Se il browser o le app di streaming indicano una regione completamente errata, segui i passaggi di risoluzione dei problemi per <a href='/guides/wrong-location/'>correggere gli errori di posizione errata</a>. Per scoprire perché la temporizzazione satellitare radio garantisce una precisione elevatissima mentre il routing internet no, leggi il nostro confronto dettagliato tra <a href='/comparisons/gps-vs-ip-location/'>GPS e posizione IP</a>, oppure calibra l'hardware del tuo dispositivo con il nostro <a href='/tools/gps-accuracy/'>strumento di verifica precisione GPS</a>.",
+
+    calloutBadge: "🌐 Ricerca IP in Tempo Reale",
+    calloutTitle: "Scopri Cosa Rivela il Tuo Indirizzo IP",
+    calloutDesc: "Visualizza il tuo indirizzo IPv4/IPv6 pubblico, l'ISP rilevato, il numero di sistema autonomo (ASN), la città stimata e confrontali con il GPS satellitare.",
+    calloutBtn: "Controlla la Mia Posizione IP →",
+
+    h2HowItWorks: "1. Come Funziona Davvero la Geolocalizzazione IP",
+    pHowItWorks1: "A differenza del posizionamento satellitare—che calcola le distanze sferiche usando il tempo di volo dei segnali radio—le intestazioni dei pacchetti IP non contengono coordinate geografiche. Un indirizzo IP è puramente un'etichetta di routing logica progettata per instradare i pacchetti attraverso la rete globale Border Gateway Protocol (BGP).",
+    pHowItWorks2: "I fornitori commerciali di GeoIP come MaxMind, IPinfo e DB-IP creano e aggiornano i database geografici aggregando metadati da tre distinte fonti non fisiche:",
+
+    step1Title: "Registri dei Regional Internet Registry (RIR)",
+    step1Desc: "Quando gli operatori di telecomunicazioni acquisiscono blocchi di indirizzi IP dai registri regionali (ARIN, RIPE NCC, APNIC, LACNIC, AFRINIC), registrano gli indirizzi ufficiali dell'organizzazione e i Points of Presence (PoP) nelle directory pubbliche WHOIS.",
+    step2Title: "Infrastruttura Subnet dell'ISP e Punti di Aggregazione",
+    step2Desc: "Gli ISP assegnano subnet (blocchi /24 o /20) alle centrali di routing regionali, ai DSLAM o ai nodi di distribuzione in fibra. Ogni abitazione o azienda collegata a quel nodo condivide la stessa subnet a monte.",
+    step3Title: "Cicli di Feedback da App Mobili e Triangolazione Wi-Fi",
+    step3Desc: "Quando le app per smartphone accedono a servizi meteo o mappe con Wi-Fi e GPS attivi, gli SDK di analisi inviano l'IP pubblico insieme alle coordinate satellitari verificate, consentendo ai fornitori di database di affinare statisticamente i cluster di quartiere.",
+
+    h2Benchmarks: "2. Parametri di Precisione: Cosa Può Garantire la Geolocalizzazione IP",
+    pBenchmarks: "La precisione GeoIP dipende strettamente dalla scala geografica. Mentre i confini continentali e nazionali sono quasi infallibili, la risoluzione locale degrada rapidamente:",
+    thGranularity: "Granularità Geografica",
+    thAccuracy: "Tasso Tipico di Precisione",
+    thAssessment: "Valutazione di Affidabilità",
+    countryAcc: "98% – 99,5%",
+    countryDesc: "Estremamente affidabile; ideale per conformità normativa, selezione della lingua e licenze sui contenuti.",
+    stateAcc: "80% – 92%",
+    stateDesc: "Elevata affidabilità sulle linee fisse a banda larga; moderata sulle reti wireless mobili.",
+    cityAcc: "50% – 75%",
+    cityDesc: "Precisione tipica entro 5-50 km; spesso si risolve nell'hub di distribuzione dell'ISP.",
+    postalAcc: "20% – 40%",
+    postalDesc: "Inaffidabile; di solito restituisce il CAP centrale della sede regionale dell'ISP.",
+    streetAcc: "0%",
+    streetDesc: "Tecnicamente impossibile. I pacchetti IP non contengono dati su vie o edifici.",
+
+    h2Fails: "3. Perché la Geolocalizzazione IP Fallisce Spesso",
+    pFails: "Diverse tecnologie di rete moderne creano discrepanze inevitabili tra la tua posizione fisica e il tuo indirizzo IP:",
+    fail1: "Carrier-Grade NAT (CGNAT) su Rete Mobile 4G/5G: gli operatori mobili assegnano IP interni privati agli smartphone e instradano migliaia di utenti attraverso un Gateway GPRS Support Node (GGSN) regionale centralizzato, spostando gli IP degli utenti di centinaia di chilometri.",
+    fail2: "Reti Anycast e Content Delivery Network (CDN): Cloudflare, AWS e Google annunciano indirizzi IP identici da centinaia di data center in tutto il mondo simultaneamente, confondendo i database a singola origine.",
+    fail3: "VPN, Tor e iCloud Private Relay: i tunnel proxy crittografati instradano il traffico utente attraverso server di uscita remoti, mascherando completamente il vero gateway dell'ISP.",
+    fail4: "Riallocazione di Subnet dell'ISP: quando un ISP sposta un pool IP da un hub metropolitano a un altro, i database di terze parti impiegano spesso dalle 3 alle 6 settimane per recepire la migrazione.",
+
+    workedExampleTitle: "Esempio Pratico: Tracciamento di un Hop di Ricerca IP",
+    workedExampleIntro: "Per capire perché la geolocalizzazione IP riporta una città adiacente, segui il percorso di una connessione residenziale verso un database internet:",
+    workedExampleStep1: "1. Connessione Utente: un abbonato a Berkeley, California si collega alla banda larga residenziale in fibra.",
+    workedExampleStep2: "2. Routing del Gateway: i pacchetti attraversano il terminale ottico regionale (OLT) dell'ISP a Oakland, CA.",
+    workedExampleStep3: "3. Hub del Sistema Autonomo: l'ISP annuncia il blocco IP /20 dalla sua struttura di peering principale (ASN 7018) nel centro di San Francisco, CA.",
+    workedExampleStep4: "4. Risultato del Database GeoIP: il database abbina la registrazione ASN e risolve la città dell'utente come San Francisco (scostamento di ±30 km da Berkeley).",
+
+    commonMistakesTitle: "Errori Comuni sulla Posizione IP",
+    commonMistakes: [
+      { mistake: "Credere che un indirizzo IP possa individuare casa tua o la tua via", explanation: "La geolocalizzazione IP mappa strutture di infrastruttura di rete, mai indirizzi stradali fisici. Solo le forze dell'ordine con un mandato rivolto all'ISP possono collegare un IP con marca temporale a un abbonato fisico." },
+      { mistake: "Supporre che GPS e indirizzo IP mostrino le stesse coordinate", explanation: "Il GPS misura il tempo di volo diretto dei satelliti con una precisione di 3-5 metri. La geolocalizzazione IP stima il centroide di un gateway dell'ISP, in genere a 5-50 km di distanza." },
+      { mistake: "Aspettarsi aggiornamenti immediati dopo un trasloco o il cambio del router", explanation: "Quando cambi ISP o cambi casa, il tuo nuovo blocco IP può impiegare diverse settimane per aggiornarsi nei database GeoIP di terze parti." }
+    ],
+
+    faqs: [
+      { question: "Quanto è precisa la geolocalizzazione IP in chilometri?", answer: "La precisione della geolocalizzazione IP è in genere compresa tra 5 e 50 km a seconda del routing dell'ISP e dell'infrastruttura regionale. Su banda larga residenziale fissa identifica solitamente correttamente l'area metropolitana; su connessioni cellulari mobili 4G/5G può sbagliare di 100 km o più." },
+      { question: "Qualcuno può trovare il mio indirizzo di casa dal mio indirizzo IP?", answer: "No. I pacchetti IP non contengono metadati personali né indirizzi stradali. Solo il tuo ISP possiede i dati di fatturazione dell'abbonato che collegano un indirizzo IP a un'abitazione fisica, la cui divulgazione richiede un ordine del tribunale o un mandato legale." },
+      { question: "Perché la mia posizione IP dice che mi trovo in un'altra città o regione?", answer: "Il tuo ISP potrebbe instradare il traffico attraverso un data center di uscita in una città adiacente, oppure il tuo operatore mobile potrebbe utilizzare il Carrier-Grade NAT. Anche le VPN aziendali, i server proxy e Apple iCloud Private Relay instradano deliberatamente il traffico attraverso server esterni." }
+    ],
+
+    nextStepsTitle: "Passaggi Successivi e Strumenti Diagnostici",
+    nextSteps: [
+      { title: "Testa il Tuo IP Pubblico", href: "/ip/", desc: "Ispeziona l'IPv4/IPv6 rilevato, l'hostname dell'ISP e il numero di sistema autonomo (ASN)." },
+      { title: "Confronta GPS e IP", href: "/comparisons/gps-vs-ip-location/", desc: "Comprendi i compromessi tecnici tra posizionamento satellitare e ricerche di rete." },
+      { title: "Correggi Errori di Posizione Errata", href: "/guides/wrong-location/", desc: "Risoluzione dei problemi passo passo per errori di geolocalizzazione del browser e del sistema operativo." }
+    ],
+
+    callout2Badge: "🛰️ Satellite vs Rete",
+    callout2Title: "Confronta la Precisione GPS con le Ricerche IP",
+    callout2Desc: "Scopri perché il GPS raggiunge una precisione di 3 metri mentre la geolocalizzazione IP è limitata a stime regionali.",
+    callout2Btn: "Leggi la Guida GPS vs IP →",
+    connectedTitle: "🔗 Guide Correlate e Diagnostica",
+    tool1Title: "La Mia Posizione IP",
+    tool1Desc: "Ispeziona città e ISP rilevati",
+    tool2Title: "Correggi Posizione Errata",
+    tool2Desc: "Passaggi di risoluzione",
+    tool3Title: "Coordinate GPS",
+    tool3Desc: "Aggancio satellitare preciso",
+    tool4Title: "Come Funziona il GPS",
+    tool4Desc: "Trilaterazione e orologi atomici"
+  },
+  ja: {
+    title: "IP位置情報の精度：GeoIPの仕組みと限界 | MyLocationLab",
+    description: "要点：IP位置情報はデバイス本体ではなくISPのルーティング拠点にサブネットを紐づける仕組みで、精度はISPのインフラ次第で通常5〜50 kmです。",
+    h1: "IP位置情報の精度：GeoIPの仕組みと誤差が生じる理由",
+    subtitle: "BGPルーティングテーブル、ISPのサブネット割り当て、エニーキャストネットワーク、およびIP測位の統計的な精度限界を詳しく解説します。",
+
+    inShort: "要点：IP位置情報は、ネットワークのサブネットや自律システム番号（ASN）をインターネットサービスプロバイダー（ISP）の施設に対応づけた商用データベースを参照して地理的位置を推定します。ネットワークパケットにはGPS衛星信号ではなくルーティングヘッダーが含まれているため、IP測位の精度は物理的な現在地から通常5〜50 kmの範囲にとどまります。",
+
+    takeawaysTitle: "重要なポイント",
+    takeaways: [
+      "IP位置情報は物理的な衛星ハードウェアではなく、論理的なネットワークのルーティングテーブルとISPのデータセンターに依存します。",
+      "国レベルの精度は98%を超えますが、市区町村レベルの精度は50%〜75%（通常5〜50 kmの誤差）です。",
+      "IPアドレスの照会から、物理的な住所や番地を特定することはどのような状況でも不可能です。",
+      "モバイル回線（4G/5G）ではキャリアグレードNAT（CGNAT）経由でルーティングされるため、IP位置情報が100 km以上ずれることがよくあります。",
+      "ライブ照会ツールを使えば、現在検出されているパブリックIPアドレスをすぐに確認できます。"
+    ],
+
+    p1: "有効なGPS受信チップを搭載していないノートPCやデスクトップPCでウェブサイトにアクセスすると、サーバーはパブリックIPアドレスのみに基づいて現在地を推定します。データベースがこれらのデジタル番号をどのように物理的な地域へ対応づけているかについては、<a href='/glossary/#ip-geolocation'>IP位置情報（GeoIP）の定義</a>をご覧ください。",
+    p2: "このネットワーク上の推定が近隣に収まることもあれば、50 km離れた隣接する都市圏を指すこともあります。現在検出されている座標とISPのルーティングゲートウェイは、<a href='/ip/'>マイIP位置情報ツール</a>ですぐにテストできます。ブラウザや動画配信アプリがまったく違う地域を表示する場合は、<a href='/guides/wrong-location/'>誤った位置情報エラーの修正手順</a>をお試しください。衛星電波の時刻計測が高精度を実現できる一方でインターネットのルーティングではそれができない理由については、<a href='/comparisons/gps-vs-ip-location/'>GPSとIP位置情報の比較</a>を読むか、<a href='/tools/gps-accuracy/'>GPS精度チェッカー</a>で端末のハードウェアを確認してください。",
+
+    calloutBadge: "🌐 ライブIP照会",
+    calloutTitle: "自分のIPアドレスから何がわかるか確認",
+    calloutDesc: "パブリックIPv4/IPv6アドレス、検出されたISP、自律システム番号（ASN）、推定都市を確認し、衛星GPSと比較できます。",
+    calloutBtn: "自分のIP位置情報を確認 →",
+
+    h2HowItWorks: "1. IP位置情報の実際の仕組み",
+    pHowItWorks1: "電波の到達時間から球面距離を算出する衛星測位とは異なり、IPパケットヘッダーには地理的座標が一切含まれていません。IPアドレスは、世界規模のBGP（Border Gateway Protocol）網でパケットを配送するための論理的なルーティングラベルにすぎません。",
+    pHowItWorks2: "MaxMind、IPinfo、DB-IPなどの商用GeoIP事業者は、次の3つの非物理的なデータソースを集約して地理データベースを構築・更新しています。",
+
+    step1Title: "地域インターネットレジストリ（RIR）の登録情報",
+    step1Desc: "通信事業者が地域レジストリ（ARIN、RIPE NCC、APNIC、LACNIC、AFRINIC）からIPアドレスブロックの割り当てを受ける際、公式の組織住所やPoP（接続拠点）を公開WHOISディレクトリに登録します。",
+    step2Title: "ISPのサブネット構成と集約拠点",
+    step2Desc: "ISPは各地域のルーティング拠点、DSLAM、光回線収容局などにサブネット（/24や/20ブロック）を割り当てます。そのノードに接続されたすべての家庭や事業所は同じ上流サブネットを共有します。",
+    step3Title: "モバイルアプリとWi-Fi三角測量のフィードバック",
+    step3Desc: "Wi-FiとGPSの両方が有効なスマートフォンアプリが天気や地図サービスを利用する際、解析SDKが検証済みの衛星座標とパブリックIPを併せて報告し、データベース事業者が統計的に地域クラスタの精度を高めます。",
+
+    h2Benchmarks: "2. 精度の目安：IP位置情報で保証できる範囲",
+    pBenchmarks: "GeoIPの精度は地理的なスケールに強く依存します。大陸や国の境界は極めて正確ですが、地域が細かくなるほど解像度は急速に低下します。",
+    thGranularity: "地理的な粒度",
+    thAccuracy: "一般的な精度",
+    thAssessment: "信頼性の評価",
+    countryAcc: "98% – 99.5%",
+    countryDesc: "非常に高い信頼性。法令順守、言語選択、コンテンツのライセンス制御に適しています。",
+    stateAcc: "80% – 92%",
+    stateDesc: "固定ブロードバンド回線では高い信頼性。モバイル無線ネットワークでは中程度です。",
+    cityAcc: "50% – 75%",
+    cityDesc: "通常5〜50 km以内の精度。多くの場合、ISPの配信ハブ（収容拠点）を示します。",
+    postalAcc: "20% – 40%",
+    postalDesc: "信頼性は低く、通常はISPの地域拠点オフィスの代表郵便番号が返されます。",
+    streetAcc: "0%",
+    streetDesc: "技術的に不可能です。IPパケットには番地や建物のテレメトリデータは含まれていません。",
+
+    h2Fails: "3. IP位置情報が頻繁にずれる理由",
+    pFails: "現代のネットワーク技術には、物理的な現在地とIPアドレスの間に避けられないズレを生む要因がいくつかあります。",
+    fail1: "モバイル4G/5GにおけるキャリアグレードNAT（CGNAT）：携帯電話事業者はスマートフォンにプライベートIPを割り当て、数千人分のトラフィックを集中型の地域GGSN経由でルーティングするため、IP位置情報が数百kmずれることがあります。",
+    fail2: "エニーキャストネットワークとCDN：Cloudflare、AWS、Googleなどは世界中の数百のデータセンターから同一のIPアドレスを同時に広報しているため、単一拠点を前提としたデータベースが混乱することがあります。",
+    fail3: "VPN、Tor、iCloudプライベートリレー：暗号化されたプロキシトンネルは遠くの出口サーバー経由でトラフィックをルーティングするため、本来のISPゲートウェイを完全に隠します。",
+    fail4: "ISPによるサブネット再割り当て：ISPがIPプールを別の都市圏拠点へ移行しても、サードパーティのデータベースに反映されるまで通常3〜6週間かかります。",
+
+    workedExampleTitle: "実例：IP照会の経路（ホップ）を追う",
+    workedExampleIntro: "なぜIP位置情報が隣接する都市を示すのかを理解するため、自宅回線からインターネットデータベースまでの経路をたどってみましょう。",
+    workedExampleStep1: "1. ユーザー接続：カリフォルニア州バークレーの契約者が自宅の光ファイバー回線に接続します。",
+    workedExampleStep2: "2. ゲートウェイルーティング：パケットはカリフォルニア州オークランドにあるISPの地域OLT（光回線終端装置）を通過します。",
+    workedExampleStep3: "3. 自律システム（AS）拠点：ISPはカリフォルニア州サンフランシスコ中心部の主要ピアリング施設（ASN 7018）から/20 IPブロックを広報します。",
+    workedExampleStep4: "4. GeoIPデータベースの結果：データベースはASN登録情報を照合し、ユーザーの都市をサンフランシスコと判定します（バークレーから約±30 kmの誤差）。",
+
+    commonMistakesTitle: "IP位置情報に関するよくある誤解",
+    commonMistakes: [
+      { mistake: "IPアドレスから自宅や番地を特定できると思い込む", explanation: "IP位置情報が対応づけるのはネットワーク設備であり、物理的な住所ではありません。特定時点のIPと契約者を紐づけられるのは、令状に基づいてISPに照会する法執行機関のみです。" },
+      { mistake: "GPSとIPアドレスが同じ座標を示すと考える", explanation: "GPSは衛星からの電波到達時間を直接計測し、3〜5 mの精度を持ちます。一方、IP位置情報は通常5〜50 km離れたISPゲートウェイの中心点を推定します。" },
+      { mistake: "引っ越しやルーター交換後すぐに反映されると期待する", explanation: "ISPの変更や転居を行った場合、新しいIPブロックがサードパーティのGeoIPデータベースに反映されるまで数週間かかることがあります。" }
+    ],
+
+    faqs: [
+      { question: "IP位置情報の精度は何kmくらいですか？", answer: "IP位置情報の精度は、ISPのルーティングや地域インフラによって異なりますが、通常は5〜50 km以内です。固定の家庭用ブロードバンドでは都市圏を正しく特定できることが多い一方、モバイル4G/5G回線では100 km以上ずれることがあります。" },
+      { question: "IPアドレスから自宅の住所を知られることはありますか？", answer: "いいえ。IPパケットには個人情報や住所のメタデータは含まれていません。IPアドレスと物理的な住所を結ぶ契約情報を保持しているのはISPのみであり、開示には裁判所の令状などの法的手続きが必要です。" },
+      { question: "IP位置情報が別の都道府県や都市と表示されるのはなぜですか？", answer: "ISPが隣接都市のデータセンター経由でトラフィックを出力していたり、携帯電話事業者がキャリアグレードNATを使用していたりする可能性があります。法人VPN、プロキシサーバー、AppleのiCloudプライベートリレーも意図的に外部サーバーを経由させます。" }
+    ],
+
+    nextStepsTitle: "次のステップと診断ツール",
+    nextSteps: [
+      { title: "パブリックIPを確認する", href: "/ip/", desc: "検出されたIPv4/IPv6、ISPホスト名、自律システム番号（ASN）を確認します。" },
+      { title: "GPSとIPを比較する", href: "/comparisons/gps-vs-ip-location/", desc: "衛星測位とネットワーク照会の技術的な違いと利点・欠点を理解します。" },
+      { title: "誤った位置情報エラーを直す", href: "/guides/wrong-location/", desc: "ブラウザやOSの位置情報トラブルを解決するためのステップ別ガイドです。" }
+    ],
+
+    callout2Badge: "🛰️ 衛星 vs ネットワーク",
+    callout2Title: "GPSの精度とIP照会を比較",
+    callout2Desc: "GPSが約3 mの精度を達成できる一方、IP位置情報が地域レベルの推定にとどまる理由を解説します。",
+    callout2Btn: "GPS vs IPガイドを読む →",
+    connectedTitle: "🔗 関連ガイドと診断ツール",
+    tool1Title: "マイIP位置情報",
+    tool1Desc: "検出された都市とISPを確認",
+    tool2Title: "誤った位置情報を修正",
+    tool2Desc: "トラブルシューティング手順",
+    tool3Title: "GPS座標ファインダー",
+    tool3Desc: "高精度な衛星測位",
+    tool4Title: "GPSの仕組み",
+    tool4Desc: "三辺測量と原子時計"
+  },
+  ru: {
+    title: "Точность геолокации по IP: как работает GeoIP и ограничения | MyLocationLab",
+    description: "Коротко: геолокация по IP сопоставляет подсети маршрутизации с узлами ISP, а не с вашим устройством; типичная точность составляет от 5 до 50 км в зависимости от инфраструктуры ISP.",
+    h1: "Точность геолокации по IP: как работает GeoIP и почему он ошибается",
+    subtitle: "Подробный разбор таблиц маршрутизации BGP, распределения подсетей ISP, сетей anycast и статистических ограничений точности позиционирования по IP.",
+
+    inShort: "Коротко: геолокация по IP определяет географическое положение с помощью коммерческих баз данных, которые сопоставляют сетевые подсети и номера автономных систем (ASN) с узлами интернет-провайдера (ISP). Поскольку сетевые пакеты содержат заголовки маршрутизации, а не спутниковые сигналы GPS, точность определения по IP обычно составляет от 5 до 50 км от вашего фактического местоположения.",
+
+    takeawaysTitle: "Ключевые выводы",
+    takeaways: [
+      "Геолокация по IP опирается на логические таблицы маршрутизации и дата-центры ISP, а не на спутниковое оборудование.",
+      "Точность на уровне страны превышает 98%, но на уровне города составляет от 50% до 75% — обычно в пределах 5–50 км.",
+      "Поиск по IP ни при каких обстоятельствах не может определить ваш точный почтовый адрес или номер дома.",
+      "Мобильные сети (4G/5G) работают через Carrier-Grade NAT (CGNAT), что нередко смещает определяемое по IP местоположение на 100+ км.",
+      "Вы можете мгновенно проверить свой определённый публичный адрес с помощью нашего онлайн-инструмента."
+    ],
+
+    p1: "Когда вы открываете сайт на ноутбуке или настольном компьютере без активного приёмника GPS, сервер оценивает ваше местоположение исключительно по публичному IP-адресу. Чтобы понять, как базы данных связывают эти цифровые адреса с физическими регионами, изучите наше базовое определение <a href='/glossary/#ip-geolocation'>геолокации по IP</a>.",
+    p2: "Иногда такая сетевая оценка попадает в ваш район, а иногда указывает на соседний город в 50 км от вас. Вы можете прямо сейчас проверить определённые координаты и шлюз маршрутизации вашего ISP с помощью инструмента <a href='/ip/'>Моё местоположение по IP</a>. Если браузер или стриминговые сервисы определяют совершенно неверный регион, выполните шаги из руководства по <a href='/guides/wrong-location/'>исправлению ошибок неверного местоположения</a>. Чтобы узнать, почему синхронизация со спутниками даёт высочайшую точность, а интернет-маршрутизация — нет, прочитайте наше подробное сравнение <a href='/comparisons/gps-vs-ip-location/'>GPS и определения по IP</a> или проверьте оборудование вашего устройства через <a href='/tools/gps-accuracy/'>инструмент проверки точности GPS</a>.",
+
+    calloutBadge: "🌐 Проверка IP онлайн",
+    calloutTitle: "Узнайте, что раскрывает ваш IP-адрес",
+    calloutDesc: "Посмотрите свой публичный IPv4/IPv6-адрес, определённого ISP, номер автономной системы (ASN), предполагаемый город и сравните данные со спутниковым GPS.",
+    calloutBtn: "Проверить моё местоположение по IP →",
+
+    h2HowItWorks: "1. Как на самом деле работает геолокация по IP",
+    pHowItWorks1: "В отличие от спутниковой навигации, вычисляющей расстояния по времени прохождения радиосигнала, заголовки IP-пакетов не содержат географических координат. IP-адрес — это исключительно логическая метка маршрутизации для передачи пакетов в глобальной сети Border Gateway Protocol (BGP).",
+    pHowItWorks2: "Коммерческие поставщики GeoIP, такие как MaxMind, IPinfo и DB-IP, формируют и обновляют географические базы данных, объединяя метаданные из трёх нефизических источников:",
+
+    step1Title: "Записи региональных интернет-регистраторов (RIR)",
+    step1Desc: "Когда операторы связи получают блоки IP-адресов от региональных регистраторов (ARIN, RIPE NCC, APNIC, LACNIC, AFRINIC), они указывают официальные адреса организаций и точек присутствия (PoP) в публичных каталогах WHOIS.",
+    step2Title: "Инфраструктура подсетей ISP и узлы агрегации",
+    step2Desc: "ISP распределяют подсети (блоки /24 или /20) по региональным узлам маршрутизации, DSLAM или оптическим распределительным узлам. Все дома и офисы, подключённые к такому узлу, используют одну и ту же вышестоящую подсеть.",
+    step3Title: "Обратная связь от мобильных приложений и триангуляции Wi-Fi",
+    step3Desc: "Когда приложения на смартфонах обращаются к погодным или картографическим сервисам при включённых Wi-Fi и GPS, аналитические SDK передают публичный IP вместе с подтверждёнными спутниковыми координатами, помогая базам статистически уточнять городские кластеры.",
+
+    h2Benchmarks: "2. Оценка точности: что может гарантировать геолокация по IP",
+    pBenchmarks: "Точность GeoIP строго зависит от географического масштаба. Границы континентов и стран определяются почти безошибочно, но локальная детализация быстро падает:",
+    thGranularity: "Географический уровень",
+    thAccuracy: "Типичная точность",
+    thAssessment: "Оценка надёжности",
+    countryAcc: "98% – 99,5%",
+    countryDesc: "Чрезвычайно надёжно; идеально подходит для соблюдения законов, выбора языка и лицензирования контента.",
+    stateAcc: "80% – 92%",
+    stateDesc: "Высокая надёжность на фиксированном широкополосном доступе; умеренная в мобильных сетях.",
+    cityAcc: "50% – 75%",
+    cityDesc: "Обычно в пределах 5–50 км; часто указывает на распределительный узел ISP.",
+    postalAcc: "20% – 40%",
+    postalDesc: "Ненадёжно; обычно возвращает почтовый индекс регионального офиса ISP.",
+    streetAcc: "0%",
+    streetDesc: "Технически невозможно. IP-пакеты не содержат данных об улицах или зданиях.",
+
+    h2Fails: "3. Почему геолокация по IP часто ошибается",
+    pFails: "Несколько современных сетевых технологий неизбежно создают расхождение между вашим физическим местоположением и IP-адресом:",
+    fail1: "Carrier-Grade NAT (CGNAT) в мобильных сетях 4G/5G: мобильные операторы выдают смартфонам внутренние частные IP и направляют тысячи пользователей через централизованный региональный узел Gateway GPRS Support Node (GGSN), смещая координаты IP на сотни километров.",
+    fail2: "Сети Anycast и CDN: Cloudflare, AWS и Google одновременно анонсируют одинаковые IP-адреса из сотен дата-центров по всему миру, что сбивает с толку базы данных с одной точкой привязки.",
+    fail3: "VPN, Tor и iCloud Private Relay: зашифрованные прокси-туннели направляют трафик через удалённые выходные серверы, полностью скрывая настоящий шлюз вашего ISP.",
+    fail4: "Перераспределение подсетей ISP: когда ISP переносит пул IP-адресов из одного городского узла в другой, сторонним базам данных часто требуется от 3 до 6 недель, чтобы отразить изменения.",
+
+    workedExampleTitle: "Практический пример: путь запроса геолокации по IP",
+    workedExampleIntro: "Чтобы понять, почему GeoIP указывает соседний город, проследим маршрут домашнего подключения до интернет-базы данных:",
+    workedExampleStep1: "1. Подключение пользователя: абонент в Беркли (Калифорния) подключается к домашнему оптоволоконному интернету.",
+    workedExampleStep2: "2. Маршрутизация через шлюз: пакеты проходят через региональный оптический терминал (OLT) ISP в Окленде (Калифорния).",
+    workedExampleStep3: "3. Узел автономной системы: ISP анонсирует блок IP /20 из своей основной точки пиринга (ASN 7018) в центре Сан-Франциско (Калифорния).",
+    workedExampleStep4: "4. Результат базы GeoIP: база сопоставляет запись ASN и определяет город пользователя как Сан-Франциско (смещение ±30 км от Беркли).",
+
+    commonMistakesTitle: "Распространённые заблуждения о местоположении по IP",
+    commonMistakes: [
+      { mistake: "Считать, что IP-адрес может указать ваш дом или улицу", explanation: "Геолокация по IP определяет узлы сетевой инфраструктуры, а не домашние адреса. Связать IP с конкретным абонентом в определённый момент могут только правоохранительные органы по официальному запросу к ISP." },
+      { mistake: "Думать, что GPS и IP-адрес показывают одинаковые координаты", explanation: "GPS измеряет время прохождения спутникового сигнала с точностью 3–5 метров. Геолокация по IP оценивает центр зоны обслуживания шлюза ISP — обычно в 5–50 км от вас." },
+      { mistake: "Ожидать мгновенного обновления после переезда или смены роутера", explanation: "При смене ISP или переезде новый блок IP-адресов может обновляться в сторонних базах GeoIP в течение нескольких недель." }
+    ],
+
+    faqs: [
+      { question: "Какова точность геолокации по IP в километрах?", answer: "Точность геолокации по IP обычно составляет от 5 до 50 км в зависимости от маршрутизации ISP и региональной инфраструктуры. На фиксированном домашнем интернете обычно верно определяется агломерация; в мобильных сетях 4G/5G погрешность может достигать 100 км и более." },
+      { question: "Может ли кто-то узнать мой домашний адрес по IP-адресу?", answer: "Нет. IP-пакеты не содержат личных данных или почтового адреса. Только ваш ISP располагает биллинговыми записями, связывающими IP с физическим подключением, и для их раскрытия требуется решение суда или официальный юридический запрос." },
+      { question: "Почему мой IP показывает другой город или регион?", answer: "Ваш ISP может направлять трафик через дата-центр в соседнем городе, либо мобильный оператор использует Carrier-Grade NAT. Корпоративные VPN, прокси-серверы и Apple iCloud Private Relay также намеренно маршрутизируют трафик через внешние серверы." }
+    ],
+
+    nextStepsTitle: "Следующие шаги и инструменты диагностики",
+    nextSteps: [
+      { title: "Проверьте свой публичный IP", href: "/ip/", desc: "Узнайте определённый IPv4/IPv6, имя хоста ISP и номер автономной системы (ASN)." },
+      { title: "Сравните GPS и IP", href: "/comparisons/gps-vs-ip-location/", desc: "Разберитесь в технических различиях между спутниковым позиционированием и сетевым поиском." },
+      { title: "Исправьте ошибки местоположения", href: "/guides/wrong-location/", desc: "Пошаговое устранение неполадок геолокации в браузере и операционной системе." }
+    ],
+
+    callout2Badge: "🛰️ Спутник vs Сеть",
+    callout2Title: "Сравните точность GPS и определения по IP",
+    callout2Desc: "Узнайте, почему GPS достигает точности 3 метра, тогда как геолокация по IP ограничена региональными оценками.",
+    callout2Btn: "Читать гид GPS vs IP →",
+    connectedTitle: "🔗 Связанные руководства и диагностика",
+    tool1Title: "Моё местоположение по IP",
+    tool1Desc: "Определить город и ISP",
+    tool2Title: "Исправить местоположение",
+    tool2Desc: "Шаги по устранению проблем",
+    tool3Title: "Координаты GPS",
+    tool3Desc: "Точная спутниковая фиксация",
+    tool4Title: "Как работает GPS",
+    tool4Desc: "Трилатерация и атомные часы"
   }
 };
 
@@ -726,7 +1026,7 @@ const c = translations[lang] || translations.en;
   h1={c.h1}
   subtitle={c.subtitle}
   section="guides"
-  sectionLabel={lang === 'es' ? 'Guías Prácticas' : lang === 'fr' ? 'Guides Pratiques' : lang === 'de' ? 'Praxis-Leitfäden' : lang === 'pt' ? 'Guias Práticos' : lang === 'hi' ? 'मार्गदर्शिका' : lang === 'id' ? 'Panduan Praktis' : 'Practical Guides'}
+  sectionLabel={lang === 'es' ? 'Guías Prácticas' : lang === 'fr' ? 'Guides Pratiques' : lang === 'de' ? 'Praxis-Leitfäden' : lang === 'pt' ? 'Guias Práticos' : lang === 'hi' ? 'मार्गदर्शिका' : lang === 'id' ? 'Panduan Praktis' : lang === 'it' ? 'Guide Pratiche' : lang === 'ja' ? '実用ガイド' : lang === 'ru' ? 'Практические руководства' : 'Practical Guides'}
   readTime="9 min"
   publishDate="2026-09-15"
   modifiedDate="2026-09-22"

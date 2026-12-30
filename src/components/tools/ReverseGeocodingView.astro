@@ -411,12 +411,31 @@ const t = translations[lang] || translations.en;
         alert(tData.alertInvalid);
         return;
       }
+      if (localStorage.getItem('privacy_disable_address_lookup') === 'true') {
+        document.getElementById('rg-addr').textContent = 'Address lookup disabled (Local Privacy Mode)';
+        document.getElementById('rg-city').textContent = '—';
+        document.getElementById('rg-state').textContent = '—';
+        document.getElementById('rg-country').textContent = '—';
+        document.getElementById('rg-zip').textContent = '—';
+        document.getElementById('rg-result').style.display = 'block';
+        return;
+      }
       try {
-        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`, {
-          headers: { 'User-Agent': 'MyLocationLab/1.0' }
-        });
-        if (!res.ok) throw new Error('Geocoding service unavailable');
-        const data = await res.json();
+        const docLang = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+        const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+        let data;
+        try {
+          const edgeRes = await fetch(`/api/geocode?lat=${encodeURIComponent(lat)}&lng=${encodeURIComponent(lng)}&lang=${encodeURIComponent(docLang)}`);
+          if (edgeRes.ok) data = await edgeRes.json();
+        } catch {}
+        if (!data && isLocal) {
+          const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}&zoom=18&addressdetails=1`, {
+            headers: { 'Accept-Language': docLang }
+          });
+          if (!res.ok) throw new Error('Geocoding service unavailable');
+          data = await res.json();
+        }
+        if (!data) throw new Error('Geocoding service unavailable');
         const addr = data.address || {};
 
         document.getElementById('rg-addr').textContent = data.display_name || '—';

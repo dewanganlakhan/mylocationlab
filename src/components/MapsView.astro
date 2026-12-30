@@ -243,8 +243,34 @@ const mapSchema = {
         selectedMarker.bindPopup(`<strong>Point:</strong><br>${currentCoords}`).openPopup();
       });
 
-      // Try automatic geo-location
-      locateUser(false);
+      // Check URL query parameters (?lat=...&lng=...) for shared coordinate links
+      const params = new URLSearchParams(window.location.search);
+      const qLat = parseFloat(params.get('lat') || '');
+      const qLng = parseFloat(params.get('lng') || '');
+      const hasSharedCoords =
+        Number.isFinite(qLat) && Number.isFinite(qLng) &&
+        qLat >= -90 && qLat <= 90 && qLng >= -180 && qLng <= 180;
+
+      if (hasSharedCoords) {
+        currentCoords = `${qLat.toFixed(6)}, ${qLng.toFixed(6)}`;
+        if (coordsDisplay) coordsDisplay.textContent = currentCoords;
+        if (copyBtn) {
+          copyBtn.style.display = 'inline-block';
+          copyBtn.textContent = '📋 Copy';
+        }
+        // @ts-ignore
+        selectedMarker = L.marker([qLat, qLng]).addTo(map);
+        const popupEl = document.createElement('div');
+        const label = document.createElement('strong');
+        label.textContent = 'Point:';
+        popupEl.append(label, document.createElement('br'), document.createTextNode(currentCoords));
+        selectedMarker.bindPopup(popupEl).openPopup();
+        updateRadiusCircle(qLat, qLng);
+        map.setView([qLat, qLng], 15);
+      } else {
+        // Try automatic geo-location
+        locateUser(false);
+      }
     }
 
     async function locateUser(zoomIn = true) {

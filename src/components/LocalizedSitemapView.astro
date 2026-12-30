@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import { footerNav, localizedNavLabels } from '../data/navigation.js';
+import { getLocalizedPath, type SupportedLang } from '../i18n/config';
+import { sitemapPageStrings } from '../i18n/sitemapPage';
+
+interface Props {
+  lang: SupportedLang;
+}
+
+const { lang } = Astro.props;
+const s = sitemapPageStrings[lang] || sitemapPageStrings.es;
+
+const breadcrumbs = [
+  { label: s.home, href: getLocalizedPath('/', lang) },
+  { label: s.breadcrumb },
+];
+
+const sitemapSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: s.schemaName,
+  description: s.description,
+  url: `https://mylocationlab.com/${lang}/sitemap/`,
+};
+
+const getLabel = (href: string, fallback: string) => {
+  const navMap = (localizedNavLabels as Record<string, Record<string, string>>)[href];
+  return navMap?.[lang] || s.extraLinks[href] || fallback;
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={s.title}
+  description={s.description}
+  activeSection="resources"
+  jsonLd={[sitemapSchema]}
+>
+  <div class="container">
+    <Breadcrumbs items={breadcrumbs} lang={lang} />
+
+    <section class="page-header" style="text-align: center; margin-bottom: var(--space-10);">
+      <h1>{s.h1Prefix} <span class="text-gradient">{s.h1Highlight}</span></h1>
+      <p class="page-header-desc" style="max-width: 680px; margin: 0 auto;">
+        {s.subtitle}
+      </p>
+    </section>
+
+    <div class="grid grid-2" style="gap: var(--space-8); margin-bottom: var(--space-16);">
+      {Object.entries(footerNav).map(([category, links]) => (
+        <div class="card" style="padding: var(--space-6);">
+          <h2 style="font-size: var(--text-xl); color: var(--color-accent-primary); margin-bottom: var(--space-4); border-bottom: 1px solid var(--color-border); padding-bottom: var(--space-2);">
+            {s.categories[category] || category}
+          </h2>
+          <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-3);">
+            {links.map((link) => (
+              <li>
+                <a
+                  href={getLocalizedPath(link.href, lang)}
+                  style="color: var(--color-text-primary); text-decoration: none; display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); font-weight: 500;"
+                >
+                  <span style="font-size: 1rem; line-height: 1;">{link.icon || '›'}</span>
+                  <span>{getLabel(link.href, link.label)}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

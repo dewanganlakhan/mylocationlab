@@ -677,6 +677,291 @@ const translations: Record<string, any> = {
     tool3Desc: "Kisi metrik bumi",
     tool4Title: "Kalkulator Jarak",
     tool4Desc: "Jarak geodesik Haversine"
+  },
+  it: {
+    title: "Latitudine e Longitudine Spiegate: Guida alla Geodesia | MyLocationLab",
+    description: "In breve: La latitudine misura la distanza angolare nord-sud dall'Equatore, mentre la longitudine misura la distanza est-ovest dal Meridiano di Greenwich. Padroneggia precisione decimale e antipodi.",
+    h1: "Latitudine e Longitudine Spiegate: Guida Completa alla Geodesia",
+    subtitle: "Un'esplorazione fondamentale dei sistemi di riferimento delle coordinate geografiche, gradi, minuti, secondi, precisione decimale e matematica del cerchio massimo.",
+
+    inShort: "In breve: Latitudine e longitudine sono angoli misurati dal centro della Terra che identificano qualsiasi punto sulla superficie del pianeta. La latitudine misura la posizione nord-sud da 0° all'Equatore a 90° ai poli, mentre la longitudine misura la posizione est-ovest da 0° al Meridiano di Greenwich fino a 180° alla Linea Internazionale del Cambio di Data.",
+
+    takeawaysTitle: "Punti Chiave",
+    takeaways: [
+      "I paralleli di latitudine sono equidistanti (~111 km per grado), mentre i meridiani di longitudine convergono fino a distanza zero ai poli.",
+      "I Gradi Decimali (DD) sono lo standard informatico universale, mentre il sistema sessagesimale DMS resta diffuso nell'aviazione e nella cartografia nautica.",
+      "Cinque cifre decimali in DD offrono una precisione al suolo di ~1,1 metri, perfettamente in linea con i limiti dei ricevitori GNSS consumer.",
+      "La latitudine negativa indica l'emisfero australe; la longitudine negativa indica l'emisfero occidentale.",
+      "È possibile convertire e proiettare questi angoli sferici in coordinate planari metriche."
+    ],
+
+    pIntro1: "Ogni luogo fisico sulla Terra—dalla vetta dell'Everest al tuo soggiorno—può essere espresso in modo univoco tramite due numeri: latitudine (φ) e longitudine (λ). Puoi verificare le tue coordinate in tempo reale nella pagina <a href='/latitude-longitude/'>La Mia Latitudine e Longitudine</a>.",
+    pIntro2: "Insieme, queste coordinate angolari formano la griglia universale della cartografia globale, della geodesia, della navigazione marittima e dei motori di mappatura web. Per convertire le coordinate tra diverse convenzioni di registrazione, prova il nostro <a href='/tools/coordinate-converter/'>Convertitore di Coordinate</a> oppure esplora il confronto diretto tra <a href='/comparisons/decimal-degrees-vs-dms/'>Gradi Decimali vs DMS</a>. Quando servono griglie planari metriche per i rilievi, consulta la nostra guida su <a href='/guides/utm-coordinates-and-datums/'>coordinate UTM e datum</a> o la voce di glossario dedicata ai <a href='/glossary/#decimal-degrees'>gradi decimali</a>.",
+
+    calloutBadge: "🌐 Selettore Mappa Interattivo",
+    calloutTitle: "Clicca Ovunque sulla Terra per Ottenere Coordinate Immediate",
+    calloutDesc: "Scegli qualsiasi punto sulla nostra mappa satellitare e vettoriale interattiva per visualizzare in tempo reale Gradi Decimali, DMS e altitudine.",
+    calloutBtn: "Apri la Mappa Lat/Long →",
+
+    h2Lat: "1. Capire la Latitudine (I Paralleli)",
+    pLat1: "La latitudine (φ) misura quanto un luogo si trovi a nord o a sud rispetto all'Equatore terrestre. Le linee di latitudine corrono orizzontalmente da est a ovest attorno al globo e sono chiamate paralleli perché rimangono equidistanti tra loro in ogni punto.",
+    latBullet1: "L'Equatore (0°): La linea di riferimento fondamentale che divide la Terra nell'Emisfero Settentrionale (+ / N) e Meridionale (- / S).",
+    latBullet2: "Polo Nord (+90° N) e Polo Sud (-90° S): I vertici dell'asse di rotazione del pianeta.",
+    latBullet3: "Distanza per Grado: 1 grado di latitudine equivale a circa 111 chilometri (69 miglia) in ogni punto della Terra.",
+
+    h2Long: "2. Capire la Longitudine (I Meridiani)",
+    pLong1: "La longitudine (λ) misura quanto un luogo si trovi a est o a ovest rispetto al Meridiano di riferimento (0° a Greenwich, Londra). Le linee di longitudine corrono verticalmente da polo a polo e sono chiamate meridiani.",
+    longBullet1: "Emisfero Orientale (da 0° a +180° E) ed Emisfero Occidentale (da 0° a -180° W).",
+    longBullet2: "Convergenza ai Poli: la distanza per 1° di longitudine è pari a ~111,32 km × cos(Latitudine). All'Equatore è di 111,3 km; a 48° è di 74,6 km; ai poli è di 0 km.",
+
+    h2Formats: "3. Formati delle Coordinate: Gradi Decimali vs DMS vs UTM",
+    ddTitle: "Gradi Decimali (DD) — Lo Standard Web e GPS",
+    ddDesc: "Usato da tutti i software moderni, dalle API JavaScript e dai dispositivi GPS. Positivo indica Nord/Est; negativo indica Sud/Ovest. (es. 40.7128, -74.0060)",
+    dmsTitle: "Gradi, Minuti, Secondi (DMS) — Lo Standard di Navigazione",
+    dmsDesc: "Il sistema sessagesimale che suddivide 1 grado in 60 minuti (') e 1 minuto in 60 secondi (″). Impiegato nell'aviazione, nelle carte nautiche e nelle operazioni militari.",
+    utmTitle: "Universale Trasversa di Mercatore (UTM) — La Griglia Metrica",
+    utmDesc: "Divide il mondo in 60 fusi longitudinali di 6° ciascuno, misurando la distanza in metri (Est e Nord) invece che in angoli sferici.",
+
+    h2Precision: "4. Quante Cifre Decimali Servono Davvero?",
+    pPrecision: "Nello sviluppo web e nell'archiviazione dei dati GIS, memorizzare troppe cifre decimali consuma memoria e crea una falsa illusione di precisione. Il nostro <a href='/tools/latitude-longitude/'>Ricercatore di Latitudine e Longitudine</a> opera con 6 cifre decimali standard in virgola mobile:",
+    thPlaces: "Cifre Decimali",
+    thFraction: "Frazione di Grado",
+    thGround: "Precisione al Suolo (all'Equatore)",
+    thScale: "Scala e Caso d'Uso Reale",
+    prec0: ["0", "1.0°", "~ 111 km (69 mi)", "Paese o regione continentale"],
+    prec1: ["1", "0.1°", "~ 11,1 km (6.9 mi)", "Grande area metropolitana"],
+    prec2: ["2", "0.01°", "~ 1,11 km (0.69 mi)", "Cittadina, paese o parco"],
+    prec3: ["3", "0.001°", "~ 111 m (364 ft)", "Grande campo agricolo o quartiere"],
+    prec4: ["4", "0.0001°", "~ 11,1 m (36.4 ft)", "Singola particella catastale suburbana"],
+    prec5: ["5", "0.00001°", "~ 1,11 m (3.64 ft)", "Soglia del GPS negli smartphone commerciali"],
+    prec6: ["6", "0.000001°", "~ 0,11 m (4.3 in)", "Rilievi ad alta precisione e capisaldi geodetici"],
+
+    workedExampleTitle: "Calcolo Geodetico Svolto: Distanza di Un Grado di Longitudine",
+    workedExampleIntro: "Problema: calcola la larghezza al suolo di 1 grado di longitudine a Londra (Latitudine = 51.5074° N).",
+    workedExampleStep1: "Formula: Larghezza = 111,32 km × cos(Latitudine)",
+    workedExampleStep2: "Passaggio 1: Converti la latitudine in radianti: 51.5074° × (π / 180) = 0.89897 rad",
+    workedExampleStep3: "Passaggio 2: Calcola il coseno: cos(0.89897) = 0.62243",
+    workedExampleStep4: "Passaggio 3: Moltiplica: 111,32 km × 0.62243 = 69,29 km. A Londra, 1° di longitudine copre solo 69,3 km, rispetto ai 111,3 km all'Equatore.",
+
+    commonMistakesTitle: "Errori Comuni con le Coordinate",
+    commonMistakes: [
+      { mistake: "Invertire l'ordine di Latitudine e Longitudine (Lat/Lng vs Lng/Lat)", explanation: "La notazione matematica e GeoJSON pongono la Longitudine (X) prima della Latitudine (Y), mentre le convenzioni comuni e Google Maps mettono la Latitudine prima della Longitudine." },
+      { mistake: "Mescolare i punti cardinali con i segni negativi", explanation: "Scrivere -40.7128° S è una doppia negazione che si traduce erroneamente in Nord. Scrivi -40.7128° oppure 40.7128° S." },
+      { mistake: "Usare più di 6 cifre decimali per applicazioni consumer", explanation: "8 cifre decimali misurano spostamenti millimetrici delle placche tettoniche, che l'hardware GPS degli smartphone non può fisicamente rilevare." }
+    ],
+
+    faqs: [
+      { question: "Perché nel linguaggio comune la latitudine si scrive sempre prima della longitudine?", answer: "Storicamente i navigatori determinavano prima la latitudine usando l'angolo della Stella Polare o del sole a mezzogiorno con un astrolabio, mentre determinare la longitudine rimase difficile finché nel XVIII secolo non furono inventati i cronometri marini." },
+      { question: "Che cos'è un antipode nelle coordinate geografiche?", answer: "Un antipode è il punto diametralmente opposto sulla Terra. Per trovarlo, inverti il segno della latitudine (-Lat) e aggiungi o sottrai 180° alla longitudine (180° - Lng)." },
+      { question: "Le coordinate di latitudine e longitudine sono distanze lineari?", answer: "No. Sono angoli sferici misurati in gradi. Poiché la Terra è un ellissoide, convertire i gradi in metri richiede formule di proiezione trigonometriche come Haversine o Vincenty." }
+    ],
+
+    nextStepsTitle: "Prossimi Passi",
+    nextSteps: [
+      { title: "Converti i Formati delle Coordinate", href: "/tools/coordinate-converter/", desc: "Traduci le coordinate tra Gradi Decimali, DMS e UTM con arrotondamento in tempo reale." },
+      { title: "Confronto Gradi Decimali vs DMS", href: "/comparisons/decimal-degrees-vs-dms/", desc: "Scopri perché i moderni GIS e motori di mappatura web si sono standardizzati sui decimali." },
+      { title: "Guida UTM e Datum", href: "/guides/utm-coordinates-and-datums/", desc: "Esplora le proiezioni a griglia metrica e l'ellissoide geodetico WGS 84." }
+    ],
+
+    connectedGuides: "🔗 Guide e Strumenti Collegati",
+    tool1Title: "Convertitore di Coordinate",
+    tool1Desc: "Converti DD, DMS e UTM",
+    tool2Title: "Decimali vs DMS",
+    tool2Desc: "Confronto tra formati",
+    tool3Title: "Guida UTM e Datum",
+    tool3Desc: "Proiezioni a griglia metrica",
+    tool4Title: "Calcolatore di Distanza",
+    tool4Desc: "Risolutore geodetico Haversine"
+  },
+  ja: {
+    title: "緯度と経度の解説：測地学ガイド | MyLocationLab",
+    description: "要するに、緯度は赤道から南北への角度距離を、経度は本初子午線から東西への角度距離を測定します。10進法の精度や対蹠点の概念をマスターしましょう。",
+    h1: "緯度と経度の解説：完全測地学ガイド",
+    subtitle: "地理座標参照系、度・分・秒、10進法の精度、そして大圏数学の基礎をわかりやすく解説します。",
+
+    inShort: "要するに、緯度と経度は地球の中心から測定される角度であり、地球表面上のあらゆる地点を特定します。緯度は赤道の0°から両極の90°までの南北位置を示し、経度はグリニッジ本初子午線の0°から日付変更線の180°までの東西位置を示します。",
+
+    takeawaysTitle: "重要ポイント",
+    takeaways: [
+      "緯線（平行圏）は等間隔（1度あたり約111 km）ですが、経線（子午線）は両極で収束し距離がゼロになります。",
+      "10進度（DD）はコンピューティングにおける世界標準であり、60進法のDMSは航空図や海図で今も広く使われています。",
+      "DDの小数点以下5桁は約1.1メートルの地上精度に相当し、民生用GNSS受信機の限界にぴったり合致します。",
+      "負の緯度は南半球、負の経度は西半球を表します。",
+      "これらの球面上の角度は、メートル単位の平面座標へ変換・投影できます。"
+    ],
+
+    pIntro1: "エベレストの山頂からあなたの部屋まで、地球上のあらゆる物理的な場所は、緯度（φ）と経度（λ）という2つの数値で一意に表せます。現在の座標は<a href='/latitude-longitude/'>現在地の緯度・経度ページ</a>で直接確認できます。",
+    pIntro2: "これらの角度座標は、世界地図作成、測地学、航海、Webマッピングエンジンの共通グリッドを形成しています。異なる表記法の間で座標を変換するには<a href='/tools/coordinate-converter/'>座標変換ツール</a>をお試しください。表記の違いについては<a href='/comparisons/decimal-degrees-vs-dms/'>10進度とDMSの比較</a>もご覧ください。測量などでメートル単位の平面グリッドが必要な場合は、<a href='/guides/utm-coordinates-and-datums/'>UTM座標と測地系のガイド</a>、または用語集の<a href='/glossary/#decimal-degrees'>10進度</a>の項目を参照してください。",
+
+    calloutBadge: "🌐 インタラクティブ地図ピッカー",
+    calloutTitle: "地球上のどこでもクリックして即座に座標を取得",
+    calloutDesc: "インタラクティブな衛星・ベクター地図上の任意の地点を選択し、10進度・DMS・標高をリアルタイムで確認できます。",
+    calloutBtn: "緯度・経度マップを開く →",
+
+    h2Lat: "1. 緯度を理解する（緯線・平行圏）",
+    pLat1: "緯度（φ）は、ある地点が地球の赤道からどれだけ北または南にあるかを測ります。緯線は地球を東西に水平に取り巻き、どの地点でも互いに等間隔であるため平行圏（パラレル）と呼ばれます。",
+    latBullet1: "赤道（0°）：地球を北半球（+ / N）と南半球（- / S）に分ける基準線です。",
+    latBullet2: "北極（+90° N）と南極（-90° S）：地球の自転軸の両端です。",
+    latBullet3: "1度あたりの距離：緯度1度は地球上のどこでもおよそ111 km（69マイル）です。",
+
+    h2Long: "2. 経度を理解する（経線・子午線）",
+    pLong1: "経度（λ）は、定められた本初子午線（ロンドンのグリニッジを通る0°の線）からどれだけ東または西にあるかを測ります。経線は北極から南極へ縦に走り、子午線（メリディアン）と呼ばれます。",
+    longBullet1: "東半球（0°〜+180° E）と西半球（0°〜-180° W）。",
+    longBullet2: "両極での収束：経度1°あたりの距離は、約111.32 km × cos(緯度) です。赤道では111.3 km、緯度48°では74.6 km、両極では0 kmになります。",
+
+    h2Formats: "3. 座標形式：10進度（DD） vs DMS vs UTM",
+    ddTitle: "10進度（DD） — WebとGPSの標準",
+    ddDesc: "すべての現代的ソフトウェア、JavaScript API、GPS機器で使用されます。正の値は北／東、負の値は南／西を表します。（例：40.7128, -74.0060）",
+    dmsTitle: "度・分・秒（DMS） — 航海の標準",
+    dmsDesc: "1度を60分（'）、1分を60秒（″）に分ける60進法です。航空、海図、軍事作戦で使用されます。",
+    utmTitle: "ユニバーサル横メルカトル図法（UTM） — メートルグリッド",
+    utmDesc: "世界を6°ごとの60の経度ゾーンに分割し、球面角ではなくメートル単位の距離（イーティングとノーシング）で位置を表します。",
+
+    h2Precision: "4. 小数点以下は何桁まで必要か？",
+    pPrecision: "Web開発やGISデータの保存において、過剰な小数点以下の桁を保持するとメモリを消費し、精度について誤った印象を与えます。当サイトの<a href='/tools/latitude-longitude/'>緯度・経度ファインダー</a>は標準的な小数点以下6桁の浮動小数点数で動作します：",
+    thPlaces: "小数点以下の桁数",
+    thFraction: "度の端数",
+    thGround: "地上精度（赤道付近）",
+    thScale: "スケールと実用例",
+    prec0: ["0", "1.0°", "約 111 km (69 mi)", "国または大陸レベルの地域"],
+    prec1: ["1", "0.1°", "約 11.1 km (6.9 mi)", "大規模な都市圏"],
+    prec2: ["2", "0.01°", "約 1.11 km (0.69 mi)", "町、村、または大きな公園"],
+    prec3: ["3", "0.001°", "約 111 m (364 ft)", "大きな農地や地区"],
+    prec4: ["4", "0.0001°", "約 11.1 m (36.4 ft)", "郊外の個別の区画"],
+    prec5: ["5", "0.00001°", "約 1.11 m (3.64 ft)", "市販スマートフォンのGPS精度の目安"],
+    prec6: ["6", "0.000001°", "約 0.11 m (4.3 in)", "高精度測量や測地基準点"],
+
+    workedExampleTitle: "測地計算の例：経度1度の地上距離",
+    workedExampleIntro: "問題：ロンドン（緯度 = 51.5074° N）における経度1度の地上幅を計算してください。",
+    workedExampleStep1: "公式：幅 = 111.32 km × cos(緯度)",
+    workedExampleStep2: "ステップ1：緯度をラジアンに変換：51.5074° × (π / 180) = 0.89897 rad",
+    workedExampleStep3: "ステップ2：コサインを計算：cos(0.89897) = 0.62243",
+    workedExampleStep4: "ステップ3：掛け算：111.32 km × 0.62243 = 69.29 km。ロンドンでは、赤道上の111.3 kmに対して経度1°の幅はわずか69.3 kmです。",
+
+    commonMistakesTitle: "座標でよくある間違い",
+    commonMistakes: [
+      { mistake: "緯度と経度の順番を入れ替える（Lat/Lng と Lng/Lat）", explanation: "数学表記やGeoJSONでは経度（X）を緯度（Y）より先に置きますが、一般的な慣習やGoogle Mapsでは緯度を経度より先に置きます。" },
+      { mistake: "方位記号とマイナス符号を混在させる", explanation: "-40.7128° S と書くと二重否定になり、誤って北を意味してしまいます。-40.7128° または 40.7128° S のいずれかで表記してください。" },
+      { mistake: "一般向けアプリで小数点以下6桁を超えて使う", explanation: "小数点以下8桁はミリメートル単位の地殻プレート移動を測る規模であり、スマートフォンのGPSハードウェアでは物理的に測定できません。" }
+    ],
+
+    faqs: [
+      { question: "日常的な会話で緯度が常に経度より先に書かれるのはなぜですか？", answer: "歴史的に航海士は、アストロラーベを用いて北極星（ポラリス）や正午の太陽の高度からまず緯度を測定しました。一方、経度の正確な測定は18世紀にマリンクロノメーターが発明されるまで困難だったためです。" },
+      { question: "地理座標における対蹠点（たいせきてん）とは何ですか？", answer: "対蹠点とは地球上で正反対に位置する地点のことです。緯度の符号を反転させ（-Lat）、経度に180°を足すか引く（180° - Lng）ことで求められます。" },
+      { question: "緯度と経度の座標は直線距離ですか？", answer: "いいえ。これらは度で測定される球面上の角度です。地球は楕円体であるため、度をメートルに変換するにはハーバーサイン公式やビンセンティ法などの三角関数を用いた投影計算が必要です。" }
+    ],
+
+    nextStepsTitle: "次のステップ",
+    nextSteps: [
+      { title: "座標形式を変換する", href: "/tools/coordinate-converter/", desc: "10進度、DMS、UTMの間でリアルタイムに丸めながら座標を変換できます。" },
+      { title: "10進度 vs DMS 比較", href: "/comparisons/decimal-degrees-vs-dms/", desc: "現代のGISやWebマッピングエンジンが10進法を標準に採用した理由を学べます。" },
+      { title: "UTMと測地系ガイド", href: "/guides/utm-coordinates-and-datums/", desc: "メートル単位のグリッド投影とWGS 84測地楕円体を詳しく解説しています。" }
+    ],
+
+    connectedGuides: "🔗 関連ガイド＆実用ツール",
+    tool1Title: "座標変換ツール",
+    tool1Desc: "DD・DMS・UTMを変換",
+    tool2Title: "10進度 vs DMS",
+    tool2Desc: "形式の比較",
+    tool3Title: "UTM＆測地系ガイド",
+    tool3Desc: "メートルグリッド投影",
+    tool4Title: "距離計算ツール",
+    tool4Desc: "ハーバーサイン測地計算"
+  },
+  ru: {
+    title: "Широта и долгота: руководство по геодезии | MyLocationLab",
+    description: "Коротко: широта измеряет угловое расстояние к северу и югу от экватора, а долгота — к востоку и западу от нулевого меридиана. Разберитесь с десятичной точностью и антиподами.",
+    h1: "Широта и долгота: полное руководство по геодезии",
+    subtitle: "Фундаментальный разбор систем географических координат, градусов, минут, секунд, десятичной точности и математики больших кругов.",
+
+    inShort: "Коротко: широта и долгота — это углы, отсчитываемые от центра Земли, которые задают любую точку на поверхности планеты. Широта измеряет положение с севера на юг от 0° на экваторе до 90° на полюсах, а долгота — с востока на запад от 0° на Гринвичском нулевом меридиане до 180° на линии перемены даты.",
+
+    takeawaysTitle: "Главные выводы",
+    takeaways: [
+      "Параллели широты расположены равноудалённо (~111 км на градус), тогда как меридианы долготы сходятся к нулевому расстоянию на полюсах.",
+      "Десятичные градусы (DD) — универсальный стандарт в вычислениях, а шестидесятеричный формат DMS по-прежнему распространён в авиации и на морских картах.",
+      "Пять знаков после запятой в DD дают точность на местности ~1,1 метра, что соответствует пределу возможностей бытовых GNSS-приёмников.",
+      "Отрицательная широта обозначает Южное полушарие; отрицательная долгота обозначает Западное полушарие.",
+      "Эти сферические углы можно переводить и проецировать в метрические плоские координаты."
+    ],
+
+    pIntro1: "Любую физическую точку на Земле — от вершины Эвереста до вашей гостиной — можно однозначно описать двумя числами: широтой (φ) и долготой (λ). Проверить свои текущие координаты можно на странице <a href='/latitude-longitude/'>Моя широта и долгота</a>.",
+    pIntro2: "Вместе эти угловые координаты образуют универсальную сетку мировой картографии, геодезии, морской навигации и веб-карт. Чтобы переводить координаты между разными форматами записи, попробуйте наш <a href='/tools/coordinate-converter/'>Конвертер координат</a> или изучите наглядное сравнение <a href='/comparisons/decimal-degrees-vs-dms/'>Десятичные градусы против DMS</a>. Если для съёмки требуются метрические плоские сетки, обратитесь к руководству по <a href='/guides/utm-coordinates-and-datums/'>координатам UTM и датумам</a> или статье глоссария о <a href='/glossary/#decimal-degrees'>десятичных градусах</a>.",
+
+    calloutBadge: "🌐 Интерактивный выбор на карте",
+    calloutTitle: "Нажмите в любую точку Земли, чтобы мгновенно получить координаты",
+    calloutDesc: "Выберите любое место на интерактивной спутниковой и векторной карте, чтобы увидеть десятичные градусы, DMS и высоту в реальном времени.",
+    calloutBtn: "Открыть карту широты и долготы →",
+
+    h2Lat: "1. Понимание широты (параллели)",
+    pLat1: "Широта (φ) показывает, насколько далеко на север или юг от экватора Земли находится точка. Линии широты проходят горизонтально с востока на запад вокруг земного шара и называются параллелями, потому что во всех точках сохраняют одинаковое расстояние друг от друга.",
+    latBullet1: "Экватор (0°): базовая линия, делящая Землю на Северное (+ / N) и Южное (- / S) полушария.",
+    latBullet2: "Северный полюс (+90° N) и Южный полюс (-90° S): точки выхода оси вращения планеты.",
+    latBullet3: "Расстояние на градус: 1 градус широты равен примерно 111 километрам (69 милям) в любой точке Земли.",
+
+    h2Long: "2. Понимание долготы (меридианы)",
+    pLong1: "Долгота (λ) показывает, насколько далеко на восток или запад от нулевого меридиана (0° в Гринвиче, Лондон) находится точка. Линии долготы проходят вертикально от полюса к полюсу и называются меридианами.",
+    longBullet1: "Восточное полушарие (от 0° до +180° E) и Западное полушарие (от 0° до -180° W).",
+    longBullet2: "Схождение на полюсах: расстояние для 1° долготы равно ~111,32 км × cos(Широта). На экваторе это 111,3 км; на 48° — 74,6 км; на полюсах — 0 км.",
+
+    h2Formats: "3. Форматы координат: десятичные градусы vs DMS vs UTM",
+    ddTitle: "Десятичные градусы (DD) — стандарт веба и GPS",
+    ddDesc: "Используется во всех современных программах, JavaScript API и устройствах GPS. Положительные значения обозначают север/восток; отрицательные — юг/запад (например, 40.7128, -74.0060).",
+    dmsTitle: "Градусы, минуты, секунды (DMS) — навигационный стандарт",
+    dmsDesc: "Шестидесятеричная система, делящая 1 градус на 60 минут (') и 1 минуту на 60 секунд (″). Применяется в авиации, на морских картах и в военных операциях.",
+    utmTitle: "Универсальная поперечная проекция Меркатора (UTM) — метрическая сетка",
+    utmDesc: "Делит мир на 60 долготных зон по 6° и измеряет расстояние в метрах (восток и север), а не в сферических углах.",
+
+    h2Precision: "4. Сколько знаков после запятой действительно нужно?",
+    pPrecision: "В веб-разработке и хранении данных ГИС избыточное количество десятичных знаков расходует память и создаёт ложную иллюзию точности. Наш <a href='/tools/latitude-longitude/'>Определитель широты и долготы</a> работает со стандартными числами с 6 знаками после запятой:",
+    thPlaces: "Знаков после запятой",
+    thFraction: "Доля градуса",
+    thGround: "Точность на местности (у экватора)",
+    thScale: "Масштаб и практическое применение",
+    prec0: ["0", "1.0°", "~ 111 км (69 миль)", "Страна или часть континента"],
+    prec1: ["1", "0.1°", "~ 11,1 км (6,9 мили)", "Крупная агломерация"],
+    prec2: ["2", "0.01°", "~ 1,11 км (0,69 мили)", "Городок, деревня или парк"],
+    prec3: ["3", "0.001°", "~ 111 м (364 фута)", "Крупное сельхозполе или квартал"],
+    prec4: ["4", "0.0001°", "~ 11,1 м (36,4 фута)", "Отдельный загородный участок"],
+    prec5: ["5", "0.00001°", "~ 1,11 м (3,64 фута)", "Предел точности GPS в смартфонах"],
+    prec6: ["6", "0.000001°", "~ 0,11 м (4,3 дюйма)", "Высокоточная съёмка и геодезические пункты"],
+
+    workedExampleTitle: "Пример геодезического расчёта: длина одного градуса долготы",
+    workedExampleIntro: "Задача: вычислите ширину на местности для 1 градуса долготы в Лондоне (Широта = 51.5074° N).",
+    workedExampleStep1: "Формула: Ширина = 111,32 км × cos(Широта)",
+    workedExampleStep2: "Шаг 1: Переведите широту в радианы: 51.5074° × (π / 180) = 0.89897 rad",
+    workedExampleStep3: "Шаг 2: Вычислите косинус: cos(0.89897) = 0.62243",
+    workedExampleStep4: "Шаг 3: Умножьте: 111,32 км × 0.62243 = 69,29 км. В Лондоне 1° долготы охватывает всего 69,3 км против 111,3 км на экваторе.",
+
+    commonMistakesTitle: "Частые ошибки с координатами",
+    commonMistakes: [
+      { mistake: "Перепутанный порядок широты и долготы (Lat/Lng vs Lng/Lat)", explanation: "Математическая запись и GeoJSON ставят долготу (X) перед широтой (Y), тогда как общепринятая традиция и Google Maps указывают сначала широту, а затем долготу." },
+      { mistake: "Смешивание сторон света и знака минус", explanation: "Запись -40.7128° S — это двойное отрицание, которое ошибочно переводится как север. Пишите либо -40.7128°, либо 40.7128° S." },
+      { mistake: "Использование более 6 знаков после запятой в бытовых приложениях", explanation: "8 знаков после запятой фиксируют миллиметровые сдвиги тектонических плит, которые GPS-чип смартфона физически не способен измерить." }
+    ],
+
+    faqs: [
+      { question: "Почему в обычной речи широту всегда указывают перед долготой?", answer: "Исторически мореплаватели сначала определяли широту по углу Полярной звезды или полуденного солнца с помощью астролябии, тогда как вычисление долготы оставалось сложной задачей вплоть до изобретения морских хронометров в XVIII веке." },
+      { question: "Что такое антипод в географических координатах?", answer: "Антипод — это диаметрально противоположная точка на Земле. Чтобы её найти, поменяйте знак широты (-Lat) и прибавьте или вычтите 180° из долготы (180° - Lng)." },
+      { question: "Являются ли координаты широты и долготы линейными расстояниями?", answer: "Нет. Это сферические углы в градусах. Поскольку Земля имеет форму эллипсоида, для перевода градусов в метры нужны тригонометрические формулы проекции, такие как формула гаверсинусов (Haversine) или Винсенти." }
+    ],
+
+    nextStepsTitle: "Следующие шаги",
+    nextSteps: [
+      { title: "Конвертировать форматы координат", href: "/tools/coordinate-converter/", desc: "Переводите координаты между десятичными градусами, DMS и UTM с мгновенным округлением." },
+      { title: "Сравнение десятичных градусов и DMS", href: "/comparisons/decimal-degrees-vs-dms/", desc: "Узнайте, почему современные ГИС и веб-карты перешли на десятичный формат." },
+      { title: "Руководство по UTM и датумам", href: "/guides/utm-coordinates-and-datums/", desc: "Изучите метрические проекции сетки и геодезический эллипсоид WGS 84." }
+    ],
+
+    connectedGuides: "🔗 Связанные руководства и инструменты",
+    tool1Title: "Конвертер координат",
+    tool1Desc: "Перевод DD, DMS и UTM",
+    tool2Title: "Десятичные vs DMS",
+    tool2Desc: "Сравнение форматов",
+    tool3Title: "Руководство по UTM и датумам",
+    tool3Desc: "Метрические проекции сетки",
+    tool4Title: "Калькулятор расстояний",
+    tool4Desc: "Расчёт по формуле гаверсинусов"
   }
 };
 
@@ -690,7 +975,7 @@ const c = translations[lang] || translations.en;
   h1={c.h1}
   subtitle={c.subtitle}
   section="guides"
-  sectionLabel={lang === 'es' ? 'Guías Prácticas' : lang === 'fr' ? 'Guides Pratiques' : lang === 'de' ? 'Praxis-Leitfäden' : lang === 'pt' ? 'Guias Práticos' : lang === 'hi' ? 'मार्गदर्शिका' : lang === 'id' ? 'Panduan Praktis' : 'Practical Guides'}
+  sectionLabel={lang === 'es' ? 'Guías Prácticas' : lang === 'fr' ? 'Guides Pratiques' : lang === 'de' ? 'Praxis-Leitfäden' : lang === 'pt' ? 'Guias Práticos' : lang === 'hi' ? 'मार्गदर्शिका' : lang === 'id' ? 'Panduan Praktis' : lang === 'it' ? 'Guide Pratiche' : lang === 'ja' ? '実践ガイド' : lang === 'ru' ? 'Практические руководства' : 'Practical Guides'}
   readTime="8 min"
   publishDate="2026-09-15"
   modifiedDate="2026-09-22"

@@ -586,6 +586,252 @@ const translations: Record<string, any> = {
     tool3Desc: "Atasi konflik ISP & VPN",
     tool4Title: "Monitor Akurasi GPS",
     tool4Desc: "Uji radius galat langsung"
+  },
+  it: {
+    title: "GPS vs Posizione IP: Precisione e Privacy | MyLocationLab",
+    description: "In breve: il GPS legge i segnali a microonde dai satelliti orbitali per calcolare la tua posizione a terra entro 3-5 metri, mentre la geolocalizzazione IP consulta i database regionali dell'ISP con un margine di 5-50 km.",
+    h1: "Posizione GPS vs. Geolocalizzazione IP: Il Confronto Definitivo",
+    subtitle: "Valutazione tecnica affiancata tra trilaterazione satellitare e geolocalizzazione tramite tabelle di routing di rete.",
+
+    inShort: "In breve: il GPS calcola la tua posizione fisica entro 3-5 metri utilizzando i segnali radio dei satelliti in orbita e richiede l'autorizzazione esplicita del browser. La geolocalizzazione IP stima la tua posizione entro 5-50 km in base alle tabelle di routing del tuo ISP, operando passivamente in background senza bisogno di sensori hardware.",
+
+    calloutBadge: "⚖️ Test Dal Vivo Affiancato",
+    calloutTitle: "Confronta GPS e Geolocalizzazione IP in Tempo Reale",
+    calloutDesc: "Osserva la differenza in tempo reale tra il fix satellitare GPS diretto del dispositivo e la posizione del tuo IP di rete pubblico.",
+    calloutBtn: "Verifica Posizione IP →",
+
+    matrixHeading: "Matrice di Confronto Diretto",
+    thAttr: "Attributo",
+    thGps: "Posizionamento GPS (GNSS)",
+    thIp: "Geolocalizzazione Indirizzo IP",
+    row1: ["Precisione Tipica", "3-5 metri all'aperto", "5-50 km (livello città/gateway regionale)"],
+    row2: ["Tecnologia Sottostante", "Trilaterazione sul tempo di volo dei segnali radio satellitari", "Tabelle database ASN (Autonomous System Number) dell'ISP"],
+    row3: ["Autorizzazione Utente Richiesta?", "Sì (Avviso esplicito obbligatorio nel browser)", "No (Dedotta passivamente dal socket di rete in ingresso)"],
+    row4: ["Requisiti Hardware", "Antenna e chipset GNSS dedicati (smartphone/tablet)", "Qualsiasi dispositivo connesso a Internet (PC, server, router)"],
+    row5: ["Affidabilità al Chiuso", "Debole (Attenuata da tetti in cemento/metallo)", "100% funzionante al chiuso"],
+    row6: ["Impatto VPN / Proxy", "Inalterata (Il GPS hardware legge segnali reali dal cielo)", "Completamente mascherata / instradata verso il server VPN"],
+    row7: ["Consumo Batteria", "Moderato (Ricezione radio continua)", "Zero consumo aggiuntivo di batteria"],
+
+    h2Gps: "Come Funziona la Posizione GPS",
+    pGps1: "Il GPS determina la posizione tramite la fisica diretta delle onde radio. Il telefono integra un'antenna miniaturizzata che capta le onde trasmesse da 20.200 km di altezza in orbita terrestre media. Come approfondito nella nostra guida su <a href='/guides/how-gps-location-works/'>come funziona la posizione GPS</a>, i segnali satellitari consentono al telefono di determinare la propria posizione al suolo entro pochi metri.",
+    pGps2: "Poiché i segnali viaggiano alla velocità della luce, il calcolo delle differenze nei tempi di arrivo permette al processore del telefono di determinare latitudine, longitudine e altitudine precise rispetto all'ellissoide WGS 84. Puoi testare il fix in tempo reale del tuo ricevitore sulla nostra pagina <a href='/gps/'>La Mia Posizione GPS</a>.",
+
+    h2Ip: "Come Funziona la Geolocalizzazione IP",
+    pIp1: "La geolocalizzazione IP non è una misurazione fisica, ma una correlazione su database. Ogni pacchetto inviato su Internet contiene il tuo indirizzo IP pubblico. Come esplorato nel nostro approfondimento su <a href='/guides/ip-geolocation-accuracy/'>precisione e limiti della geolocalizzazione IP</a>, aziende come MaxMind e IPinfo gestiscono database proprietari che associano i blocchi IP ai gateway regionali dell'ISP.",
+    ipBullet1: "L'ISP proprietario di quel blocco di indirizzi IP (ad es. TIM, Vodafone, Fastweb, WindTre).",
+    ipBullet2: "Le coordinate geografiche del router gateway regionale o del data center dell'ISP.",
+    pIp2: "Poiché un ISP può assegnare lo stesso blocco di IP a un'intera area metropolitana, il posizionamento basato su IP non può identificare il tuo indirizzo civico. Puoi visualizzare il gateway attualmente rilevato sulla nostra pagina <a href='/ip/'>La Mia Posizione IP</a>. Se la città rilevata appare completamente errata, consulta la nostra <a href='/guides/wrong-location/'>Guida alla Posizione Errata</a>.",
+
+    h2Privacy: "Confronto Privacy: Qual è Più Sicuro?",
+    h3GpsPrivacy: "Geolocalizzazione W3C del Browser (GPS):",
+    pGpsPrivacy: "In base allo standard W3C Geolocation API, nessun sito web può leggere le tue coordinate GPS senza il tuo consenso esplicito. La richiesta viene mostrata ogni volta, a meno che non autorizzi permanentemente il dominio. Su MyLocationLab, le tue coordinate vengono elaborate al 100% localmente nel browser e non sono mai registrate.",
+    h3IpPrivacy: "Indirizzo IP:",
+    pIpPrivacy: "Ogni server web che visiti riceve automaticamente il tuo indirizzo IP pubblico per inviarti la pagina HTML. Sebbene non possa individuare la tua abitazione, rivela normalmente città, regione, codice postale e ISP senza richiedere alcuna autorizzazione.",
+
+    h2Which: "Quale Metodo Dovresti Usare?",
+    useGpsWhen: "Usa il GPS quando: hai bisogno di navigazione turn-by-turn, indirizzi civici esatti, calcoli di altitudine o distanze precise.",
+    useIpWhen: "Usa la Geolocalizzazione IP quando: usi un computer desktop privo di GPS, desideri previsioni meteo regionali approssimative o devi rilevare paese e valuta predefiniti su un sito e-commerce.",
+
+    h2Scenarios: "Verdetto per Scenario",
+    scenarios: [
+      { scenario: "Navigazione Turn-by-Turn ed Escursionismo", verdict: "Usa GPS", desc: "Richiede una precisione metrica esatta che solo i ricevitori satellitari possono fornire." },
+      { scenario: "Meteo Regionale e Valuta E-Commerce", verdict: "Usa Geolocalizzazione IP", desc: "Una risoluzione a livello di città o paese è pienamente sufficiente senza disturbare l'utente con richieste di permesso." },
+      { scenario: "Navigazione su Desktop al Chiuso", verdict: "Usa Geolocalizzazione IP", desc: "Le postazioni desktop non dispongono di antenne GNSS e non possono ricevere segnali satellitari all'interno degli edifici." },
+      { scenario: "Geofencing e Verifica di Sicurezza", verdict: "Usa GPS", desc: "Rileva la prossimità fisica entro confini che la geolocalizzazione IP non può definire con precisione." }
+    ],
+
+    h2Myths: "Miti vs. Realtà",
+    myths: [
+      { myth: "Mito: i siti web possono accedere segretamente alla tua posizione GPS senza permesso.", fact: "Realtà: i browser moderni applicano rigorosamente i permessi sandbox. Un sito non può accedere alle coordinate hardware GNSS senza un clic esplicito dell'utente che approva la richiesta." },
+      { myth: "Mito: la geolocalizzazione IP può trovare il numero civico o l'appartamento esatto.", fact: "Realtà: i database IP conoscono solo la posizione del centro di routing regionale o della sede centrale dell'ISP, generalmente a 5-50 km di distanza." }
+    ],
+
+    faqs: [
+      { question: "Perché la mia posizione IP mostra una città distante 40 chilometri?", answer: "Il tuo ISP instrada il traffico Internet attraverso un router gateway regionale. Il database GeoIP riporta la posizione fisica di quel router o data hub aziendale, non l'indirizzo di casa tua." },
+      { question: "Attivare una VPN influisce sulla posizione GPS?", answer: "No. Una VPN crittografa il traffico di rete e instrada il tuo IP tramite un altro server, modificando la geolocalizzazione IP. Tuttavia, il chip GPS fisico del dispositivo continua a ricevere segnali radio orbitali diretti senza subire l'effetto dei tunnel VPN software." },
+      { question: "I siti web possono tracciare la mia altitudine usando la geolocalizzazione IP?", answer: "No. La geolocalizzazione IP associa i blocchi di rete soltanto a latitudine e longitudine regionali bidimensionali. L'altitudine può essere misurata solo tramite fix satellitari GNSS hardware o sensori barometrici." }
+    ],
+
+    nextStepsTitle: "Prossimi Passi",
+    nextSteps: [
+      { title: "Ispeziona la Tua Antenna GPS", href: "/gps/", desc: "Controlla il fix satellitare in tempo reale, latitudine, longitudine e raggio di precisione attuale." },
+      { title: "Ispeziona il Tuo IP di Rete", href: "/ip/", desc: "Controlla indirizzo IP pubblico, nome ISP, numero ASN e città regionale." },
+      { title: "Risolvi la Posizione Errata", href: "/guides/wrong-location/", desc: "Scopri come correggere discrepanze dell'ISP, cache Wi-Fi non allineate e blocchi dei permessi del browser." }
+    ],
+
+    connectedGuides: "🔗 Guide Collegate e Strumenti Pratici",
+    tool1Title: "Ricerca Coordinate GPS",
+    tool1Desc: "Ispeziona il fix satellitare esatto",
+    tool2Title: "Limiti Precisione IP",
+    tool2Desc: "Come funzionano i database GeoIP",
+    tool3Title: "Correggi Posizione Errata",
+    tool3Desc: "Risolvi conflitti ISP e VPN",
+    tool4Title: "Monitor Precisione GPS",
+    tool4Desc: "Test raggio di errore dal vivo"
+  },
+  ja: {
+    title: "GPS vs IP位置情報：精度とプライバシー比較 | MyLocationLab",
+    description: "要点：GPSは周回衛星からのマイクロ波信号を読み取って地上位置を3〜5メートル以内で算出し、IPジオロケーションは地域ISPのデータベースから5〜50 kmの範囲で推定します。",
+    h1: "GPS位置情報 vs IPジオロケーション：徹底比較",
+    subtitle: "衛星による三辺測量とネットワークのルーティングテーブルによる位置特定の技術比較。",
+
+    inShort: "要点：GPSは周回衛星の電波信号を用いて3〜5メートルの精度で物理的な位置を算出し、ブラウザでの明示的な許可が必要です。IPジオロケーションはISPのルーティングテーブルをもとに5〜50 kmの範囲で位置を推定し、ハードウェアセンサー不要でバックグラウンドにて受動的に動作します。",
+
+    calloutBadge: "⚖️ リアルタイム比較テスト",
+    calloutTitle: "GPSとIPジオロケーションをその場で比較",
+    calloutDesc: "デバイスの直接的なGPS衛星測位と、公開ネットワークIPから推定される位置の違いをリアルタイムで確認できます。",
+    calloutBtn: "IP位置情報を確認 →",
+
+    matrixHeading: "比較マトリックス",
+    thAttr: "項目",
+    thGps: "GPS測位 (GNSS)",
+    thIp: "IPアドレスジオロケーション",
+    row1: ["一般的な精度", "屋外で3〜5メートル", "5〜50 km（都市・地域ゲートウェイ単位）"],
+    row2: ["基盤技術", "衛星電波の到達時間による三辺測量", "ISPのASN（自律システム番号）データベース"],
+    row3: ["ユーザー許可の要否", "必要（ブラウザの明示的な確認が必須）", "不要（受信ソケットから受動的に推定）"],
+    row4: ["ハードウェア要件", "専用GNSSアンテナ＆チップセット（スマホ/タブレット）", "ネット接続可能な全デバイス（PC、サーバー、ルーター）"],
+    row5: ["屋内での信頼性", "弱い（コンクリートや金属屋根で減衰）", "屋内で100%機能"],
+    row6: ["VPN / プロキシの影響", "影響なし（ハードウェアGPSが上空の信号を受信）", "完全にマスクされVPNサーバーの位置になる"],
+    row7: ["バッテリー消費", "中程度（継続的な電波受信）", "追加のバッテリー消費なし"],
+
+    h2Gps: "GPS位置情報の仕組み",
+    pGps1: "GPSは電波の直接的な物理法則で位置を求めます。スマートフォンには、高度約20,200 kmの中軌道から送信される電波を捕捉する小型アンテナが内蔵されています。<a href='/guides/how-gps-location-works/'>GPS位置情報の仕組み</a>ガイドで詳しく解説している通り、衛星信号によって数メートル単位で地上位置を特定できます。",
+    pGps2: "電波は光速で伝わるため、到達時間差を計算することで、プロセッサはWGS 84楕円体に対する正確な緯度・経度・高度を算出できます。<a href='/gps/'>マイGPS位置情報ページ</a>で受信機のライブ測位を試せます。",
+
+    h2Ip: "IPジオロケーションの仕組み",
+    pIp1: "IPジオロケーションは物理的な測定ではなく、データベース上の相関推定です。インターネット上のすべてのパケットには公開IPアドレスが含まれています。<a href='/guides/ip-geolocation-accuracy/'>IPジオロケーションの精度と限界</a>で解説している通り、MaxMindやIPinfoなどの企業がIPブロックと地域ISPゲートウェイを対応づけた独自データベースを運用しています。",
+    ipBullet1: "そのIPアドレスブロックを所有するISP（例：NTTドコモ、KDDI、ソフトバンク）。",
+    ipBullet2: "ISPの地域ゲートウェイルーターやデータセンターの地理座標。",
+    pIp2: "ISPは同じIPブロックを都市圏全体に割り当てることがあるため、IPベースでは番地を特定できません。現在検出されているゲートウェイは<a href='/ip/'>マイIP位置情報ページ</a>で確認できます。表示される都市が明らかに違う場合は、<a href='/guides/wrong-location/'>誤った位置情報のトラブルシューティングガイド</a>を参照してください。",
+
+    h2Privacy: "プライバシー比較：どちらが安全か？",
+    h3GpsPrivacy: "ブラウザのW3Cジオロケーション（GPS）：",
+    pGpsPrivacy: "W3C Geolocation API標準では、ユーザーの明示的な許可なしにWebサイトがGPS座標を読み取ることはできません。ドメインを恒久的に許可しない限り毎回確認が表示されます。MyLocationLabでは、座標はブラウザ内で100%ローカル処理され、一切記録されません。",
+    h3IpPrivacy: "IPアドレス：",
+    pIpPrivacy: "アクセス先のすべてのWebサーバーはHTMLページを配信するために公開IPアドレスを自動的に受け取ります。自宅までは特定できませんが、許可を求めずに都市・都道府県・郵便番号・ISPが判明することが一般的です。",
+
+    h2Which: "どちらの方法を使うべきか？",
+    useGpsWhen: "GPSを使うべき場面：ターンバイターン方式のナビゲーション、正確な住所、標高計算、精密な距離測定が必要な場合。",
+    useIpWhen: "IPジオロケーションを使うべき場面：GPS非搭載のデスクトップPCを使う場合、大まかな地域天気予報を表示したい場合、ECサイトでデフォルトの国や通貨を判定したい場合。",
+
+    h2Scenarios: "シナリオ別の最適解",
+    scenarios: [
+      { scenario: "ターンバイターン案内＆登山", verdict: "GPSを使用", desc: "衛星受信機でなければ得られないメートル単位の正確な精度が必要です。" },
+      { scenario: "地域の天気＆ECサイトの通貨判定", verdict: "IPジオロケーションを使用", desc: "都市・国レベルの解像度で十分であり、ユーザーに許可ポップアップを表示する煩わしさもありません。" },
+      { scenario: "屋内デスクトップでの閲覧", verdict: "IPジオロケーションを使用", desc: "デスクトップPCにはGNSSアンテナがなく、建物内では衛星信号を受信できません。" },
+      { scenario: "ジオフェンシング＆セキュリティ確認", verdict: "GPSを使用", desc: "IPジオロケーションでは正確に定義できない物理的な境界への近接を検知できます。" }
+    ],
+
+    h2Myths: "誤解と現実",
+    myths: [
+      { myth: "誤解：Webサイトは許可なくこっそりGPS位置情報にアクセスできる。", fact: "現実：最新ブラウザはサンドボックス権限を厳格に運用しています。ユーザーが明示的にクリックして許可しない限り、GNSSハードウェアの座標にはアクセスできません。" },
+      { myth: "誤解：IPジオロケーションで正確な番地や部屋番号までわかる。", fact: "現実：IPデータベースが把握しているのは、通常5〜50 km離れたISPの地域ルーティング拠点や中継局の位置だけです。" }
+    ],
+
+    faqs: [
+      { question: "IP位置情報が40 km離れた都市を表示するのはなぜですか？", answer: "ISPが地域ゲートウェイルーターを経由してトラフィックを中継しているためです。GeoIPデータベースは自宅住所ではなく、そのルーターやデータハブの所在地を登録しています。" },
+      { question: "VPNをオンにするとGPS位置情報も変わりますか？", answer: "いいえ。VPNはネットワーク通信を暗号化して別のサーバー経由でIPを転送するため、IPジオロケーションは変わりますが、端末の物理GPSチップはVPNトンネルの影響を受けずに周回衛星の電波を受信し続けます。" },
+      { question: "WebサイトはIPジオロケーションで標高を追跡できますか？", answer: "いいえ。IPジオロケーションはネットワークブロックを二次元の緯度・経度に対応づけるだけです。標高はハードウェアのGNSS衛星測位または気圧センサーでしか測定できません。" }
+    ],
+
+    nextStepsTitle: "次のステップ",
+    nextSteps: [
+      { title: "GPSアンテナを確認", href: "/gps/", desc: "ライブの衛星測位結果、緯度・経度、現在の精度半径をチェック。" },
+      { title: "ネットワークIPを確認", href: "/ip/", desc: "公開IPアドレス、ISP名、ASN番号、検出された都市を確認。" },
+      { title: "誤った位置情報を修正", href: "/guides/wrong-location/", desc: "ISPのズレ、Wi-Fiキャッシュの不一致、ブラウザ権限ブロックの解決方法を確認。" }
+    ],
+
+    connectedGuides: "🔗 関連ガイド＆実用ツール",
+    tool1Title: "GPS座標ファインダー",
+    tool1Desc: "正確な衛星測位を確認",
+    tool2Title: "IP精度の限界",
+    tool2Desc: "GeoIPデータベースの仕組み",
+    tool3Title: "誤った位置情報を修正",
+    tool3Desc: "ISP・VPNの競合を解決",
+    tool4Title: "GPS精度モニター",
+    tool4Desc: "ライブ誤差半径テスト"
+  },
+  ru: {
+    title: "GPS и геолокация по IP: точность и конфиденциальность | MyLocationLab",
+    description: "Кратко: GPS считывает микроволновые сигналы орбитальных спутников с точностью 3–5 метров, а геолокация по IP обращается к базам данных регионального ISP с погрешностью 5–50 км.",
+    h1: "GPS-локация и геолокация по IP: подробное сравнение",
+    subtitle: "Техническое сравнение спутниковой трилатерации и геолокации по таблицам сетевой маршрутизации.",
+
+    inShort: "Кратко: GPS вычисляет ваше физическое местоположение с точностью от 3 до 5 метров по радиосигналам орбитальных спутников и требует явного разрешения в браузере. Геолокация по IP оценивает положение в радиусе 5–50 км по таблицам маршрутизации вашего ISP и работает пассивно в фоновом режиме без аппаратных датчиков.",
+
+    calloutBadge: "⚖️ Сравнительный тест в реальном времени",
+    calloutTitle: "Сравните ваш GPS и геолокацию по IP",
+    calloutDesc: "Посмотрите разницу в реальном времени между прямым спутниковым GPS-позиционированием устройства и местоположением по публичному IP-адресу.",
+    calloutBtn: "Проверить локацию по IP →",
+
+    matrixHeading: "Сравнительная матрица",
+    thAttr: "Параметр",
+    thGps: "GPS-позиционирование (GNSS)",
+    thIp: "Геолокация по IP-адресу",
+    row1: ["Типичная точность", "3–5 метров на открытом воздухе", "5–50 км (уровень города/регионального шлюза)"],
+    row2: ["Базовая технология", "Трилатерация по времени пролёта радиосигнала со спутников", "Таблицы баз данных ASN (Autonomous System Number) ISP"],
+    row3: ["Требуется разрешение?", "Да (обязательный явный запрос в браузере)", "Нет (определяется пассивно из входящего сетевого соединения)"],
+    row4: ["Требования к оборудованию", "Выделенная GNSS-антенна и чипсет (смартфон/планшет)", "Любое устройство с выходом в Интернет (ПК, сервер, роутер)"],
+    row5: ["Надёжность в помещении", "Низкая (ослабляется бетонными и металлическими крышами)", "100% работает внутри помещений"],
+    row6: ["Влияние VPN / прокси", "Без изменений (аппаратный GPS читает реальные сигналы с орбиты)", "Полностью маскируется / перенаправляется на сервер VPN"],
+    row7: ["Расход батареи", "Умеренный (непрерывный приём радиосигналов)", "Нулевой дополнительный расход заряда"],
+
+    h2Gps: "Как работает GPS-локация",
+    pGps1: "GPS определяет положение с помощью физики радиоволн. В смартфоне установлена миниатюрная антенна, принимающая сигналы, передаваемые со средней околоземной орбиты с высоты 20 200 км. Как подробно описано в нашем руководстве <a href='/guides/how-gps-location-works/'>как работает GPS-локация</a>, спутниковые сигналы позволяют определить координаты на земле с точностью до нескольких метров.",
+    pGps2: "Поскольку сигналы распространяются со скоростью света, вычисление разницы во времени их прибытия позволяет процессору рассчитать точные широту, долготу и высоту относительно эллипсоида WGS 84. Проверить работу приёмника в реальном времени можно на странице <a href='/gps/'>Моя GPS-локация</a>.",
+
+    h2Ip: "Как работает геолокация по IP",
+    pIp1: "Геолокация по IP — это не физическое измерение, а сопоставление с базами данных. Каждый пакет в Интернете содержит ваш публичный IP-адрес. Как показано в нашем обзоре <a href='/guides/ip-geolocation-accuracy/'>точность и ограничения геолокации по IP</a>, компании вроде MaxMind и IPinfo поддерживают собственные базы, привязывающие IP-блоки к региональным шлюзам ISP.",
+    ipBullet1: "ISP, владеющий данным блоком IP-адресов (например, Ростелеком, МТС, Билайн, МегаФон).",
+    ipBullet2: "Географические координаты регионального шлюза или дата-центра ISP.",
+    pIp2: "Поскольку ISP может назначать один и тот же блок IP всей городской агломерации, определение по IP не способно указать вашу улицу. Посмотреть текущий обнаруженный шлюз можно на странице <a href='/ip/'>Моя локация по IP</a>. Если указанный город явно неверен, загляните в <a href='/guides/wrong-location/'>руководство по исправлению неверной локации</a>.",
+
+    h2Privacy: "Сравнение конфиденциальности: что безопаснее?",
+    h3GpsPrivacy: "Браузерная геолокация W3C (GPS):",
+    pGpsPrivacy: "По стандарту W3C Geolocation API ни один сайт не может получить ваши GPS-координаты без вашего явного согласия. Запрос появляется каждый раз, пока вы не разрешите доступ для домена на постоянной основе. На MyLocationLab координаты обрабатываются на 100% локально в браузере и нигде не сохраняются.",
+    h3IpPrivacy: "IP-адрес:",
+    pIpPrivacy: "Каждый веб-сервер, который вы открываете, автоматически получает ваш публичный IP-адрес, чтобы отправить HTML-страницу. Хотя он не позволяет точно указать дом, он обычно раскрывает город, регион, почтовый индекс и ISP без запроса разрешения.",
+
+    h2Which: "Какой метод лучше использовать?",
+    useGpsWhen: "Используйте GPS, когда: нужна пошаговая навигация, точные адреса, расчёт высоты или измерение дистанций.",
+    useIpWhen: "Используйте геолокацию по IP, когда: вы работаете за настольным ПК без GPS, нужен приблизительный прогноз погоды для региона или требуется автоматически выбрать страну и валюту в интернет-магазине.",
+
+    h2Scenarios: "Рекомендации по сценариям",
+    scenarios: [
+      { scenario: "Пошаговая навигация и походы", verdict: "Используйте GPS", desc: "Требуется метровая точность, которую обеспечивают только спутниковые приёмники." },
+      { scenario: "Региональная погода и валюта в магазинах", verdict: "Используйте IP-геолокацию", desc: "Точности на уровне города или страны вполне достаточно, и пользователя не нужно отвлекать запросами разрешений." },
+      { scenario: "Работа на настольном ПК в помещении", verdict: "Используйте IP-геолокацию", desc: "Настольные компьютеры не оснащены GNSS-антеннами и не ловят сигналы спутников внутри зданий." },
+      { scenario: "Геозоны (geofencing) и проверка безопасности", verdict: "Используйте GPS", desc: "Позволяет фиксировать физическое присутствие в границах, которые геолокация по IP не может задать достаточно точно." }
+    ],
+
+    h2Myths: "Мифы и реальность",
+    myths: [
+      { myth: "Миф: сайты могут тайно получать доступ к вашему GPS без разрешения.", fact: "Реальность: современные браузеры строго соблюдают политику песочницы и разрешений. Сайт не получит доступ к данным GNSS без явного нажатия пользователя на кнопку разрешения." },
+      { myth: "Миф: геолокация по IP способна определить точный номер дома или квартиры.", fact: "Реальность: базы данных IP знают лишь расположение регионального узла маршрутизации или центрального офиса вашего ISP, обычно в 5–50 км от вас." }
+    ],
+
+    faqs: [
+      { question: "Почему моя локация по IP показывает город в 40 километрах?", answer: "Ваш ISP направляет интернет-трафик через региональный маршрутизатор-шлюз. База GeoIP хранит физическое местоположение этого узла или дата-центра, а не ваш домашний адрес." },
+      { question: "Влияет ли включённый VPN на GPS-локацию?", answer: "Нет. VPN шифрует сетевой трафик и перенаправляет IP через другой сервер, меняя IP-геолокацию. Однако физический GPS-чип устройства продолжает напрямую принимать радиосигналы со спутников независимо от программного VPN-туннеля." },
+      { question: "Могут ли сайты определить высоту над уровнем моря по IP?", answer: "Нет. Геолокация по IP сопоставляет сетевые блоки только с двумерными координатами — широтой и долготой. Высоту можно измерить лишь с помощью аппаратных GNSS-приёмников или барометрических датчиков." }
+    ],
+
+    nextStepsTitle: "Следующие шаги",
+    nextSteps: [
+      { title: "Проверьте GPS-антенну", href: "/gps/", desc: "Узнайте текущие спутниковые координаты, широту, долготу и радиус точности." },
+      { title: "Проверьте сетевой IP", href: "/ip/", desc: "Посмотрите публичный IP-адрес, название ISP, номер ASN и определённый город." },
+      { title: "Исправьте неверную локацию", href: "/guides/wrong-location/", desc: "Узнайте, как устранить расхождения ISP, ошибки кэша Wi-Fi и блокировку разрешений в браузере." }
+    ],
+
+    connectedGuides: "🔗 Связанные руководства и инструменты",
+    tool1Title: "Определение GPS-координат",
+    tool1Desc: "Точная спутниковая фиксация",
+    tool2Title: "Ограничения точности IP",
+    tool2Desc: "Как работают базы GeoIP",
+    tool3Title: "Исправить неверную локацию",
+    tool3Desc: "Решение проблем с ISP и VPN",
+    tool4Title: "Монитор точности GPS",
+    tool4Desc: "Тест радиуса погрешности"
   }
 };
 
@@ -599,7 +845,7 @@ const c = translations[lang] || translations.en;
   h1={c.h1}
   subtitle={c.subtitle}
   section="comparisons"
-  sectionLabel={lang === 'es' ? 'Comparativas Técnicas' : lang === 'fr' ? 'Comparatifs Techniques' : lang === 'de' ? 'Technische Vergleiche' : lang === 'pt' ? 'Comparações Técnicas' : lang === 'hi' ? 'तकनीकी तुलना' : lang === 'id' ? 'Perbandingan Teknis' : 'Technical Comparisons'}
+  sectionLabel={lang === 'es' ? 'Comparativas Técnicas' : lang === 'fr' ? 'Comparatifs Techniques' : lang === 'de' ? 'Technische Vergleiche' : lang === 'pt' ? 'Comparações Técnicas' : lang === 'hi' ? 'तकनीकी तुलना' : lang === 'id' ? 'Perbandingan Teknis' : lang === 'it' ? 'Confronti Tecnici' : lang === 'ja' ? '技術比較' : lang === 'ru' ? 'Технические сравнения' : 'Technical Comparisons'}
   readTime="7 min"
   publishDate="2026-09-15"
   modifiedDate="2026-09-22"
@@ -611,9 +857,6 @@ const c = translations[lang] || translations.en;
       </p>
     </div>
   )}
-
-  <p set:html={localizeHtml(c.pGps1, lang)}></p>
-  <p set:html={localizeHtml(c.pGps2, lang)}></p>
 
   <!-- Live Split-Screen GPS vs IP Diagnostic Engine -->
   <div class="live-test-card" id="gps-ip-test-card">

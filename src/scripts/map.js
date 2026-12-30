@@ -39,11 +39,11 @@ const MapUtils = {
     };
     const opts = { ...defaults, ...options };
 
-    // Load Leaflet CSS if not loaded
+    // Load self-hosted Leaflet CSS if not loaded
     if (!document.querySelector('link[href*="leaflet"]')) {
       const link = document.createElement('link');
       link.rel = 'stylesheet';
-      link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+      link.href = '/vendor/leaflet/leaflet.css';
       document.head.appendChild(link);
     }
 

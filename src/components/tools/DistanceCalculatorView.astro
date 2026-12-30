@@ -713,11 +713,24 @@ const t = translations[lang] || translations.en;
     });
 
     async function forwardGeocode(query) {
+      if (localStorage.getItem('privacy_disable_address_lookup') === 'true') {
+        alert('Address lookup disabled (Local Privacy Mode). Enable it in Settings to search addresses.');
+        return { disabled: true };
+      }
       try {
-        const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&q=${encodeURIComponent(query)}&limit=1`;
-        const res = await fetch(url, { headers: { 'Accept-Language': 'en' } });
-        if (!res.ok) return null;
-        const data = await res.json();
+        const docLang = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+        const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+        let data;
+        try {
+          const edgeRes = await fetch(`/api/geocode?q=${encodeURIComponent(query)}&limit=1&lang=${encodeURIComponent(docLang)}`);
+          if (edgeRes.ok) data = await edgeRes.json();
+        } catch {}
+        if (!data && isLocal) {
+          const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&q=${encodeURIComponent(query)}&limit=1`;
+          const res = await fetch(url, { headers: { 'Accept-Language': docLang } });
+          if (!res.ok) return null;
+          data = await res.json();
+        }
         if (!data || data.length === 0) return null;
         return { lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon) };
       } catch {
@@ -731,6 +744,7 @@ const t = translations[lang] || translations.en;
       if (!query) return;
 
       const result = await forwardGeocode(query);
+      if (result?.disabled) return;
       if (result && !isNaN(result.lat) && !isNaN(result.lng)) {
         updateInput(which, result.lat, result.lng);
         syncMarkersFromInputs(true);

@@ -119,7 +119,8 @@ htmlFiles.forEach(f => {
         // Cross-locale link leak check (exclude language selector switcher links)
         const targetLocale = getLocale(targetPath);
         const isLangSelector = m[0].includes("lang-dropdown-item");
-        if (!isLangSelector && targetLocale !== sourceLocale && !sourceRoute.includes("404")) {
+        const isSitemapDirectoryLink = sourceRoute.endsWith("/sitemap/") && m[0].includes("hreflang=");
+        if (!isLangSelector && !isSitemapDirectoryLink && targetLocale !== sourceLocale && !sourceRoute.includes("404")) {
           crossLocaleLeaks.push({ source: sourceRoute, target: rawHref, sourceLocale, targetLocale });
         }
 

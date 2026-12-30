@@ -1,7 +1,7 @@
 ---
 /**
  * BrowserGeolocationView — Multilingual Guide: HTML5 Geolocation API
- * Fully localized across en, es, fr, de, pt, hi, id with contextual links
+ * Fully localized across en, es, fr, de, pt, hi, id, it, ja, ru with contextual links
  */
 import ContentLayout from '../../layouts/ContentLayout.astro';
 import FAQAccordion from '../FAQAccordion.astro';
@@ -664,6 +664,285 @@ const translations: Record<string, any> = {
     tool3Desc: "Fisika satelit",
     tool4Title: "Perbaiki Lokasi",
     tool4Desc: "Langkah perbaikan"
+  },
+  it: {
+    title: "Guida all'API Geolocation HTML5: Posizionamento JS | MyLocationLab",
+    description: "In breve: l'API Geolocation HTML5 consente ai browser di interrogare GPS, Wi-Fi e IP tramite navigator.geolocation con il permesso esplicito dell'utente.",
+    h1: "API Geolocation HTML5: Guida Completa per Sviluppatori e Utenti",
+    subtitle: "Un approfondimento tecnico su navigator.geolocation, query GNSS ad alta precisione, gestione degli errori, delega dei permessi e header Permissions-Policy.",
+    
+    inShort: "In breve: l'API HTML5 Geolocation del W3C offre alle applicazioni web l'accesso programmatico all'hardware di posizionamento del dispositivo tramite navigator.geolocation. Eseguendo getCurrentPosition o watchPosition con il consenso dell'utente, le app web possono recuperare latitudine, longitudine, altitudine, velocità e raggio di precisione direttamente nel browser.",
+
+    takeawaysTitle: "Punti Chiave",
+    takeaways: [
+      "Le richieste di geolocalizzazione richiedono l'autorizzazione esplicita (singola o persistente) dell'utente tramite gli avvisi del browser.",
+      "HTTPS è obbligatorio: i browser bloccano navigator.geolocation sulle connessioni HTTP non crittografate.",
+      "Impostare enableHighAccuracy: true indica ai dispositivi mobili di attivare i chip satellitari GNSS invece del posizionamento Wi-Fi approssimativo.",
+      "Le coordinate vengono calcolate lato client nel browser e non vengono mai trasmesse a terze parti senza un tuo comando esplicito.",
+      "Puoi testare dal vivo la telemetria dei sensori e i codici di errore con il nostro monitor diagnostico di precisione."
+    ],
+
+    p1: "L'API W3C Geolocation standardizza il modo in cui i browser moderni recuperano i dati sulla posizione fisica su computer desktop, smartphone e tablet connessi. Scopri in che modo le richieste dei sensori del browser differiscono dalla telemetria satellitare nella nostra guida su <a href='/guides/how-gps-location-works/'>come funziona la localizzazione GPS</a>.",
+    p2: "Quando si sviluppano interfacce sensibili alla posizione o si verifica il comportamento del browser, gli sviluppatori devono conoscere i modelli di autorizzazione e i limiti della privacy. Consulta la nostra <a href='/privacy/'>informativa sulla privacy lato client</a> per vedere come gestire le coordinate senza archiviarle sul server, oppure leggi la nostra analisi approfondita su <a href='/guides/gps-privacy-and-security/'>privacy e sicurezza GPS</a>. Puoi verificare la precisione reale dell'hardware con il nostro <a href='/tools/gps-accuracy/'>strumento di verifica precisione GPS</a> o approfondire la differenza tra ricerche di rete e fix dei sensori nel nostro confronto <a href='/comparisons/gps-vs-ip-location/'>GPS vs posizione IP</a>.",
+
+    calloutBadge: "💻 Test API in Tempo Reale",
+    calloutTitle: "Ispeziona il Payload di Geolocalizzazione del Browser",
+    calloutDesc: "Avvia una chiamata navigator.geolocation dal vivo per visualizzare l'oggetto GeolocationPosition completo con coordinate, velocità, direzione, altitudine e timestamp.",
+    calloutBtn: "Testa l'API Geolocation →",
+
+    h2Architecture: "1. Architettura Principale e Metodi API",
+    pArchitecture: "La specifica W3C Geolocation espone tre metodi principali nell'oggetto globale navigator.geolocation:",
+    step1Title: "navigator.geolocation.getCurrentPosition(success, error, options)",
+    step1Desc: "Richiede un'istantanea singola delle coordinate attuali del dispositivo. Restituisce un oggetto GeolocationPosition in caso di successo oppure GeolocationPositionError in caso di rifiuto o timeout.",
+    step2Title: "navigator.geolocation.watchPosition(success, error, options)",
+    step2Desc: "Registra un handler di callback asincrono che viene attivato ogni volta che le coordinate fisiche del dispositivo cambiano. Restituisce un watchId numerico univoco.",
+    step3Title: "navigator.geolocation.clearWatch(watchId)",
+    step3Desc: "Interrompe un'operazione di monitoraggio attiva, liberando il chip ricevitore GPS e riducendo il consumo della batteria.",
+
+    h2Implementation: "2. Implementazione JavaScript Pronta per la Produzione",
+    pImplementation: "Ecco un'implementazione JavaScript affidabile che integra limiti di timeout, prevenzione della cache e gestione completa degli errori:",
+
+    h2Options: "3. Opzioni di Configurazione Principali: PositionOptions",
+    thOption: "Proprietà Opzione",
+    thType: "Tipo",
+    thDefault: "Predefinito",
+    thImpact: "Comportamento e Impatto Tecnico",
+    highAccDesc: "Se impostato su true, indica al sistema operativo mobile di attivare le antenne satellitari GNSS (più energivore) ottenendo una precisione di 3-5 metri. Se impostato su false, accetta la triangolazione Wi-Fi o cellulare.",
+    timeoutDesc: "Durata massima (in millisecondi) concessa al dispositivo per stabilire la posizione prima di generare un codice di errore TIMEOUT (3). Consigliato: da 8.000 a 12.000 ms.",
+    maxAgeDesc: "Età massima accettabile (in millisecondi) di una posizione precedentemente memorizzata nella cache. Impostare su 0 forza una nuova lettura immediata dei sensori.",
+
+    h2Security: "4. Requisiti di Sicurezza e Permissions-Policy",
+    sec1: "Contesti Sicuri (Solo HTTPS): da Chrome 50 e iOS 10, tutti i browser moderni generano immediatamente un'eccezione di sicurezza se la geolocalizzazione viene chiamata da un'origine HTTP non crittografata.",
+    sec2: "Azioni Avviate dall'Utente: la buona pratica prevede di attivare le richieste di permesso tramite clic dell'utente (es. 'Localizzami') anziché eseguirle automaticamente al caricamento della pagina.",
+    sec3: "Permissions-Policy negli Iframe: gli elementi <iframe> incorporati devono dichiarare esplicitamente allow='geolocation' per abilitare l'accesso cross-origin.",
+
+    workedExampleTitle: "Esempio Pratico di Codice: Funzione Geolocation di Produzione",
+    workedExampleIntro: "Usa questo pattern standardizzato per interrogare le coordinate con gestione affidabile degli errori:",
+    workedExampleStep1: "navigator.geolocation.getCurrentPosition(",
+    workedExampleStep2: "  (pos) => console.log('Latitudine:', pos.coords.latitude, 'Precisione:', pos.coords.accuracy),",
+    workedExampleStep3: "  (err) => console.warn('Codice errore:', err.code, err.message),",
+    workedExampleStep4: "  { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }",
+    workedExampleStep5: ");",
+
+    commonMistakesTitle: "Errori Comuni con l'API Geolocation",
+    commonMistakes: [
+      { mistake: "Chiamare getCurrentPosition su HTTP non crittografato", explanation: "Tutti i principali browser rifiutano immediatamente le richieste di geolocalizzazione da siti non HTTPS con un errore PERMISSION_DENIED." },
+      { mistake: "Impostare enableHighAccuracy senza un timeout adeguato", explanation: "Su computer desktop o dispositivi mobili al chiuso senza visibilità dei satelliti, le richieste ad alta precisione possono bloccarsi indefinitamente se timeout non viene specificato." },
+      { mistake: "Omettere la callback di gestione degli errori", explanation: "Se l'utente nega il permesso o i servizi di localizzazione sono disattivati, un'eccezione non gestita può interrompere l'esecuzione degli script circostanti." }
+    ],
+
+    faqs: [
+      { question: "Perché il browser chiede la mia posizione a ogni visita?", answer: "I browser memorizzano i permessi per dominio (origine). Se navighi in modalità incognito o cancelli le impostazioni del sito, il browser deve richiedere nuovamente l'autorizzazione alle visite successive." },
+      { question: "Qual è la differenza tra enableHighAccuracy true e false?", answer: "Impostare enableHighAccuracy su true forza il dispositivo ad attivare i chip satellitari GPS, raggiungendo una precisione di 3-5 metri a fronte di un maggiore consumo di batteria. Impostarlo su false si affida ai database Wi-Fi e delle celle telefoniche a basso consumo." },
+      { question: "Un sito web può accedere alla mia posizione in background senza chiedere?", answer: "No. L'API W3C Geolocation è strettamente protetta dai meccanismi di autorizzazione del browser. Un sito non può interrogare la tua posizione senza consenso esplicito." }
+    ],
+
+    nextStepsTitle: "Prossimi Passi e Strumenti per Sviluppatori",
+    nextSteps: [
+      { title: "Testa la Precisione GPS dal Vivo", href: "/tools/gps-accuracy/", desc: "Verifica in tempo reale il raggio di precisione, la direzione e la telemetria dei sensori nel browser." },
+      { title: "Privacy e Sicurezza GPS", href: "/guides/gps-privacy-and-security/", desc: "Scopri come i sistemi operativi moderni gestiscono e proteggono i permessi di localizzazione." },
+      { title: "Scopri Come Funziona il GPS", href: "/guides/how-gps-location-works/", desc: "Esplora costellazioni satellitari, orologi atomici e fisica della trilaterazione." }
+    ],
+
+    callout2Badge: "🧭 Conversione Coordinate",
+    callout2Title: "Converti i Gradi Decimali dell'API Geolocation",
+    callout2Desc: "Converti facilmente i valori decimali restituiti da navigator.geolocation in Gradi, Minuti, Secondi (DMS) o in coordinate UTM (Universal Transverse Mercator).",
+    callout2Btn: "Apri Convertitore →",
+    connectedTitle: "🔗 Guide e Strumenti Correlati",
+    tool1Title: "Monitor Precisione GPS",
+    tool1Desc: "Tester precisione in tempo reale",
+    tool2Title: "Guida Posizioni Simulate",
+    tool2Desc: "Simulazione sensori DevTools",
+    tool3Title: "Come Funziona il GPS",
+    tool3Desc: "Fisica satellitare di base",
+    tool4Title: "Correggi Posizione Errata",
+    tool4Desc: "Procedure di risoluzione"
+  },
+  ja: {
+    title: "HTML5 Geolocation API ガイド：JavaScript 測位 | MyLocationLab",
+    description: "要約：HTML5 Geolocation API を使うと、ユーザーの明確な許可を得た上で navigator.geolocation から GPS・Wi-Fi・IP 測位情報を取得できます。",
+    h1: "HTML5 Geolocation API：Web開発者・ユーザー向け完全ガイド",
+    subtitle: "navigator.geolocation、高精度 GNSS 測位、エラーハンドリング、権限委譲、Permissions-Policy ヘッダーの技術解説。",
+    
+    inShort: "要約：W3C HTML5 Geolocation API は、Webアプリケーションが navigator.geolocation を通じて端末の測位ハードウェアへプログラム的にアクセスするための標準仕様です。ユーザーの同意のもと getCurrentPosition や watchPosition を実行することで、高精度な緯度・経度・高度・速度・精度円をブラウザ上で直接取得できます。",
+
+    takeawaysTitle: "重要ポイント",
+    takeaways: [
+      "位置情報リクエストには、ブラウザのプロンプトを通じたユーザーの明示的な許可（1回限りまたは永続）が必要です。",
+      "HTTPS が必須です。暗号化されていない HTTP 接続ではブラウザが navigator.geolocation をブロックします。",
+      "enableHighAccuracy: true を指定すると、粗い Wi-Fi 測位ではなく GNSS 衛星チップを使用するようモバイル端末に指示します。",
+      "座標はブラウザのクライアント側で計算され、明示的な操作なしに第三者へ送信されることはありません。",
+      "診断用の精度モニターで、センサーのテレメトリやエラーコードをリアルタイムにテストできます。"
+    ],
+
+    p1: "W3C Geolocation API は、デスクトップ PC・スマートフォン・タブレット間で物理的な位置データを取得する方法を標準化します。ブラウザのセンサーリクエストと衛星テレメトリの違いについては、<a href='/guides/how-gps-location-works/'>GPS 測位の仕組み</a>のガイドをご覧ください。",
+    p2: "位置情報を活用した UI の構築やブラウザ挙動の検証では、権限モデルとプライバシー境界の理解が欠かせません。サーバー保存なしで座標を扱う方法は<a href='/privacy/'>クライアント側プライバシーポリシー</a>で確認でき、より詳しいセキュリティ解説は<a href='/guides/gps-privacy-and-security/'>GPS プライバシーとセキュリティ</a>で読めます。実際のハードウェア精度は<a href='/tools/gps-accuracy/'>GPS 精度チェッカー</a>で確認でき、ネットワーク参照とセンサー測位の違いは<a href='/comparisons/gps-vs-ip-location/'>GPS vs IP 位置情報の比較</a>で確認できます。",
+
+    calloutBadge: "💻 リアルタイム API テスト",
+    calloutTitle: "ブラウザの Geolocation レスポンスを検査",
+    calloutDesc: "ライブで navigator.geolocation を呼び出し、GeolocationPosition の座標・速度・方角・高度・タイムスタンプを確認します。",
+    calloutBtn: "Geolocation API をテスト →",
+
+    h2Architecture: "1. コアアーキテクチャと API メソッド",
+    pArchitecture: "W3C Geolocation 仕様は、グローバルな navigator.geolocation オブジェクト配下に3つの主要メソッドを提供します：",
+    step1Title: "navigator.geolocation.getCurrentPosition(success, error, options)",
+    step1Desc: "端末の現在座標のスナップショットを1回取得します。成功時は GeolocationPosition、拒否やタイムアウト時は GeolocationPositionError を返します。",
+    step2Title: "navigator.geolocation.watchPosition(success, error, options)",
+    step2Desc: "端末の物理座標が変化するたびに発火する非同期コールバックを登録します。一意の数値 watchId を返します。",
+    step3Title: "navigator.geolocation.clearWatch(watchId)",
+    step3Desc: "実行中の監視処理を停止して GPS 受信チップを解放し、端末のバッテリー消費を抑えます。",
+
+    h2Implementation: "2. 本番環境向け JavaScript 実装例",
+    pImplementation: "タイムアウト上限、キャッシュ防止、包括的なエラーハンドリングを組み込んだ堅牢な JavaScript 実装例です：",
+
+    h2Options: "3. 主な設定オプション：PositionOptions",
+    thOption: "オプション項目",
+    thType: "型",
+    thDefault: "デフォルト",
+    thImpact: "挙動と技術的な影響",
+    highAccDesc: "true の場合、バッテリー消費の大きい GNSS 衛星アンテナを有効化するようモバイル OS に指示し、3〜5メートルの精度を目指します。false の場合は Wi-Fi や基地局の三角測量を利用します。",
+    timeoutDesc: "TIMEOUT エラーコード（3）を返すまでに測位完了を待つ最大時間（ミリ秒）です。推奨値は 8,000〜12,000 ms です。",
+    maxAgeDesc: "キャッシュ済みの座標を受け入れる最大経過時間（ミリ秒）です。0 を指定すると、常に最新のセンサー読み取りを強制します。",
+
+    h2Security: "4. セキュリティと Permissions-Policy 要件",
+    sec1: "セキュアコンテキスト（HTTPS 必須）：Chrome 50 および iOS 10 以降、すべての主要ブラウザは暗号化されていない HTTP オリジンからの位置情報呼び出しを即座にブロックします。",
+    sec2: "ユーザー操作起点での実行：ページ読み込み時に自動実行するのではなく、「現在地を取得」などのクリック操作から許可プロンプトを表示するのがベストプラクティスです。",
+    sec3: "iframe の Permissions-Policy：埋め込み <iframe> 要素でクロスオリジンからアクセスする場合は、allow='geolocation' を明示的に宣言する必要があります。",
+
+    workedExampleTitle: "実践コード例：本番向け Geolocation 関数",
+    workedExampleIntro: "適切なフォールバックを備えて座標を取得するための標準パターンです：",
+    workedExampleStep1: "navigator.geolocation.getCurrentPosition(",
+    workedExampleStep2: "  (pos) => console.log('緯度:', pos.coords.latitude, '精度:', pos.coords.accuracy),",
+    workedExampleStep3: "  (err) => console.warn('エラーコード:', err.code, err.message),",
+    workedExampleStep4: "  { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }",
+    workedExampleStep5: ");",
+
+    commonMistakesTitle: "Geolocation API でよくある失敗",
+    commonMistakes: [
+      { mistake: "通常の HTTP 接続で getCurrentPosition を呼び出す", explanation: "すべての主要ブラウザは HTTPS 以外のサイトからの位置情報リクエストを PERMISSION_DENIED エラーで即座に拒否します。" },
+      { mistake: "適切な timeout なしで enableHighAccuracy を有効にする", explanation: "衛星が見えないデスクトップ環境や屋内では、timeout を指定しないと高精度リクエストがいつまでも応答待ちで停止する場合があります。" },
+      { mistake: "エラーコールバックを省略する", explanation: "ユーザーが許可を拒否したり位置情報サービスが無効だったりすると、未処理エラーによって周辺スクリプトの実行が止まる恐れがあります。" }
+    ],
+
+    faqs: [
+      { question: "アクセスするたびに位置情報の許可を求められるのはなぜですか？", answer: "ブラウザはドメイン（オリジン）ごとに許可を保存します。シークレットモードで閲覧している場合やサイトデータを消去した場合は、次回のアクセス時に再び許可が必要になります。" },
+      { question: "enableHighAccuracy の true と false の違いは何ですか？", answer: "true にすると GPS 衛星チップが起動し、バッテリー消費は増えますが 3〜5メートル程度の精度が得られます。false にすると省電力な Wi-Fi や携帯基地局のデータベースを利用します。" },
+      { question: "Webサイトが確認なしでバックグラウンドから位置情報を取得できますか？", answer: "いいえ。W3C Geolocation API はブラウザの権限境界によって厳格に保護されています。ユーザーの明示的な同意なしに位置を照会することはできません。" }
+    ],
+
+    nextStepsTitle: "次のステップと開発者ツール",
+    nextSteps: [
+      { title: "リアルタイム GPS 精度テスト", href: "/tools/gps-accuracy/", desc: "ブラウザ上で精度半径・方角・センサーのテレメトリを確認します。" },
+      { title: "GPS プライバシーとセキュリティ", href: "/guides/gps-privacy-and-security/", desc: "最新の OS が位置情報の権限をどのように管理・保護しているかを学びます。" },
+      { title: "GPS の仕組みを理解する", href: "/guides/how-gps-location-works/", desc: "衛星コンステレーション、原子時計、三辺測量の物理原理を解説します。" }
+    ],
+
+    callout2Badge: "🧭 座標変換",
+    callout2Title: "Geolocation API の十進度座標を変換",
+    callout2Desc: "navigator.geolocation が返す十進度の出力を、度分秒（DMS）やユニバーサル横メルカトル図法（UTM）へ簡単に変換できます。",
+    callout2Btn: "変換ツールを開く →",
+    connectedTitle: "🔗 関連ガイドとテストツール",
+    tool1Title: "GPS 精度モニター",
+    tool1Desc: "リアルタイム精度テスト",
+    tool2Title: "位置情報モックガイド",
+    tool2Desc: "DevTools センサーシミュレーション",
+    tool3Title: "GPS の仕組み",
+    tool3Desc: "衛星測位の基礎原理",
+    tool4Title: "誤った位置情報の修正",
+    tool4Desc: "トラブルシューティング手順"
+  },
+  ru: {
+    title: "Руководство по HTML5 Geolocation API: JavaScript | MyLocationLab",
+    description: "Коротко: HTML5 Geolocation API позволяет браузерам запрашивать координаты через GPS, Wi-Fi и IP с помощью navigator.geolocation только с разрешения пользователя.",
+    h1: "HTML5 Geolocation API: Полное руководство для разработчиков и пользователей",
+    subtitle: "Подробный разбор navigator.geolocation, высокоточных GNSS-запросов, обработки ошибок, делегирования разрешений и заголовков Permissions-Policy.",
+    
+    inShort: "Коротко: W3C HTML5 Geolocation API предоставляет веб-приложениям программный доступ к аппаратным средствам позиционирования устройства через navigator.geolocation. Вызывая getCurrentPosition или watchPosition с согласия пользователя, веб-приложение получает широту, долготу, высоту, скорость и радиус точности прямо в браузере.",
+
+    takeawaysTitle: "Ключевые выводы",
+    takeaways: [
+      "Запросы геолокации требуют явного одноразового или постоянного разрешения пользователя через запрос браузера.",
+      "HTTPS строго обязателен: браузеры блокируют navigator.geolocation на незашифрованных HTTP-соединениях.",
+      "Параметр enableHighAccuracy: true указывает мобильным устройствам задействовать спутниковые чипы GNSS вместо приблизительного Wi-Fi.",
+      "Координаты вычисляются локально в браузере и никогда не передаются третьим лицам без вашей явной команды.",
+      "Вы можете в реальном времени проверить телеметрию датчиков и коды ошибок с помощью нашего монитора точности."
+    ],
+
+    p1: "W3C Geolocation API стандартизирует получение данных о физическом местоположении в современных браузерах на настольных ПК, смартфонах и планшетах. Узнайте, чем запросы датчиков браузера отличаются от спутниковой телеметрии, в нашем руководстве <a href='/guides/how-gps-location-works/'>как работает GPS-позиционирование</a>.",
+    p2: "При создании интерфейсов с поддержкой геолокации или проверке поведения браузера разработчики должны учитывать модели разрешений и границы конфиденциальности. Ознакомьтесь с нашей <a href='/privacy/'>политикой конфиденциальности на стороне клиента</a>, чтобы увидеть, как обрабатывать координаты без хранения на сервере, или прочитайте подробный разбор <a href='/guides/gps-privacy-and-security/'>конфиденциальности и безопасности GPS</a>. Вы можете проверить реальную точность оборудования в <a href='/tools/gps-accuracy/'>инструменте проверки точности GPS</a> или сравнить сетевое и спутниковое определение в обзоре <a href='/comparisons/gps-vs-ip-location/'>GPS против геолокации по IP</a>.",
+
+    calloutBadge: "💻 Тест API в реальном времени",
+    calloutTitle: "Проверьте ответ Geolocation API вашего браузера",
+    calloutDesc: "Выполните живой вызов navigator.geolocation, чтобы увидеть полный объект GeolocationPosition с координатами, скоростью, курсом, высотой и меткой времени.",
+    calloutBtn: "Тестировать Geolocation API →",
+
+    h2Architecture: "1. Базовая архитектура и методы API",
+    pArchitecture: "Спецификация W3C Geolocation предоставляет три основных метода в глобальном объекте navigator.geolocation:",
+    step1Title: "navigator.geolocation.getCurrentPosition(success, error, options)",
+    step1Desc: "Запрашивает разовый снимок текущих координат устройства. Возвращает объект GeolocationPosition при успехе или GeolocationPositionError при отказе либо истечении времени ожидания.",
+    step2Title: "navigator.geolocation.watchPosition(success, error, options)",
+    step2Desc: "Регистрирует асинхронный обработчик обратного вызова, срабатывающий при каждом изменении физических координат устройства. Возвращает уникальный числовой watchId.",
+    step3Title: "navigator.geolocation.clearWatch(watchId)",
+    step3Desc: "Останавливает активное отслеживание, освобождая GPS-приемник и снижая расход заряда батареи.",
+
+    h2Implementation: "2. Готовая к продакшену реализация на JavaScript",
+    pImplementation: "Ниже приведена надежная реализация на JavaScript с ограничением времени ожидания, запретом кэширования и полной обработкой ошибок:",
+
+    h2Options: "3. Основные параметры конфигурации: PositionOptions",
+    thOption: "Свойство параметра",
+    thType: "Тип",
+    thDefault: "По умолчанию",
+    thImpact: "Поведение и техническое влияние",
+    highAccDesc: "При значении true указывает мобильной ОС включить энергоемкие спутниковые антенны GNSS, обеспечивая точность 3–5 метров. При значении false используется триангуляция по Wi-Fi или сотовым вышкам.",
+    timeoutDesc: "Максимальное время (в миллисекундах), отведенное устройству на определение позиции до возникновения ошибки TIMEOUT (3). Рекомендуется: от 8 000 до 12 000 мс.",
+    maxAgeDesc: "Допустимый возраст (в миллисекундах) ранее кэшированных координат. Значение 0 принудительно запрашивает свежие показания датчиков.",
+
+    h2Security: "4. Требования безопасности и Permissions-Policy",
+    sec1: "Безопасные контексты (только HTTPS): начиная с Chrome 50 и iOS 10, все современные браузеры немедленно отклоняют вызов геолокации с незашифрованного HTTP-источника.",
+    sec2: "Действие пользователя: рекомендуется запрашивать разрешение после явного клика (например, 'Определить меня'), а не автоматически при загрузке страницы.",
+    sec3: "Политика разрешений для iframe: встроенные элементы <iframe> должны явно указывать allow='geolocation' для кросс-доменного доступа.",
+
+    workedExampleTitle: "Пример кода: рабочая функция геолокации",
+    workedExampleIntro: "Используйте этот стандартный шаблон для запроса координат с корректной обработкой отказов:",
+    workedExampleStep1: "navigator.geolocation.getCurrentPosition(",
+    workedExampleStep2: "  (pos) => console.log('Широта:', pos.coords.latitude, 'Точность:', pos.coords.accuracy),",
+    workedExampleStep3: "  (err) => console.warn('Код ошибки:', err.code, err.message),",
+    workedExampleStep4: "  { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }",
+    workedExampleStep5: ");",
+
+    commonMistakesTitle: "Распространенные ошибки при работе с Geolocation API",
+    commonMistakes: [
+      { mistake: "Вызов getCurrentPosition по незащищенному HTTP", explanation: "Все основные браузеры немедленно отклоняют запросы геолокации с не-HTTPS сайтов с ошибкой PERMISSION_DENIED." },
+      { mistake: "Использование enableHighAccuracy без разумного timeout", explanation: "На настольных ПК или в помещениях без видимости спутников высокоточный запрос может зависнуть на неопределенное время, если не задан timeout." },
+      { mistake: "Отсутствие обработчика ошибок", explanation: "Если пользователь откажет в доступе или службы геолокации отключены, необработанная ошибка может нарушить выполнение скрипта." }
+    ],
+
+    faqs: [
+      { question: "Почему браузер запрашивает мое местоположение при каждом визите?", answer: "Браузеры хранят разрешения по домену (источнику). Если вы открываете сайт в режиме инкогнито или очищаете настройки сайта, разрешение придется выдавать заново." },
+      { question: "В чем разница между enableHighAccuracy true и false?", answer: "Значение true включает спутниковый GPS-приемник (точность 3–5 метров при повышенном расходе батареи). Значение false использует энергоэффективные базы Wi-Fi и сотовых вышек." },
+      { question: "Может ли сайт незаметно получить мое местоположение в фоновом режиме?", answer: "Нет. W3C Geolocation API строго защищен системой разрешений браузера. Сайт не может запросить вашу позицию без явного согласия." }
+    ],
+
+    nextStepsTitle: "Следующие шаги и инструменты разработчика",
+    nextSteps: [
+      { title: "Проверить точность GPS в реальном времени", href: "/tools/gps-accuracy/", desc: "Проверьте радиус точности, курс и телеметрию датчиков прямо в браузере." },
+      { title: "Конфиденциальность и безопасность GPS", href: "/guides/gps-privacy-and-security/", desc: "Узнайте, как современные ОС управляют разрешениями геолокации и защищают их." },
+      { title: "Как работает GPS", href: "/guides/how-gps-location-works/", desc: "Разберитесь в спутниковых группировках, атомных часах и принципе трилатерации." }
+    ],
+
+    callout2Badge: "🧭 Преобразование координат",
+    callout2Title: "Конвертируйте десятичные градусы из API",
+    callout2Desc: "Легко переводите десятичные значения из navigator.geolocation в градусы, минуты и секунды (DMS) или в координаты UTM.",
+    callout2Btn: "Открыть конвертер →",
+    connectedTitle: "🔗 Связанные руководства и инструменты",
+    tool1Title: "Монитор точности GPS",
+    tool1Desc: "Проверка точности в реальном времени",
+    tool2Title: "Гид по подмене геолокации",
+    tool2Desc: "Симуляция датчиков в DevTools",
+    tool3Title: "Как работает GPS",
+    tool3Desc: "Основы спутниковой навигации",
+    tool4Title: "Исправить неверную локацию",
+    tool4Desc: "Пошаговая диагностика"
   }
 };
 
@@ -677,7 +956,7 @@ const c = translations[lang] || translations.en;
   h1={c.h1}
   subtitle={c.subtitle}
   section="guides"
-  sectionLabel={lang === 'es' ? 'Guías Prácticas' : lang === 'fr' ? 'Guides Pratiques' : lang === 'de' ? 'Praxis-Leitfäden' : lang === 'pt' ? 'Guias Práticos' : lang === 'hi' ? 'मार्गदर्शिका' : lang === 'id' ? 'Panduan Praktis' : 'Practical Guides'}
+  sectionLabel={lang === 'es' ? 'Guías Prácticas' : lang === 'fr' ? 'Guides Pratiques' : lang === 'de' ? 'Praxis-Leitfäden' : lang === 'pt' ? 'Guias Práticos' : lang === 'hi' ? 'मार्गदर्शिका' : lang === 'id' ? 'Panduan Praktis' : lang === 'it' ? 'Guide Pratiche' : lang === 'ja' ? '実践ガイド' : lang === 'ru' ? 'Практические руководства' : 'Practical Guides'}
   readTime="8 min"
   publishDate="2026-09-15"
   modifiedDate="2026-09-22"

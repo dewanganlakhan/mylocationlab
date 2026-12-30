@@ -558,6 +558,240 @@ const translations: Record<string, any> = {
     tool3Desc: "Pencarian alamat langsung",
     tool4Title: "Pahami Lintang Bujur",
     tool4Desc: "Dasar sistem koordinat"
+  },
+  it: {
+    title: "Geocodifica vs Geocodifica Inversa: Differenze | MyLocationLab",
+    description: "In breve: la geocodifica diretta converte gli indirizzi in coordinate (da testo a numeri), mentre quella inversa traduce le coordinate GPS grezze in indirizzi stradali leggibili.",
+    h1: "Geocodifica Diretta vs. Geocodifica Inversa: Qual È la Differenza?",
+    subtitle: "Un'analisi architetturale della traduzione geospaziale: convertire indirizzi umani in coordinate leggibili dalle macchine e viceversa.",
+    
+    inShort: "In breve: la geocodifica diretta traduce indirizzi leggibili dall'uomo (come '1600 Pennsylvania Avenue') in coordinate numeriche (latitudine e longitudine) tramite normalizzazione del testo e gazetteer spaziali. La geocodifica inversa fa esattamente l'opposto, riconvertendo coordinate GPS grezze in un indirizzo stradale strutturato e codice postale mediante alberi R spaziali e interpolazione stradale.",
+
+    p1: "I computer comprendono la Terra attraverso vettori numerici in virgola mobile: latitudine e longitudine. Gli esseri umani comprendono la Terra attraverso nomi di luogo semantici: vie, numeri civici, città e codici postali. Il nostro <a href='/tools/geocoding/'>Geocodificatore Diretto</a> e lo strumento di <a href='/tools/reverse-geocoding/'>Geocodifica Inversa</a> fungono da ponti matematici tra queste due rappresentazioni.",
+    p2: "Comprendere la distinzione è fondamentale per l'ingegneria spaziale: mentre la traduzione diretta analizza l'ambiguità del testo, la ricerca inversa risolve la prossimità geometrica spaziale. Ad esempio, se devi rilevare l'indirizzo stradale della tua posizione fisica attuale, puoi controllare la pagina <a href='/address/'>Il Mio Indirizzo</a> oppure cercare le coordinate con il nostro <a href='/tools/address-finder/'>Trova Indirizzo</a>. Per le basi terminologiche, consulta le voci del glossario su <a href='/glossary/#geocoding'>geocodifica</a> e <a href='/glossary/#reverse-geocoding'>geocodifica inversa</a>.",
+
+    calloutBadge: "🔄 Strumento di Traduzione Live",
+    calloutTitle: "Prova Subito la Geocodifica Inversa",
+    calloutDesc: "Converti in tempo reale le tue coordinate GPS attuali in un indirizzo stradale formattato, codice postale e distretto amministrativo.",
+    calloutBtn: "Prova il Geocodificatore Inverso →",
+
+    matrixHeading: "Matrice di Confronto Diretto",
+    thFeature: "Caratteristica",
+    thForward: "Geocodifica Diretta",
+    thReverse: "Geocodifica Inversa",
+    row1: ["Input", "Indirizzo stradale testuale o nome di luogo (es. '1600 Pennsylvania Ave')", "Coppia di coordinate geografiche (es. 38.8977, -77.0365)"],
+    row2: ["Output", "Latitudine, longitudine, riquadro di delimitazione (bounding box), punteggio di affidabilità", "Indirizzo stradale strutturato (numero civico, via, città, CAP, Paese)"],
+    row3: ["Algoritmo Principale", "Normalizzazione del testo, corrispondenza fonetica fuzzy, parsing dell'indirizzo", "Ricerca spaziale k-nearest neighbor (k-NN), test di appartenenza al poligono (PIP)"],
+    row4: ["Sfida di Ambiguità", "Nomi di vie duplicati in città diverse, errori di battitura", "Coordinate rurali lontane dai vettori stradali registrati, coordinate in mare aperto"],
+    row5: ["Strumento Interattivo", "Geocodificatore Diretto", "Geocodificatore Inverso e Trova Indirizzo"],
+
+    h2Forward: "Come Funziona la Geocodifica Diretta (Testo → Coordinate)",
+    pForward: "La geocodifica diretta è essenzialmente un motore di ricerca spaziale avanzato:",
+    step1Title: "Tokenizzazione e Parsing dell'Indirizzo",
+    step1Desc: "La stringa di input viene suddivisa in token per separare numeri civici, nomi delle vie, tipi di via ('Avenue', 'Blvd') e confini amministrativi.",
+    step2Title: "Consultazione dell'Indice Gazetteer",
+    step2Desc: "I token analizzati vengono confrontati con un database geospaziale indicizzato (come OpenStreetMap Nominatim o GeoNames).",
+    step3Title: "Interpolazione dei Vettori Stradali",
+    step3Desc: "Se uno specifico numero civico non è rilevato singolarmente, il geocodificatore interpola la sua posizione lungo il vettore stradale tra gli intervalli di numeri noti agli incroci.",
+
+    h2Reverse: "Come Funziona la Geocodifica Inversa (Coordinate → Indirizzo)",
+    pReverse: "La geocodifica inversa esegue query di geometria spaziale:",
+    revBullet1: "Indicizzazione Spaziale (R-Tree e Geohash): milioni di tracciati stradali e poligoni dei confini amministrativi sono archiviati in strutture dati R-tree multidimensionali.",
+    revBullet2: "Ricerca della Strada Più Vicina (k-NN): il database cerca il segmento stradale più prossimo al punto definito dalle coordinate della query.",
+    revBullet3: "Ray Casting Point-in-Polygon (PIP): il sistema determina quali poligoni amministrativi (confini comunali, codici postali, confini regionali o statali) racchiudono il punto.",
+
+    h2Scenarios: "Verdetto per Scenario",
+    scenarios: [
+      { scenario: "Checkout E-Commerce e Consegne", verdict: "Usa la Geocodifica Diretta", desc: "Valida gli indirizzi di spedizione inseriti dall'utente e calcola i vettori di distanza per la spedizione." },
+      { scenario: "Autisti di Rideshare e Food Delivery", verdict: "Usa la Geocodifica Inversa", desc: "Converte in tempo reale i segnali GPS dello smartphone dell'autista in nomi di vie visibili e punti di ritiro." },
+      { scenario: "Centrale di Emergenza 911", verdict: "Integrazione Doppia", desc: "Esegue la geocodifica inversa di celle telefoniche/GPS per localizzare chi chiama, poi la geocodifica diretta verso le destinazioni ospedaliere." },
+      { scenario: "Tracciamento Asset e Geofencing", verdict: "Usa la Geocodifica Inversa", desc: "Registra la posizione dei container come indirizzi di magazzini o porti verificabili dalle persone." }
+    ],
+
+    h2Myths: "Miti vs. Realtà",
+    myths: [
+      { myth: "Mito: la geocodifica inversa è una semplice ricerca in un foglio di calcolo.", fact: "Realtà: le coordinate sono numeri continui in virgola mobile. I server devono eseguire ray casting point-in-polygon e attraversamenti spaziali k-NN su gigabyte di vettori stradali." },
+      { myth: "Mito: la geocodifica è sempre precisa al 100% fino alla porta d'ingresso.", fact: "Realtà: a meno che non siano rilevate le impronte catastali dei tetti degli edifici, i geocodificatori interpolano linearmente i numeri civici lungo la mezzeria stradale, con uno scarto possibile di 10-30 metri." }
+    ],
+
+    faqs: [
+      { question: "Perché la geocodifica inversa restituisce talvolta il numero civico sbagliato?", answer: "La maggior parte delle mappe globali non include il poligono di ogni singola abitazione. I geocodificatori stimano invece i numeri tramite interpolazione tra gli incroci stradali, che può risultare imprecisa in tratti curvi o lotti irregolari." },
+      { question: "Quale servizio di geocodifica alimenta MyLocationLab?", answer: "MyLocationLab interroga OpenStreetMap Nominatim per la risoluzione degli indirizzi. Le coordinate vengono trasmesse esclusivamente per risolvere la stringa dell'indirizzo e non vengono mai archiviate né registrate." },
+      { question: "La geocodifica inversa può funzionare completamente offline?", answer: "Sì, ma richiede l'archiviazione locale sul dispositivo dei file dei confini spaziali e degli shapefile stradali, che in genere occupano centinaia di megabyte di dati vettoriali." }
+    ],
+
+    nextStepsTitle: "Prossimi Passi",
+    nextSteps: [
+      { title: "Testa la Geocodifica Inversa", href: "/tools/reverse-geocoding/", desc: "Converti le tue coordinate GPS live in un indirizzo stradale con dettagli amministrativi." },
+      { title: "Prova il Trova Indirizzo", href: "/tools/address-finder/", desc: "Cerca qualsiasi indirizzo nel mondo e risolvi il relativo bounding box e le coordinate." },
+      { title: "Apri il Geocodificatore Diretto", href: "/tools/geocoding/", desc: "Inserisci nomi di vie o punti di interesse per esaminarne latitudine e longitudine geodetiche." }
+    ],
+
+    connectedGuides: "🔗 Strumenti e Guide Correlati alla Geocodifica",
+    tool1Title: "Geocodificatore Diretto",
+    tool1Desc: "Da indirizzo a coordinate",
+    tool2Title: "Geocodificatore Inverso",
+    tool2Desc: "Da coordinate a indirizzo",
+    tool3Title: "Trova Indirizzo",
+    tool3Desc: "Ricerca indirizzo in tempo reale",
+    tool4Title: "Latitudine e Longitudine",
+    tool4Desc: "Fondamenti delle coordinate"
+  },
+  ja: {
+    title: "ジオコーディング vs 逆ジオコーディングの違い | MyLocationLab",
+    description: "要するに：正ジオコーディングは住所を座標に変換し（テキストから数値へ）、逆ジオコーディングは生のGPS座標を人間が読める通り住所へ変換します。",
+    h1: "正ジオコーディング vs. 逆ジオコーディング：違いとは？",
+    subtitle: "地理空間変換のアーキテクチャ解説：人間の住所と機械の座標を相互に変換する仕組み。",
+    
+    inShort: "要するに：正ジオコーディングは、人間が読める住所（「1600 Pennsylvania Avenue」など）を、テキスト正規化と空間地名辞典（ガゼッティア）を用いて数値座標（緯度・経度）に変換します。逆ジオコーディングはその正反対で、空間R木と道路補間を使用して生のGPS座標を構造化された通り住所と郵便番号に戻します。",
+
+    p1: "コンピューターは浮動小数点数の数値ベクトル（緯度と経度）で地球を認識します。一方、人間は通り名、番地、都市、郵便番号といった意味的な地名で地球を認識します。当サイトの<a href='/tools/geocoding/'>正ジオコーダー</a>と<a href='/tools/reverse-geocoding/'>逆ジオコーディングツール</a>は、これら2つの表現をつなぐ数学的な架け橋として機能します。",
+    p2: "空間エンジニアリングにおいてこの違いを理解することは不可欠です。正変換がテキストの曖昧さを解析するのに対し、逆引きは空間的な幾何学的近接性を解決します。たとえば現在の物理的な位置の通り住所を調べる場合は、<a href='/address/'>現在地住所ページ</a>を確認するか、<a href='/tools/address-finder/'>住所ファインダー</a>で座標を検索できます。用語の基礎については、用語集の<a href='/glossary/#geocoding'>ジオコーディング</a>および<a href='/glossary/#reverse-geocoding'>逆ジオコーディング</a>をご覧ください。",
+
+    calloutBadge: "🔄 リアルタイム変換ツール",
+    calloutTitle: "今すぐ逆ジオコーディングを試す",
+    calloutDesc: "現在のGPS座標を、整形された通り住所、郵便番号、行政区分へリアルタイムで変換します。",
+    calloutBtn: "逆ジオコーダーを試す →",
+
+    matrixHeading: "直接比較マトリックス",
+    thFeature: "項目",
+    thForward: "正ジオコーディング",
+    thReverse: "逆ジオコーディング",
+    row1: ["入力", "テキスト形式の通り住所または地名（例：「1600 Pennsylvania Ave」）", "地理座標ペア（例：38.8977, -77.0365）"],
+    row2: ["出力", "緯度、経度、バウンディングボックス、信頼度スコア", "構造化された通り住所（番地、道路名、市区町村、郵便番号、国）"],
+    row3: ["主要アルゴリズム", "テキスト正規化、音声的ファジーマッチング、住所パース", "空間k近傍法（k-NN）検索、ポリゴン内包判定"],
+    row4: ["曖昧さの課題", "異なる都市の同名道路、スペルミス", "登録道路ベクトルから離れた農村部の座標、海上の座標"],
+    row5: ["インタラクティブツール", "正ジオコーダー", "逆ジオコーダー＆住所ファインダー"],
+
+    h2Forward: "正ジオコーディングの仕組み（テキスト → 座標）",
+    pForward: "正ジオコーディングは本質的に高度な空間検索エンジンです：",
+    step1Title: "トークン化と住所パース",
+    step1Desc: "入力文字列をトークンに分割し、番地、通り名、道路種別（「Avenue」「Blvd」など）、行政境界を分離します。",
+    step2Title: "ガゼッティアインデックス検索",
+    step2Desc: "解析されたトークンを、OpenStreetMap Nominatim や GeoNames などのインデックス化された地理空間データベースと照合します。",
+    step3Title: "道路ベクトル補間",
+    step3Desc: "特定の番地が個別に測量されていない場合、ジオコーダーは既知の交差点番地範囲の間で道路ベクトル上の位置を補間します。",
+
+    h2Reverse: "逆ジオコーディングの仕組み（座標 → 住所）",
+    pReverse: "逆ジオコーディングは空間幾何クエリを実行します：",
+    revBullet1: "空間インデックス（R木・ジオハッシュ）：数百万本の道路ラインと行政境界ポリゴンが多次元R木データ構造に格納されています。",
+    revBullet2: "最近傍道路（k-NN）検索：データベースはクエリ座標点に最も近い道路線分を検索します。",
+    revBullet3: "点内包判定（PIP）レイキャスティング：座標点を囲む行政ポリゴン（市区町村の境界、郵便番号、州・都道府県境）を特定します。",
+
+    h2Scenarios: "シナリオ別の最適解",
+    scenarios: [
+      { scenario: "EC決済・配送", verdict: "正ジオコーディングを使用", desc: "ユーザーが入力した配送先住所を検証し、配送距離ベクトルを算出します。" },
+      { scenario: "配車・フードデリバリー", verdict: "逆ジオコーディングを使用", desc: "ドライバーのスマートフォンのリアルタイムGPS信号を、分かりやすい通り名や乗車地点に変換します。" },
+      { scenario: "緊急通報（911）指令", verdict: "デュアル統合", desc: "基地局・GPS信号を逆ジオコーディングして通報者を特定し、病院への経路を正ジオコーディングで検索します。" },
+      { scenario: "資産追跡・ジオフェンシング", verdict: "逆ジオコーディングを使用", desc: "コンテナの位置情報を、人間が監査可能な倉庫や港の住所として記録します。" }
+    ],
+
+    h2Myths: "誤解 vs. 事実",
+    myths: [
+      { myth: "誤解：逆ジオコーディングは単なる表計算ソフトの検索にすぎない。", fact: "事実：座標は連続的な浮動小数点数です。サーバーは数ギガバイトもの道路ベクトルに対してPIPレイキャスティングと空間k-NN木探索を実行する必要があります。" },
+      { myth: "誤解：ジオコーディングは常に玄関先まで100%正確である。", fact: "事実：地籍上の建物屋根フットプリントが測量されていない限り、ジオコーダーは道路中心線に沿って番地を線形補間するため、10〜30メートルの誤差が生じる場合があります。" }
+    ],
+
+    faqs: [
+      { question: "逆ジオコーディングで間違った番地が返ることがあるのはなぜですか？", answer: "ほとんどのグローバル地図にはすべての建物ポリゴンが登録されていません。代わりに交差点間の住所補間によって番地を推定するため、曲がりくねった道路や不整形な区画では誤差が生じることがあります。" },
+      { question: "MyLocationLabはどのジオコーディングサービスを使用していますか？", answer: "MyLocationLabは住所解決にOpenStreetMap Nominatimを参照しています。座標は住所文字列を取得するためだけに送信され、保存やログ記録は一切行われません。" },
+      { question: "逆ジオコーディングは完全オフラインでも動作しますか？", answer: "はい、ただし端末ストレージにローカルの空間境界ファイルと道路シェープファイルを保存する必要があり、通常は数百メガバイトのベクトルデータが必要になります。" }
+    ],
+
+    nextStepsTitle: "次のステップ",
+    nextSteps: [
+      { title: "逆ジオコーディングをテスト", href: "/tools/reverse-geocoding/", desc: "現在のGPS座標を行政情報付きの通り住所に変換します。" },
+      { title: "住所ファインダーを試す", href: "/tools/address-finder/", desc: "世界中の住所を検索し、バウンディングボックスと座標を取得します。" },
+      { title: "正ジオコーダーを確認", href: "/tools/geocoding/", desc: "通り名やランドマークを入力して測地的な緯度・経度を調べます。" }
+    ],
+
+    connectedGuides: "🔗 関連ツール・ジオコーディングガイド",
+    tool1Title: "正ジオコーダー",
+    tool1Desc: "住所から座標へ",
+    tool2Title: "逆ジオコーダー",
+    tool2Desc: "座標から住所へ",
+    tool3Title: "住所ファインダー",
+    tool3Desc: "リアルタイム住所検索",
+    tool4Title: "緯度と経度の解説",
+    tool4Desc: "座標の基礎知識"
+  },
+  ru: {
+    title: "Геокодирование vs обратное геокодирование: различия | MyLocationLab",
+    description: "Коротко: прямое геокодирование преобразует адреса в координаты (текст в числа), а обратное переводит сырые GPS-координаты в понятные человеку почтовые адреса.",
+    h1: "Прямое vs обратное геокодирование: в чём разница?",
+    subtitle: "Архитектурный разбор геопространственного преобразования: перевод человеческих адресов в машинные координаты и обратно.",
+    
+    inShort: "Коротко: прямое геокодирование переводит читаемые человеком адреса (например, '1600 Pennsylvania Avenue') в числовые координаты (широту и долготу) с помощью нормализации текста и пространственных справочников (газеттиров). Обратное геокодирование делает прямо противоположное, превращая сырые GPS-координаты обратно в структурированный адрес улицы и почтовый индекс с использованием пространственных R-деревьев и интерполяции дорог.",
+
+    p1: "Компьютеры понимают Землю через числовые векторы с плавающей точкой: широту и долготу. Люди понимают Землю через смысловые названия мест: названия улиц, номера домов, города и почтовые индексы. Наш <a href='/tools/geocoding/'>Прямой геокодер</a> и инструмент <a href='/tools/reverse-geocoding/'>Обратного геокодирования</a> служат математическими мостами между этими двумя представлениями.",
+    p2: "Понимание этого различия крайне важно для пространственной инженерии: прямое преобразование устраняет неоднозначность текста, а обратный поиск решает задачу геометрической близости. Например, чтобы определить адрес вашего текущего физического местоположения, откройте страницу <a href='/address/'>Мой адрес</a> или найдите координаты с помощью <a href='/tools/address-finder/'>Поиска адреса</a>. Базовые определения приведены в глоссарии в статьях <a href='/glossary/#geocoding'>геокодирование</a> и <a href='/glossary/#reverse-geocoding'>обратное геокодирование</a>.",
+
+    calloutBadge: "🔄 Инструмент в реальном времени",
+    calloutTitle: "Попробуйте обратное геокодирование прямо сейчас",
+    calloutDesc: "Преобразуйте ваши текущие GPS-координаты в отформатированный адрес улицы, почтовый индекс и административный округ в реальном времени.",
+    calloutBtn: "Попробовать обратный геокодер →",
+
+    matrixHeading: "Сравнительная матрица",
+    thFeature: "Характеристика",
+    thForward: "Прямое геокодирование",
+    thReverse: "Обратное геокодирование",
+    row1: ["Входные данные", "Текстовый адрес улицы или название места (например, '1600 Pennsylvania Ave')", "Пара географических координат (например, 38.8977, -77.0365)"],
+    row2: ["Выходные данные", "Широта, долгота, ограничивающая рамка (bounding box), оценка достоверности", "Структурированный адрес улицы (номер дома, улица, город, индекс, страна)"],
+    row3: ["Основной алгоритм", "Нормализация текста, фонетический нечёткий поиск, парсинг адреса", "Пространственный поиск k ближайших соседей (k-NN), проверка принадлежности полигону"],
+    row4: ["Проблема неоднозначности", "Одинаковые названия улиц в разных городах, опечатки", "Сельские координаты вдали от дорожных векторов, точки в море"],
+    row5: ["Интерактивный инструмент", "Прямой геокодер", "Обратный геокодер и поиск адреса"],
+
+    h2Forward: "Как работает прямое геокодирование (текст → координаты)",
+    pForward: "Прямое геокодирование по сути является продвинутой пространственной поисковой системой:",
+    step1Title: "Токенизация и парсинг адреса",
+    step1Desc: "Входная строка разбивается на токены для выделения номеров, названий улиц, типов улиц ('Avenue', 'Blvd') и административных границ.",
+    step2Title: "Поиск в индексе газеттира",
+    step2Desc: "Выделенные токены сопоставляются с индексированной геопространственной базой данных (такой как OpenStreetMap Nominatim или GeoNames).",
+    step3Title: "Интерполяция по дорожному вектору",
+    step3Desc: "Если конкретный номер дома не нанесён на карту отдельно, геокодер интерполирует его координаты вдоль линии дороги между известными диапазонами номеров на углах.",
+
+    h2Reverse: "Как работает обратное геокодирование (координаты → адрес)",
+    pReverse: "Обратное геокодирование выполняет геометрические пространственные запросы:",
+    revBullet1: "Пространственная индексация (R-деревья и геохеши): миллионы линий дорог и полигонов административных границ хранятся в многомерных структурах данных R-деревьев.",
+    revBullet2: "Поиск ближайшей дороги (k-NN): база данных ищет ближайший отрезок дорожной линии к заданной точке с координатами.",
+    revBullet3: "Трассировка луча точка-в-полигоне (PIP): система определяет, какие административные полигоны (границы города, почтовые индексы, регионы) содержат данную точку.",
+
+    h2Scenarios: "Выбор по сценарию",
+    scenarios: [
+      { scenario: "Оформление заказов и доставка (e-commerce)", verdict: "Используйте прямое геокодирование", desc: "Проверяет введённые пользователем адреса доставки и вычисляет расстояния для расчёта логистики." },
+      { scenario: "Такси и доставка еды", verdict: "Используйте обратное геокодирование", desc: "Преобразует GPS-сигналы смартфона водителя в реальном времени в понятные названия улиц и точки посадки." },
+      { scenario: "Экстренная диспетчерская служба 911", verdict: "Двойная интеграция", desc: "Обратным геокодированием определяет местоположение звонящего по вышкам связи/GPS, а прямым — строит маршрут к больнице." },
+      { scenario: "Отслеживание грузов и геозонирование", verdict: "Используйте обратное геокодирование", desc: "Журналирует позиции контейнеров в виде понятных адресов складов или портов." }
+    ],
+
+    h2Myths: "Мифы vs. реальность",
+    myths: [
+      { myth: "Миф: обратное геокодирование — это простой поиск в таблице.", fact: "Реальность: координаты являются непрерывными числами с плавающей точкой. Серверам приходится выполнять проверку точка-в-полигоне и обход пространственных k-NN деревьев по гигабайтам дорожных векторов." },
+      { myth: "Миф: геокодирование всегда точно на 100% до входной двери.", fact: "Реальность: если кадастровые контуры крыш зданий не нанесены на карту, геокодеры линейно интерполируют номера домов вдоль осевой линии улицы, что может давать погрешность 10–30 метров." }
+    ],
+
+    faqs: [
+      { question: "Почему обратное геокодирование иногда возвращает неверный номер дома?", answer: "На большинстве мировых карт не размечен полигон каждого отдельного дома. Вместо этого геокодеры оценивают номера с помощью адресной интерполяции между перекрёстками, что может приводить к неточностям на извилистых дорогах или нерегулярных участках." },
+      { question: "Какой сервис геокодирования использует MyLocationLab?", answer: "MyLocationLab обращается к OpenStreetMap Nominatim для определения адресов. Координаты передаются исключительно для получения строки адреса и никогда не сохраняются и не журналируются." },
+      { question: "Может ли обратное геокодирование работать полностью офлайн?", answer: "Да, но для этого потребуется хранить локальные файлы пространственных границ и шейп-файлы дорог на устройстве, что обычно занимает сотни мегабайт векторных данных." }
+    ],
+
+    nextStepsTitle: "Следующие шаги",
+    nextSteps: [
+      { title: "Проверить обратное геокодирование", href: "/tools/reverse-geocoding/", desc: "Преобразуйте ваши текущие GPS-координаты в адрес улицы с административными данными." },
+      { title: "Попробовать поиск адреса", href: "/tools/address-finder/", desc: "Найдите любой адрес в мире и определите его ограничивающую рамку и координаты." },
+      { title: "Открыть прямой геокодер", href: "/tools/geocoding/", desc: "Введите название улицы или ориентир, чтобы узнать геодезическую широту и долготу." }
+    ],
+
+    connectedGuides: "🔗 Связанные инструменты и руководства",
+    tool1Title: "Прямой геокодер",
+    tool1Desc: "Адрес в координаты",
+    tool2Title: "Обратный геокодер",
+    tool2Desc: "Координаты в адрес",
+    tool3Title: "Поиск адреса",
+    tool3Desc: "Поиск адреса онлайн",
+    tool4Title: "Широта и долгота",
+    tool4Desc: "Основы координат"
   }
 };
 
@@ -571,7 +805,7 @@ const c = translations[lang] || translations.en;
   h1={c.h1}
   subtitle={c.subtitle}
   section="comparisons"
-  sectionLabel={lang === 'es' ? 'Comparativas Técnicas' : lang === 'fr' ? 'Comparatifs Techniques' : lang === 'de' ? 'Technische Vergleiche' : lang === 'pt' ? 'Comparações Técnicas' : lang === 'hi' ? 'तकनीकी तुलना' : lang === 'id' ? 'Perbandingan Teknis' : 'Technical Comparisons'}
+  sectionLabel={lang === 'es' ? 'Comparativas Técnicas' : lang === 'fr' ? 'Comparatifs Techniques' : lang === 'de' ? 'Technische Vergleiche' : lang === 'pt' ? 'Comparações Técnicas' : lang === 'hi' ? 'तकनीकी तुलना' : lang === 'id' ? 'Perbandingan Teknis' : lang === 'it' ? 'Confronti Tecnici' : lang === 'ja' ? '技術比較' : lang === 'ru' ? 'Технические сравнения' : 'Technical Comparisons'}
   readTime="6 min"
   publishDate="2026-09-15"
   modifiedDate="2026-09-22"

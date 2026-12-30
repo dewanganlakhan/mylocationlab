@@ -377,19 +377,43 @@ const t = translations[lang] || translations.en;
   <script define:vars={{ tData: t }}>
     async function runGeocodeSearch(query) {
       if (!query) { alert(tData.alertEmpty); return; }
+      const list = document.getElementById('gc-list');
+      const container = document.getElementById('gc-results');
+      if (localStorage.getItem('privacy_disable_address_lookup') === 'true') {
+        if (list && container) {
+          list.textContent = '';
+          const msg = document.createElement('p');
+          msg.style.color = 'var(--color-text-tertiary)';
+          msg.textContent = 'Address lookup disabled (Local Privacy Mode). Enable it in Settings to search addresses.';
+          list.appendChild(msg);
+          container.style.display = 'block';
+        }
+        return;
+      }
       try {
-        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&limit=5&addressdetails=1`, {
-          headers: { 'User-Agent': 'MyLocationLab/1.0' }
-        });
-        if (!res.ok) throw new Error('Geocoding service unavailable');
-        const data = await res.json();
-        const list = document.getElementById('gc-list');
-        const container = document.getElementById('gc-results');
+        const docLang = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+        const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+        let data;
+        try {
+          const edgeRes = await fetch(`/api/geocode?q=${encodeURIComponent(query)}&limit=5&lang=${encodeURIComponent(docLang)}`);
+          if (edgeRes.ok) data = await edgeRes.json();
+        } catch {}
+        if (!data && isLocal) {
+          const res = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&q=${encodeURIComponent(query)}&limit=5&addressdetails=1`, {
+            headers: { 'Accept-Language': docLang }
+          });
+          if (!res.ok) throw new Error('Geocoding service unavailable');
+          data = await res.json();
+        }
+        if (!data) throw new Error('Geocoding service unavailable');
         if (!list || !container) return;
 
-        list.innerHTML = '';
+        list.textContent = '';
         if (data.length === 0) {
-          list.innerHTML = `<p style="color: var(--color-text-tertiary);">${tData.noResults}</p>`;
+          const empty = document.createElement('p');
+          empty.style.color = 'var(--color-text-tertiary)';
+          empty.textContent = tData.noResults;
+          list.appendChild(empty);
           container.style.display = 'block';
           return;
         }
@@ -397,11 +421,36 @@ const t = translations[lang] || translations.en;
         data.forEach(r => {
           const lat = parseFloat(r.lat);
           const lng = parseFloat(r.lon);
+          if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+
           const div = document.createElement('div');
           div.className = 'tool-result';
           div.style.marginBottom = 'var(--space-3)';
           div.style.cursor = 'pointer';
-          div.innerHTML = `<div class="tool-result-row"><span class="tool-result-label">${tData.lblLocation}</span><span class="tool-result-value" style="font-family:var(--font-sans);font-size:var(--text-sm);">${r.display_name}</span></div><div class="tool-result-row"><span class="tool-result-label">${tData.lblCoords}</span><span class="tool-result-value" style="color:var(--color-accent-primary); font-family:var(--font-mono); font-weight:700;">${lat.toFixed(6)}, ${lng.toFixed(6)}</span></div>`;
+
+          const locRow = document.createElement('div');
+          locRow.className = 'tool-result-row';
+          const locLabel = document.createElement('span');
+          locLabel.className = 'tool-result-label';
+          locLabel.textContent = tData.lblLocation;
+          const locValue = document.createElement('span');
+          locValue.className = 'tool-result-value';
+          locValue.style.cssText = 'font-family:var(--font-sans);font-size:var(--text-sm);';
+          locValue.textContent = r.display_name || '';
+          locRow.append(locLabel, locValue);
+
+          const coordRow = document.createElement('div');
+          coordRow.className = 'tool-result-row';
+          const coordLabel = document.createElement('span');
+          coordLabel.className = 'tool-result-label';
+          coordLabel.textContent = tData.lblCoords;
+          const coordValue = document.createElement('span');
+          coordValue.className = 'tool-result-value';
+          coordValue.style.cssText = 'color:var(--color-accent-primary); font-family:var(--font-mono); font-weight:700;';
+          coordValue.textContent = `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+          coordRow.append(coordLabel, coordValue);
+
+          div.append(locRow, coordRow);
           div.addEventListener('click', () => {
             navigator.clipboard.writeText(`${lat.toFixed(6)}, ${lng.toFixed(6)}`).then(() => {
               const prevBg = div.style.background;
@@ -419,7 +468,9 @@ const t = translations[lang] || translations.en;
               // @ts-ignore
               L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap', maxZoom: 19 }).addTo(window._gcMap);
               // @ts-ignore
-              L.marker([lat, lng]).addTo(window._gcMap).bindPopup(r.display_name).openPopup();
+              const popupEl = document.createElement('span');
+              popupEl.textContent = r.display_name || `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+              L.marker([lat, lng]).addTo(window._gcMap).bindPopup(popupEl).openPopup();
 
               // @ts-ignore
               if (typeof window.addMapLocateControl === 'function') {
